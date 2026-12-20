@@ -1,0 +1,276 @@
+{
+  "objective": "Définir un cas de base et suivre les résultats intermédiaires des appels.",
+  "prereq": "Fonctions et tranches",
+  "pitfall": "Un appel récursif dont vous oubliez de renvoyer le résultat peut laisser la fonction retourner None.",
+  "title": "Récursivité",
+  "subtitle": "Cas de base et pile d’appels",
+  "skills": [
+    "Arrêt",
+    "Appels",
+    "Pile"
+  ],
+  "lesson": "## Résoudre plus petit\nUne fonction récursive s’appelle elle-même. Choisissez un cas directement soluble et une quantité entière positive ou nulle qui diminue à chaque appel. Pour inverser un mot, traitez la chaîne vide, inversez le suffixe puis ajoutez la première lettre.\n\n## Empiler et dépiler\nChaque appel suspend le précédent et conserve ses variables. Pour « abc », les appels portent sur « abc », « bc », « c », puis le vide. Au retour, on reconstruit « c », « cb », « cba ». Afficher avant ou après l’appel change donc l’ordre.\n\n## Évaluer les limites\nUne récursion trop profonde peut dépasser la capacité de la pile. Ici, les tranches et concaténations recopient du texte et rendent le coût quadratique. Une dichotomie récursive sur indices ne requiert qu’une profondeur logarithmique.",
+  "example": "def inverse(s):\n    if s == \"\":\n        return \"\"\n    return inverse(s[1:]) + s[0]\n\nprint(inverse(\"TSI\"))",
+  "remember": "Vérifiez que chaque branche rejoint un cas de base. Tracez séparément la descente et les retours.",
+  "questions": [
+    {
+      "prompt": "Quel cas traite directement un problème minimal ?",
+      "options": [
+        "Appel récursif",
+        "Dépilement",
+        "Cas de base"
+      ],
+      "answer": 2,
+      "why": "Il évite un nouvel appel.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel suffixe suit abc avec s[1:] ?",
+      "options": [
+        "bc",
+        "ab",
+        "c"
+      ],
+      "answer": 0,
+      "why": "On enlève le premier caractère.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quelle structure mémorise les appels suspendus ?",
+      "options": [
+        "Ensemble",
+        "Pile",
+        "File"
+      ],
+      "answer": 1,
+      "why": "Le dernier appelé termine le premier.",
+      "skill": 2
+    },
+    {
+      "prompt": "Pour n positif, quel appel rapproche de 0 ?",
+      "options": [
+        "f(n-1)",
+        "f(n+1)",
+        "f(n)"
+      ],
+      "answer": 0,
+      "why": "La quantité diminue de un.",
+      "skill": 0
+    },
+    {
+      "prompt": "Combien d’appels de n=3 à n=0 inclus par pas de −1 ?",
+      "options": [
+        "2",
+        "4",
+        "3"
+      ],
+      "answer": 1,
+      "why": "On compte aussi le cas de base.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que risque f(n) qui rappelle systématiquement f(n) ?",
+      "options": [
+        "Retour 0",
+        "Tri automatique",
+        "RecursionError"
+      ],
+      "answer": 2,
+      "why": "La profondeur augmente sans fin logique.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quel résultat pour inverse(\"abc\") ?",
+      "options": [
+        "cab",
+        "cba",
+        "abc"
+      ],
+      "answer": 1,
+      "why": "Les lettres reviennent en ordre inverse.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quel appel termine en premier dans f(2) → f(1) → f(0) ?",
+      "options": [
+        "f(1)",
+        "f(2)",
+        "f(0)"
+      ],
+      "answer": 2,
+      "why": "Le cas de base fournit le premier retour.",
+      "skill": 2
+    },
+    {
+      "prompt": "Cas naturel pour une somme récursive de liste ?",
+      "options": [
+        "Liste vide",
+        "Liste très longue",
+        "Liste non triée"
+      ],
+      "answer": 0,
+      "why": "Le vide donne zéro.",
+      "skill": 0
+    },
+    {
+      "prompt": "Si f(0)=1 et f(n)=2*f(n−1), que vaut f(3) ?",
+      "options": [
+        "6",
+        "3",
+        "8"
+      ],
+      "answer": 2,
+      "why": "Trois doublements donnent 8.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quel variant pour une récursion sur t[1:] non vide ?",
+      "options": [
+        "len(t)",
+        "t[0]",
+        "La somme"
+      ],
+      "answer": 0,
+      "why": "La longueur décroît de un.",
+      "skill": 0
+    },
+    {
+      "prompt": "Afficher n avant de rappeler sur n−1 jusqu’à 0 exclu produit depuis 3…",
+      "options": [
+        "0 1 2",
+        "3 2 1",
+        "1 2 3"
+      ],
+      "answer": 1,
+      "why": "L’affichage a lieu à la descente.",
+      "skill": 1
+    },
+    {
+      "prompt": "Profondeur d’une dichotomie par indices ?",
+      "options": [
+        "Logarithmique",
+        "Quadratique",
+        "Constante"
+      ],
+      "answer": 0,
+      "why": "Les tailles sont divisées par deux.",
+      "skill": 2
+    },
+    {
+      "prompt": "Pour n entier positif, quel appel peut ne jamais atteindre 0 ?",
+      "options": [
+        "f(n//2)",
+        "f(n-2)",
+        "f(n-1)"
+      ],
+      "answer": 1,
+      "why": "Un n impair passe de 1 à −1.",
+      "skill": 0
+    },
+    {
+      "prompt": "Somme récursive de [2,3] avec base 0 ?",
+      "options": [
+        "6",
+        "2",
+        "5"
+      ],
+      "answer": 2,
+      "why": "On calcule 2 + (3 + 0).",
+      "skill": 1
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Somme récursive",
+      "signature": "somme(t)",
+      "task": "Renvoyez récursivement la somme des éléments.",
+      "hint": "Le vide vaut zéro.",
+      "why": "On ajoute la tête à la somme du suffixe plus court.",
+      "solution": "def somme(t):\n    if not t:\n        return 0\n    return t[0] + somme(t[1:])",
+      "tests": [
+        {
+          "call": "somme([2,3])",
+          "expected": "5"
+        },
+        {
+          "call": "somme([])",
+          "expected": "0"
+        },
+        {
+          "call": "somme([-2,1])",
+          "expected": "-1"
+        }
+      ]
+    },
+    {
+      "title": "Palindrome",
+      "signature": "palindrome(s)",
+      "task": "Décidez récursivement si la chaîne se lit dans les deux sens.",
+      "hint": "Comparez les extrémités puis retirez-les.",
+      "why": "Zéro ou une lettre suffit pour conclure. Deux extrémités différentes excluent un palindrome.",
+      "solution": "def palindrome(s):\n    if len(s) < 2:\n        return True\n    return s[0] == s[len(s)-1] and palindrome(s[1:len(s)-1])",
+      "tests": [
+        {
+          "call": "palindrome(\"radar\")",
+          "expected": "True"
+        },
+        {
+          "call": "palindrome(\"ab\")",
+          "expected": "False"
+        },
+        {
+          "call": "palindrome(\"\")",
+          "expected": "True"
+        },
+        {
+          "call": "palindrome(\"abba\")",
+          "expected": "True"
+        }
+      ]
+    },
+    {
+      "title": "Occurrences récursives",
+      "signature": "compte(s, c)",
+      "task": "Comptez récursivement les apparitions du caractère c dans s.",
+      "hint": "Traitez le premier caractère puis le suffixe.",
+      "why": "On ajoute une unité seulement si la tête correspond.",
+      "solution": "def compte(s, c):\n    if not s:\n        return 0\n    v = compte(s[1:], c)\n    if s[0] == c:\n        return 1 + v\n    return v",
+      "tests": [
+        {
+          "call": "compte(\"aba\",\"a\")",
+          "expected": "2"
+        },
+        {
+          "call": "compte(\"\",\"a\")",
+          "expected": "0"
+        },
+        {
+          "call": "compte(\"xy\",\"z\")",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "title": "Puissance récursive",
+      "signature": "puissance(x, n)",
+      "task": "Calculez x à la puissance entière n ≥ 0 par appels récursifs, sans **.",
+      "hint": "La puissance zéro vaut 1.",
+      "why": "Chaque appel retire un facteur x jusqu’à l’exposant nul.",
+      "solution": "def puissance(x, n):\n    if n == 0:\n        return 1\n    return x * puissance(x,n-1)",
+      "tests": [
+        {
+          "call": "puissance(2,4)",
+          "expected": "16"
+        },
+        {
+          "call": "puissance(5,0)",
+          "expected": "1"
+        },
+        {
+          "call": "puissance(-2,3)",
+          "expected": "-8"
+        }
+      ]
+    }
+  ]
+}

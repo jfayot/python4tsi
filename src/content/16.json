@@ -1,0 +1,272 @@
+{
+  "objective": "Modéliser une situation et calculer degrés, longueurs et coûts.",
+  "prereq": "Listes et dictionnaires",
+  "pitfall": "Le trajet qui utilise le moins d’arcs peut être le plus lent lorsque les durées diffèrent.",
+  "title": "Introduction aux graphes",
+  "subtitle": "Sommets, arêtes et modélisation",
+  "skills": [
+    "Vocabulaire",
+    "Degrés",
+    "Chemins"
+  ],
+  "lesson": "## Modéliser un réseau\nUn graphe G = (S,A) réunit des sommets et des liaisons. Une arête non orientée se parcourt dans les deux sens. Un arc (u,v) va de u vers v. Une boucle relie un sommet à lui-même. Une étiquette peut nommer une ligne de transport, une pondération peut chiffrer son temps de trajet.\n\n## Compter les incidences\nDans un graphe non orienté, le degré d(s) compte les arêtes incidentes, une boucle comptant deux fois. La somme des degrés vaut 2|A|. En orienté, d₊(s) compte les arcs sortants et d₋(s) les entrants. Chaque somme vaut |A|.\n\n## Relier\nUn chemin suit des liaisons consécutives dans le sens autorisé. Sa longueur en arêtes diffère de son coût pondéré. Un cycle revient à son départ sans répéter d’arête ni de sommet intermédiaire. Un graphe non orienté est connexe si chaque paire de sommets peut être reliée.",
+  "example": "# Voisins sortants de chaque station\ng = [[1, 2], [2], []]\nfor s in range(len(g)):\n    print(s, \"départs\", len(g[s]))",
+  "remember": "Précisez le sens des liaisons et l’unité des poids avant de choisir une représentation.",
+  "questions": [
+    {
+      "prompt": "Quel objet désigne une station ?",
+      "options": [
+        "Poids",
+        "Sommet",
+        "Arête"
+      ],
+      "answer": 1,
+      "why": "Une station est un point du réseau.",
+      "skill": 0
+    },
+    {
+      "prompt": "Combien ajoute une arête non orientée à la somme des degrés ?",
+      "options": [
+        "1",
+        "0",
+        "2"
+      ],
+      "answer": 2,
+      "why": "Elle possède deux extrémités.",
+      "skill": 1
+    },
+    {
+      "prompt": "Qu’est-ce qu’un graphe non orienté connexe ?",
+      "options": [
+        "Chaque paire est reliée par un chemin",
+        "Tous les degrés sont pairs",
+        "Il est sans arête"
+      ],
+      "answer": 0,
+      "why": "Un chemin suffit entre deux sommets.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quel objet possède un sens ?",
+      "options": [
+        "Arête non orientée",
+        "Degré",
+        "Arc"
+      ],
+      "answer": 2,
+      "why": "L’arc précise source et destination.",
+      "skill": 0
+    },
+    {
+      "prompt": "Un sommet isolé a quel degré ?",
+      "options": [
+        "0",
+        "1",
+        "2"
+      ],
+      "answer": 0,
+      "why": "Il ne touche aucune liaison.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que représente le poids d’une route exprimé en minutes ?",
+      "options": [
+        "Degré",
+        "Durée",
+        "Sommet"
+      ],
+      "answer": 1,
+      "why": "Le poids chiffre un coût de parcours.",
+      "skill": 0
+    },
+    {
+      "prompt": "Somme des degrés pour 5 arêtes non orientées ?",
+      "options": [
+        "10",
+        "5",
+        "25"
+      ],
+      "answer": 0,
+      "why": "Chaque arête contribue deux fois.",
+      "skill": 1
+    },
+    {
+      "prompt": "Combien d’arêtes dans A–B–C–D ?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "why": "Trois transitions relient quatre sommets successifs.",
+      "skill": 2
+    },
+    {
+      "prompt": "Une liaison d’un sommet à lui-même est…",
+      "options": [
+        "Une file",
+        "Un voisin distinct",
+        "Une boucle"
+      ],
+      "answer": 2,
+      "why": "Ses extrémités coïncident.",
+      "skill": 0
+    },
+    {
+      "prompt": "Avec A→B et C→B, degré entrant de B ?",
+      "options": [
+        "1",
+        "2",
+        "0"
+      ],
+      "answer": 1,
+      "why": "Les deux arcs arrivent à B.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que note S dans G=(S,A) ?",
+      "options": [
+        "Ensemble des poids",
+        "Somme des degrés",
+        "Ensemble des sommets"
+      ],
+      "answer": 2,
+      "why": "Les éléments de S sont les nœuds.",
+      "skill": 0
+    },
+    {
+      "prompt": "Somme des degrés sortants pour 7 arcs ?",
+      "options": [
+        "7",
+        "14",
+        "0"
+      ],
+      "answer": 0,
+      "why": "Chaque arc a une source.",
+      "skill": 1
+    },
+    {
+      "prompt": "Coût d’un chemin de poids 3, 5 et 1 ?",
+      "options": [
+        "3",
+        "5",
+        "9"
+      ],
+      "answer": 2,
+      "why": "Les poids successifs s’additionnent.",
+      "skill": 2
+    },
+    {
+      "prompt": "A→B garantit-il B→A ?",
+      "options": [
+        "Non",
+        "Oui",
+        "Si A est isolé"
+      ],
+      "answer": 0,
+      "why": "L’arc inverse est distinct.",
+      "skill": 0
+    },
+    {
+      "prompt": "Une boucle non orientée contribue de combien au degré ?",
+      "options": [
+        "0",
+        "2",
+        "1"
+      ],
+      "answer": 1,
+      "why": "Les deux extrémités sont au même sommet.",
+      "skill": 1
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Degré sortant",
+      "signature": "sortant(g, s)",
+      "task": "Dans une liste de listes de voisins sortants, donnez le degré sortant de s.",
+      "hint": "Consultez la ligne du sommet.",
+      "why": "Chaque voisin correspond à un arc sortant.",
+      "solution": "def sortant(g, s):\n    return len(g[s])",
+      "tests": [
+        {
+          "call": "sortant([[1,2],[],[]],0)",
+          "expected": "2"
+        },
+        {
+          "call": "sortant([[]],0)",
+          "expected": "0"
+        },
+        {
+          "call": "sortant([[0]],0)",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "title": "Degrés entrants",
+      "signature": "entrants(g)",
+      "task": "Renvoyez la liste des degrés entrants à partir des listes de voisins sortants.",
+      "hint": "Ajoutez une unité au compteur de chaque destination.",
+      "why": "Chaque arc est traité exactement une fois, les sommets isolés gardent zéro.",
+      "solution": "def entrants(g):\n    d = [0]*len(g)\n    for voisins in g:\n        for v in voisins:\n            d[v] += 1\n    return d",
+      "tests": [
+        {
+          "call": "entrants([[1,2],[2],[]])",
+          "expected": "[0,1,2]"
+        },
+        {
+          "call": "entrants([])",
+          "expected": "[]"
+        },
+        {
+          "call": "entrants([[0],[]])",
+          "expected": "[1,0]"
+        }
+      ]
+    },
+    {
+      "title": "Arêtes",
+      "signature": "aretes(g)",
+      "task": "Comptez les arêtes d’un graphe non orienté sans boucle, donné par listes de voisins symétriques.",
+      "hint": "Additionnez les degrés.",
+      "why": "Chaque arête figure dans deux lignes, d’où la division entière par deux.",
+      "solution": "def aretes(g):\n    s = 0\n    for r in g:\n        s += len(r)\n    return s//2",
+      "tests": [
+        {
+          "call": "aretes([[1],[0,2],[1]])",
+          "expected": "2"
+        },
+        {
+          "call": "aretes([[]])",
+          "expected": "0"
+        },
+        {
+          "call": "aretes([[1,2],[0,2],[0,1]])",
+          "expected": "3"
+        }
+      ]
+    },
+    {
+      "title": "Chemin valide",
+      "signature": "valide(g, chemin)",
+      "task": "Vérifiez que chaque transition du chemin suit un arc de g donné en listes de voisins sortants. Un singleton est valide.",
+      "hint": "Examinez les couples consécutifs.",
+      "why": "Le premier arc manquant suffit à réfuter le chemin. Sans échec, il est valide.",
+      "solution": "def valide(g, chemin):\n    for i in range(len(chemin)-1):\n        if chemin[i+1] not in g[chemin[i]]:\n            return False\n    return True",
+      "tests": [
+        {
+          "call": "valide([[1],[2],[]],[0,1,2])",
+          "expected": "True"
+        },
+        {
+          "call": "valide([[1],[]],[1,0])",
+          "expected": "False"
+        },
+        {
+          "call": "valide([[]],[0])",
+          "expected": "True"
+        }
+      ]
+    }
+  ]
+}

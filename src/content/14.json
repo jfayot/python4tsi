@@ -1,0 +1,284 @@
+{
+  "objective": "Déterminer les bornes d’un format et interpréter un entier signé.",
+  "prereq": "Puissances et division entière",
+  "pitfall": "Sur 8 bits signés, l’opposé de −128 dépasse la borne supérieure.",
+  "title": "Représentation des entiers",
+  "subtitle": "Mots binaires et complément à deux",
+  "skills": [
+    "Non signé",
+    "Signé",
+    "Python"
+  ],
+  "lesson": "## Compter les codes\nUn bit prend deux valeurs. Un mot de n bits possède 2ⁿ configurations, donc code les entiers non signés de 0 à 2ⁿ−1. En arithmétique modulo 2ⁿ seuls les n bits de poids faible sont conservés.\n\n## Interpréter le signe\nEn complément à deux, le bit de tête pèse −2ⁿ⁻¹ et les autres gardent leurs poids positifs. Le domaine va de −2ⁿ⁻¹ à 2ⁿ⁻¹−1. Si le code non signé u atteint 2ⁿ⁻¹, soustrayez 2ⁿ. Ainsi, sur 8 bits, 254 représente −2. Pour coder un négatif représentable, ajoutez 2ⁿ.\n\n## Entiers Python\nUn int Python utilise autant de chiffres internes que nécessaire dans les limites de la mémoire. L’addition 255 + 1 donne 256. La durée d’une opération peut croître avec la taille des opérandes.",
+  "example": "for u in [0, 127, 128, 255]:\n    x = u\n    if u >= 128:\n        x = u - 256\n    print(u, x)\nprint(2**100)",
+  "remember": "Précisez la largeur et la convention de signe avant d’interpréter un mot.",
+  "questions": [
+    {
+      "prompt": "Combien de codes sur 4 bits ?",
+      "options": [
+        "15",
+        "8",
+        "16"
+      ],
+      "answer": 2,
+      "why": "2⁴ vaut 16.",
+      "skill": 0
+    },
+    {
+      "prompt": "Maximum signé sur 8 bits ?",
+      "options": [
+        "127",
+        "128",
+        "255"
+      ],
+      "answer": 0,
+      "why": "2⁷−1 vaut 127.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que vaut 255+1 en Python ?",
+      "options": [
+        "−128",
+        "256",
+        "0"
+      ],
+      "answer": 1,
+      "why": "Les entiers peuvent grandir.",
+      "skill": 2
+    },
+    {
+      "prompt": "Maximum non signé sur n bits ?",
+      "options": [
+        "2ⁿ−1",
+        "2ⁿ",
+        "n²"
+      ],
+      "answer": 0,
+      "why": "Le premier code représente zéro.",
+      "skill": 0
+    },
+    {
+      "prompt": "Interprétation signée de 255 sur 8 bits ?",
+      "options": [
+        "−127",
+        "−1",
+        "255"
+      ],
+      "answer": 1,
+      "why": "255−256 vaut −1.",
+      "skill": 1
+    },
+    {
+      "prompt": "Maximum non signé sur 8 bits ?",
+      "options": [
+        "127",
+        "256",
+        "255"
+      ],
+      "answer": 2,
+      "why": "256 codes commencent à zéro.",
+      "skill": 0
+    },
+    {
+      "prompt": "Minimum signé sur 4 bits ?",
+      "options": [
+        "0",
+        "−8",
+        "−7"
+      ],
+      "answer": 1,
+      "why": "Le bit de tête pèse −8.",
+      "skill": 1
+    },
+    {
+      "prompt": "La taille d’un int Python est-elle limitée à 32 bits ?",
+      "options": [
+        "Oui",
+        "Pour les positifs",
+        "Non"
+      ],
+      "answer": 2,
+      "why": "Python utilise la multiprécision.",
+      "skill": 2
+    },
+    {
+      "prompt": "Combien de codes avec 1 bit ?",
+      "options": [
+        "2",
+        "1",
+        "0"
+      ],
+      "answer": 0,
+      "why": "Il y a zéro et un.",
+      "skill": 0
+    },
+    {
+      "prompt": "Code de −2 sur 4 bits, lu non signé ?",
+      "options": [
+        "2",
+        "15",
+        "14"
+      ],
+      "answer": 2,
+      "why": "16−2 vaut 14.",
+      "skill": 1
+    },
+    {
+      "prompt": "Valeur de 16 modulo 16 ?",
+      "options": [
+        "0",
+        "16",
+        "1"
+      ],
+      "answer": 0,
+      "why": "16 est un multiple de 16.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quelle plage signée sur 3 bits ?",
+      "options": [
+        "0 à 7",
+        "−4 à 3",
+        "−3 à 4"
+      ],
+      "answer": 1,
+      "why": "Le domaine est asymétrique.",
+      "skill": 1
+    },
+    {
+      "prompt": "Pourquoi nuancer le coût constant des opérations sur int ?",
+      "options": [
+        "Nombre de chiffres variable",
+        "Python trie les bits",
+        "Chaque int est flottant"
+      ],
+      "answer": 0,
+      "why": "Davantage de chiffres peuvent être parcourus.",
+      "skill": 2
+    },
+    {
+      "prompt": "Combien de configurations sur 10 bits ?",
+      "options": [
+        "512",
+        "1024",
+        "1000"
+      ],
+      "answer": 1,
+      "why": "2¹⁰ vaut 1024.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel code signé sur 8 bits représente zéro ?",
+      "options": [
+        "128",
+        "255",
+        "0"
+      ],
+      "answer": 2,
+      "why": "Le complément à deux a un zéro unique.",
+      "skill": 1
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Maximum",
+      "signature": "maximum(n)",
+      "task": "Renvoyez le plus grand entier non signé sur n bits, avec n ≥ 1.",
+      "hint": "Comptez les codes puis retirez un.",
+      "why": "Il y a 2**n entiers à partir de zéro.",
+      "solution": "def maximum(n):\n    return 2**n-1",
+      "tests": [
+        {
+          "call": "maximum(8)",
+          "expected": "255"
+        },
+        {
+          "call": "maximum(1)",
+          "expected": "1"
+        },
+        {
+          "call": "maximum(16)",
+          "expected": "65535"
+        }
+      ]
+    },
+    {
+      "title": "Décoder",
+      "signature": "signe(u, n)",
+      "task": "Interprétez le code non signé valide u sur n bits en complément à deux.",
+      "hint": "Séparez les deux moitiés.",
+      "why": "Le bit de tête actif retranche 2**n à la valeur non signée.",
+      "solution": "def signe(u, n):\n    if u >= 2**(n-1):\n        return u-2**n\n    return u",
+      "tests": [
+        {
+          "call": "signe(255,8)",
+          "expected": "-1"
+        },
+        {
+          "call": "signe(128,8)",
+          "expected": "-128"
+        },
+        {
+          "call": "signe(7,4)",
+          "expected": "7"
+        },
+        {
+          "call": "signe(0,1)",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "title": "Représentabilité",
+      "signature": "possible(x, n)",
+      "task": "Renvoyez un booléen indiquant si l’entier x tient en complément à deux sur n bits.",
+      "hint": "La borne positive est exclue à partir de 2**(n−1).",
+      "why": "Les deux moitiés couvrent exactement 2**n valeurs.",
+      "solution": "def possible(x, n):\n    p = 2**(n-1)\n    return -p <= x < p",
+      "tests": [
+        {
+          "call": "possible(-128,8)",
+          "expected": "True"
+        },
+        {
+          "call": "possible(128,8)",
+          "expected": "False"
+        },
+        {
+          "call": "possible(7,4)",
+          "expected": "True"
+        },
+        {
+          "call": "possible(-9,4)",
+          "expected": "False"
+        }
+      ]
+    },
+    {
+      "title": "Coder",
+      "signature": "code(x, n)",
+      "task": "Donnez le code non signé sur n bits d’un entier signé représentable x.",
+      "hint": "Décalez les négatifs de 2**n.",
+      "why": "Un entier positif conserve sa représentation. La moitié haute est réservée aux négatifs.",
+      "solution": "def code(x, n):\n    if x < 0:\n        return x + 2**n\n    return x",
+      "tests": [
+        {
+          "call": "code(-1,8)",
+          "expected": "255"
+        },
+        {
+          "call": "code(-8,4)",
+          "expected": "8"
+        },
+        {
+          "call": "code(0,3)",
+          "expected": "0"
+        },
+        {
+          "call": "code(3,3)",
+          "expected": "3"
+        }
+      ]
+    }
+  ]
+}

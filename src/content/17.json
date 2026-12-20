@@ -1,0 +1,272 @@
+{
+  "objective": "Convertir une représentation et comparer les coûts de manipulation.",
+  "prereq": "Matrices et vocabulaire des graphes",
+  "pitfall": "Supprimer une ligne pour retirer un arc changerait la numérotation des sommets suivants.",
+  "title": "Manipulation des graphes",
+  "subtitle": "Listes et matrices d’adjacence",
+  "skills": [
+    "Listes",
+    "Matrices",
+    "Coûts"
+  ],
+  "lesson": "## Listes de voisins\nPour n sommets numérotés de 0 à n−1, `g[u]` énumère les destinations des arcs issus de u. Un dictionnaire convient aux sommets nommés. Pour pondérer, utilisez des couples (voisin, poids). Comptez O(n+m) cases pour m arcs. Rechercher un voisin dans une liste coûte au pire son nombre d’éléments.\n\n## Matrice d’adjacence\nDans M de taille n × n, M[u][v] vaut 1 si l’arc existe, 0 sinon. L’accès et la modification prennent un temps constant. Énumérer tous les voisins demande de lire n cases. Une matrice non orientée est symétrique.\n\n## Encapsuler les opérations\nIsolez les fonctions de nombre de sommets, test, ajout et suppression. En non orienté, mettez à jour les deux sens. Dans une liste, vérifiez l’absence avant ajout et reconstruisez la ligne sans la cible pour supprimer. Préférez les listes pour un grand réseau peu dense.\n\n## Exemple de manipulation\nPour un graphe orienté donné par des listes de voisins, ces opérations n’ajoutent aucun doublon. Le test et la suppression parcourent au plus une liste.\n\n```python\ndef ajouter(g, u, v):\n    if v not in g[u]:\n        g[u].append(v)\n\ndef retirer(g, u, v):\n    g[u] = [x for x in g[u] if x != v]\n```\n\nPour une liaison non orientée, appliquez l’opération dans les deux sens.",
+  "example": "g = [[1, 2], [], [0]]\nn = len(g)\nm = [[0]*n for i in range(n)]\nfor u in range(n):\n    for v in g[u]:\n        m[u][v] = 1\nprint(m)",
+  "remember": "Dans une matrice orientée, la ligne représente le départ et la colonne l’arrivée.",
+  "questions": [
+    {
+      "prompt": "Que contient g[u] en listes d’adjacence orientées ?",
+      "options": [
+        "Toutes les arêtes",
+        "Le seul degré entrant",
+        "Destinations depuis u"
+      ],
+      "answer": 2,
+      "why": "On énumère les voisins sortants.",
+      "skill": 0
+    },
+    {
+      "prompt": "Combien de cases pour 5 sommets en matrice ?",
+      "options": [
+        "25",
+        "10",
+        "5"
+      ],
+      "answer": 0,
+      "why": "La matrice est carrée.",
+      "skill": 1
+    },
+    {
+      "prompt": "Tester un arc en matrice coûte…",
+      "options": [
+        "O(n log n)",
+        "O(1)",
+        "O(n²)"
+      ],
+      "answer": 1,
+      "why": "On lit une seule case.",
+      "skill": 2
+    },
+    {
+      "prompt": "Comment éviter un doublon dans une liste ?",
+      "options": [
+        "Tester avant ajout",
+        "Ajouter deux fois",
+        "Trier seulement"
+      ],
+      "answer": 0,
+      "why": "Un test de présence évite une répétition.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quelle propriété pour une matrice non orientée ?",
+      "options": [
+        "Une seule ligne",
+        "Symétrie",
+        "Diagonale toujours pleine"
+      ],
+      "answer": 1,
+      "why": "Les deux sens sont équivalents.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quel stockage pour des sommets nommés par des villes ?",
+      "options": [
+        "Un entier",
+        "Une chaîne vide",
+        "Dictionnaire de voisins"
+      ],
+      "answer": 2,
+      "why": "Les noms servent de clés.",
+      "skill": 0
+    },
+    {
+      "prompt": "Où inscrire l’arc 2→1 ?",
+      "options": [
+        "M[2][2]",
+        "M[2][1]",
+        "M[1][2]"
+      ],
+      "answer": 1,
+      "why": "Le départ fixe la ligne.",
+      "skill": 1
+    },
+    {
+      "prompt": "Mémoire des listes pour n sommets et m arcs ?",
+      "options": [
+        "O(1)",
+        "O(n³)",
+        "O(n+m)"
+      ],
+      "answer": 2,
+      "why": "Il faut n lignes et m destinations.",
+      "skill": 2
+    },
+    {
+      "prompt": "Comment représenter un sommet sans voisin dans une liste de listes ?",
+      "options": [
+        "[] à son indice",
+        "Supprimer son indice",
+        "[0]"
+      ],
+      "answer": 0,
+      "why": "La ligne vide conserve la numérotation.",
+      "skill": 0
+    },
+    {
+      "prompt": "Que signifie M[i][i] = 1 ?",
+      "options": [
+        "Sommet isolé",
+        "Absence de liaison",
+        "Boucle"
+      ],
+      "answer": 2,
+      "why": "Source et cible coïncident.",
+      "skill": 1
+    },
+    {
+      "prompt": "Dans g=[[1],[]], combien de sommets ?",
+      "options": [
+        "2",
+        "1",
+        "0"
+      ],
+      "answer": 0,
+      "why": "Le nombre de lignes donne l’ordre.",
+      "skill": 0
+    },
+    {
+      "prompt": "Supprimer l’arc u→v dans une matrice binaire revient à…",
+      "options": [
+        "Mettre 2",
+        "Mettre M[u][v] à 0",
+        "Supprimer la ligne"
+      ],
+      "answer": 1,
+      "why": "Zéro code l’absence.",
+      "skill": 1
+    },
+    {
+      "prompt": "Coût d’énumérer les voisins sur une ligne de matrice ?",
+      "options": [
+        "Linéaire en n",
+        "Constant",
+        "Quadratique en n"
+      ],
+      "answer": 0,
+      "why": "Il faut examiner les n colonnes.",
+      "skill": 2
+    },
+    {
+      "prompt": "Combien d’entrées de voisins pour 3 arêtes non orientées sans boucle ?",
+      "options": [
+        "9",
+        "6",
+        "3"
+      ],
+      "answer": 1,
+      "why": "Chaque arête figure dans les deux sens.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel espace pour une matrice même sans arcs ?",
+      "options": [
+        "Constant",
+        "Logarithmique",
+        "Quadratique"
+      ],
+      "answer": 2,
+      "why": "Les n² cases existent même vides.",
+      "skill": 2
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Voisins",
+      "signature": "voisins(m, u)",
+      "task": "Extrayez en ordre croissant les voisins sortants de u depuis une matrice binaire.",
+      "hint": "Parcourez les colonnes de la ligne u.",
+      "why": "Chaque colonne valant 1 fournit l’indice d’une destination.",
+      "solution": "def voisins(m, u):\n    r = []\n    for v in range(len(m)):\n        if m[u][v] == 1:\n            r.append(v)\n    return r",
+      "tests": [
+        {
+          "call": "voisins([[0,1],[0,0]],0)",
+          "expected": "[1]"
+        },
+        {
+          "call": "voisins([[0]],0)",
+          "expected": "[]"
+        },
+        {
+          "call": "voisins([[1,1],[0,0]],0)",
+          "expected": "[0,1]"
+        }
+      ]
+    },
+    {
+      "title": "Conversion",
+      "signature": "matrice(g)",
+      "task": "Transformez des listes de voisins sortants en matrice d’adjacence binaire.",
+      "hint": "Créez des lignes indépendantes.",
+      "why": "Initialisez à zéro puis marquez les arcs présents. Le coût inclut l’initialisation quadratique.",
+      "solution": "def matrice(g):\n    n = len(g)\n    m = [[0]*n for i in range(n)]\n    for u in range(n):\n        for v in g[u]:\n            m[u][v] = 1\n    return m",
+      "tests": [
+        {
+          "call": "matrice([[1],[]])",
+          "expected": "[[0,1],[0,0]]"
+        },
+        {
+          "call": "matrice([])",
+          "expected": "[]"
+        },
+        {
+          "call": "matrice([[0]])",
+          "expected": "[[1]]"
+        }
+      ]
+    },
+    {
+      "title": "Ajouter une arête",
+      "signature": "ajout(m, u, v)",
+      "task": "Renvoyez une copie de la matrice binaire après ajout de l’arête non orientée entre u et v.",
+      "hint": "Modifiez les deux cases symétriques.",
+      "why": "Copier les lignes préserve l’entrée. Écrire 1 rend l’ajout idempotent.",
+      "solution": "def ajout(m, u, v):\n    a = [r[:] for r in m]\n    a[u][v] = 1\n    a[v][u] = 1\n    return a",
+      "tests": [
+        {
+          "call": "ajout([[0,0],[0,0]],0,1)",
+          "expected": "[[0,1],[1,0]]"
+        },
+        {
+          "call": "ajout([[0]],0,0)",
+          "expected": "[[1]]"
+        },
+        {
+          "call": "ajout([[0,1],[1,0]],1,0)",
+          "expected": "[[0,1],[1,0]]"
+        }
+      ]
+    },
+    {
+      "title": "Supprimer un arc",
+      "signature": "supprimer(g, u, v)",
+      "task": "Renvoyez les listes de voisins après suppression éventuelle du seul arc u→v. Conservez l’ordre.",
+      "hint": "Reconstruisez la ligne u sans v.",
+      "why": "Seule la ligne du départ change car le graphe est orienté.",
+      "solution": "def supprimer(g, u, v):\n    a = [r[:] for r in g]\n    a[u] = [x for x in g[u] if x != v]\n    return a",
+      "tests": [
+        {
+          "call": "supprimer([[1],[0]],0,1)",
+          "expected": "[[],[0]]"
+        },
+        {
+          "call": "supprimer([[]],0,0)",
+          "expected": "[[]]"
+        },
+        {
+          "call": "supprimer([[0,1],[]],0,0)",
+          "expected": "[[1],[]]"
+        }
+      ]
+    }
+  ]
+}

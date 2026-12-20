@@ -1,0 +1,272 @@
+{
+  "objective": "Transformer une image sans modifier les lignes voisines par accident.",
+  "prereq": "Listes et boucles imbriquées",
+  "pitfall": "Tester uniquement sur un carré peut masquer une inversion des dimensions.",
+  "title": "Matrices et images",
+  "subtitle": "Parcours en deux dimensions et pixels",
+  "skills": [
+    "Indices",
+    "Copies",
+    "Transformation"
+  ],
+  "lesson": "## Repérer un pixel\nUne image en niveaux de gris est une liste de lignes. `a[i][j]` désigne la ligne i puis la colonne j depuis le coin supérieur gauche. Pour une matrice rectangulaire non vide, hauteur et largeur valent `len(a)` et `len(a[0])`. Le noir vaut 0 et le blanc 255.\n\n## Construire sans partager\nCréez une ligne distincte par tour avec `[[0]*w for i in range(h)]`. Répéter une seule liste par multiplication partagerait ses modifications. Un parcours complet coûte O(h × w).\n\n## Transformer\nLe négatif remplace p par 255 − p. Une rotation horaire envoie (i,j) sur (j,h−1−i). Pour un flou, calculez la moyenne des voisins valides depuis l’original, dans une nouvelle matrice, afin de préserver les pixels encore utiles. `image(matrice)` affiche les gris dans la sandbox.",
+  "example": "a = [[0, 80, 160], [255, 160, 80]]\nb = [[255-p for p in ligne] for ligne in a]\nprint(b)\nimage(b)",
+  "remember": "La hauteur devient largeur lors d’un quart de tour. Testez une matrice rectangulaire.",
+  "questions": [
+    {
+      "prompt": "Dans a[i][j], que représente i ?",
+      "options": [
+        "Ligne",
+        "Colonne",
+        "Intensité"
+      ],
+      "answer": 0,
+      "why": "La première indexation choisit la ligne.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel risque avec [[0]*3]*2 ?",
+      "options": [
+        "Aucune case",
+        "Lignes partagées",
+        "Trois lignes"
+      ],
+      "answer": 1,
+      "why": "La liste interne est répétée par référence.",
+      "skill": 1
+    },
+    {
+      "prompt": "Négatif de 100 ?",
+      "options": [
+        "100",
+        "156",
+        "155"
+      ],
+      "answer": 2,
+      "why": "255 moins 100 vaut 155.",
+      "skill": 2
+    },
+    {
+      "prompt": "Hauteur de [[1,2],[3,4],[5,6]] ?",
+      "options": [
+        "6",
+        "3",
+        "2"
+      ],
+      "answer": 1,
+      "why": "On compte les lignes.",
+      "skill": 0
+    },
+    {
+      "prompt": "Comment copier chaque ligne de a ?",
+      "options": [
+        "a[:]",
+        "[a]*2",
+        "[r[:] for r in a]"
+      ],
+      "answer": 2,
+      "why": "Chaque tranche crée une nouvelle ligne.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que vaut [[1,2],[3,4]][1][0] ?",
+      "options": [
+        "3",
+        "2",
+        "4"
+      ],
+      "answer": 0,
+      "why": "Seconde ligne puis première colonne.",
+      "skill": 0
+    },
+    {
+      "prompt": "Pourquoi séparer entrée et sortie pour un flou ?",
+      "options": [
+        "Doubler les gris",
+        "Trier les lignes",
+        "Préserver les voisins"
+      ],
+      "answer": 2,
+      "why": "Les lectures portent sur les valeurs initiales.",
+      "skill": 1
+    },
+    {
+      "prompt": "Image h=2, w=5 après rotation de 90°, quelle hauteur ?",
+      "options": [
+        "5",
+        "2",
+        "10"
+      ],
+      "answer": 0,
+      "why": "La largeur devient hauteur.",
+      "skill": 2
+    },
+    {
+      "prompt": "Dernier indice de colonne pour w=4 ?",
+      "options": [
+        "5",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "why": "Les indices commencent à zéro.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel constructeur donne deux lignes indépendantes ?",
+      "options": [
+        "[[0] for i in range(2)]",
+        "[[0]]*2",
+        "[0,0]"
+      ],
+      "answer": 0,
+      "why": "Une liste est créée à chaque passage.",
+      "skill": 1
+    },
+    {
+      "prompt": "Combien de pixels pour 6 lignes de 8 ?",
+      "options": [
+        "64",
+        "48",
+        "14"
+      ],
+      "answer": 1,
+      "why": "Chaque ligne contient huit valeurs.",
+      "skill": 0
+    },
+    {
+      "prompt": "Avec a=[[0]]*2 puis a[0][0]=7, que vaut a[1][0] ?",
+      "options": [
+        "0",
+        "2",
+        "7"
+      ],
+      "answer": 2,
+      "why": "Les deux lignes sont identiques en mémoire.",
+      "skill": 1
+    },
+    {
+      "prompt": "Où arrive (0,0) après rotation horaire de hauteur 3 ?",
+      "options": [
+        "(0,0)",
+        "(0,2)",
+        "(2,0)"
+      ],
+      "answer": 1,
+      "why": "La nouvelle colonne vaut 3−1−0.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quel gris correspond au noir ?",
+      "options": [
+        "255",
+        "128",
+        "0"
+      ],
+      "answer": 2,
+      "why": "Le noir a une intensité nulle.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel coût pour copier tous les pixels d’une image n × n ?",
+      "options": [
+        "Quadratique",
+        "Linéaire en n",
+        "Constant"
+      ],
+      "answer": 0,
+      "why": "Il y a n² pixels à recopier.",
+      "skill": 2
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Négatif",
+      "signature": "negatif(a)",
+      "task": "Renvoyez le négatif de la matrice de gris.",
+      "hint": "Remplacez chaque p par 255−p.",
+      "why": "Deux compréhensions parcourent lignes et colonnes en créant une nouvelle matrice.",
+      "solution": "def negatif(a):\n    return [[255-p for p in r] for r in a]",
+      "tests": [
+        {
+          "call": "negatif([[0,255]])",
+          "expected": "[[255,0]]"
+        },
+        {
+          "call": "negatif([[5],[10]])",
+          "expected": "[[250],[245]]"
+        },
+        {
+          "call": "negatif([])",
+          "expected": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Quart de tour",
+      "signature": "rotation(a)",
+      "task": "Tournez une matrice non vide de 90 degrés dans le sens horaire.",
+      "hint": "Lisez chaque colonne de bas en haut.",
+      "why": "La ligne j de sortie provient de la colonne j inversée. Les dimensions sont échangées.",
+      "solution": "def rotation(a):\n    h = len(a)\n    return [[a[h-1-i][j] for i in range(h)] for j in range(len(a[0]))]",
+      "tests": [
+        {
+          "call": "rotation([[1,2],[3,4]])",
+          "expected": "[[3,1],[4,2]]"
+        },
+        {
+          "call": "rotation([[1,2,3]])",
+          "expected": "[[1],[2],[3]]"
+        },
+        {
+          "call": "rotation([[2],[3]])",
+          "expected": "[[3,2]]"
+        }
+      ]
+    },
+    {
+      "title": "Seuillage",
+      "signature": "seuil(a, s)",
+      "task": "Renvoyez 255 pour chaque pixel supérieur ou égal à s et 0 ailleurs dans une nouvelle image.",
+      "hint": "Préparez une ligne à la fois.",
+      "why": "Le test inclut le seuil et la nouvelle ligne préserve l’entrée.",
+      "solution": "def seuil(a, s):\n    b = []\n    for r in a:\n        ligne = []\n        for p in r:\n            if p >= s:\n                ligne.append(255)\n            else:\n                ligne.append(0)\n        b.append(ligne)\n    return b",
+      "tests": [
+        {
+          "call": "seuil([[1,2,3]],2)",
+          "expected": "[[0,255,255]]"
+        },
+        {
+          "call": "seuil([[0]],0)",
+          "expected": "[[255]]"
+        },
+        {
+          "call": "seuil([[1],[0]],2)",
+          "expected": "[[0],[0]]"
+        }
+      ]
+    },
+    {
+      "title": "Transposition",
+      "signature": "transposee(a)",
+      "task": "Échangez lignes et colonnes d’une matrice rectangulaire non vide.",
+      "hint": "La ligne j devient la colonne j.",
+      "why": "Le parcours extérieur fixe une colonne, puis on la lit de haut en bas.",
+      "solution": "def transposee(a):\n    return [[r[j] for r in a] for j in range(len(a[0]))]",
+      "tests": [
+        {
+          "call": "transposee([[1,2]])",
+          "expected": "[[1],[2]]"
+        },
+        {
+          "call": "transposee([[3],[4]])",
+          "expected": "[[3,4]]"
+        },
+        {
+          "call": "transposee([[1,2],[3,4]])",
+          "expected": "[[1,3],[2,4]]"
+        }
+      ]
+    }
+  ]
+}

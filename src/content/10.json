@@ -1,0 +1,272 @@
+{
+  "objective": "Comparer des tris selon la distribution des clés et les ressources disponibles.",
+  "prereq": "Listes, boucles et récursivité",
+  "pitfall": "Un tri par comptage peut manquer de mémoire pour trois grandes clés très espacées.",
+  "title": "Algorithmes de tri",
+  "subtitle": "Insertion, sélection, fusion et comptage",
+  "skills": [
+    "Tris simples",
+    "Fusion",
+    "Propriétés"
+  ],
+  "lesson": "## Trier sur place\nLe tri par sélection cherche le minimum de la zone restante puis l’échange avec sa première case. Le tri par insertion décale vers la droite les éléments du préfixe trié strictement supérieurs à la clé. Le tri à bulles échange les voisins mal ordonnés et place un maximum en fin de passe. Tous trois sont quadratiques au pire.\n\n## Diviser puis fusionner\nLe tri par partition-fusion divise en deux jusqu’aux listes de taille 0 ou 1. Deux indices permettent de fusionner les moitiés triées en prenant la plus petite tête. O(n) par niveau et O(log n) niveaux donnent O(n log n), avec un tampon auxiliaire.\n\n## Choisir selon les données\nUn tri stable conserve l’ordre relatif des clés égales. Privilégier la gauche à égalité rend la fusion stable. La sélection par échange peut rompre cet ordre. Pour des entiers de 0 à k, le tri par comptage utilise k+1 compteurs puis restitue les valeurs en O(n+k), sans les comparer deux à deux.\n\n## Application de la fusion\nUne fois la fonction `fusion(a, b)` de l’exercice 2 écrite, la partie récursive du tri tient en quelques lignes.\n\n```python\ndef tri_fusion(t):\n    if len(t) <= 1:\n        return t[:]\n    m = len(t) // 2\n    gauche = tri_fusion(t[:m])\n    droite = tri_fusion(t[m:])\n    return fusion(gauche, droite)\n```\n\nPour [4, 1, 3, 2], les quatre singletons donnent [1, 4] et [2, 3], puis [1, 2, 3, 4].",
+  "example": "t = [4, 1, 3, 2]\nfor i in range(len(t)):\n    m = i\n    for j in range(i+1, len(t)):\n        if t[j] < t[m]:\n            m = j\n    t[i], t[m] = t[m], t[i]\n    print(t)",
+  "remember": "Distinguez le coût en temps, la mémoire auxiliaire et la stabilité.",
+  "questions": [
+    {
+      "prompt": "Quel tri extrait le minimum restant ?",
+      "options": [
+        "Fusion",
+        "Sélection",
+        "Bulles"
+      ],
+      "answer": 1,
+      "why": "Il le place au début de la zone libre.",
+      "skill": 0
+    },
+    {
+      "prompt": "Condition de fusion linéaire de deux listes ?",
+      "options": [
+        "Tailles identiques",
+        "Entiers positifs",
+        "Listes déjà triées"
+      ],
+      "answer": 2,
+      "why": "Le plus petit est une des deux têtes.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que préserve la stabilité ?",
+      "options": [
+        "Ordre des clés égales",
+        "Taille mémoire",
+        "Position de chaque valeur"
+      ],
+      "answer": 0,
+      "why": "Les ex æquo restent dans le même ordre.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quel tri décale un préfixe trié ?",
+      "options": [
+        "Comptage",
+        "Sélection",
+        "Insertion"
+      ],
+      "answer": 2,
+      "why": "Il ouvre la place de la clé.",
+      "skill": 0
+    },
+    {
+      "prompt": "Combien de niveaux de division de 8 à 1 ?",
+      "options": [
+        "3",
+        "4",
+        "8"
+      ],
+      "answer": 0,
+      "why": "8 devient 4 puis 2 puis 1.",
+      "skill": 1
+    },
+    {
+      "prompt": "Après la première sélection du minimum dans [4,2,1] ?",
+      "options": [
+        "[4,1,2]",
+        "[1,2,4]",
+        "[2,4,1]"
+      ],
+      "answer": 1,
+      "why": "1 et 4 sont échangés.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel est l’ordre de grandeur précis du coût du tri fusion classique ?",
+      "options": [
+        "O(n log n)",
+        "O(n²) au mieux",
+        "O(1)"
+      ],
+      "answer": 0,
+      "why": "Les niveaux logarithmiques ont un coût linéaire.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quel tri convient à un million de notes de 0 à 20 ?",
+      "options": [
+        "Bulles sans arrêt",
+        "Comptage",
+        "Sélection quadratique"
+      ],
+      "answer": 1,
+      "why": "21 compteurs suffisent.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quel tri échange des voisins ?",
+      "options": [
+        "Comptage",
+        "Partition-fusion",
+        "Bulles"
+      ],
+      "answer": 2,
+      "why": "Chaque comparaison porte sur deux cases adjacentes.",
+      "skill": 0
+    },
+    {
+      "prompt": "Pour une fusion stable, quelle tête prendre à égalité ?",
+      "options": [
+        "Au hasard",
+        "Gauche",
+        "Droite"
+      ],
+      "answer": 1,
+      "why": "La moitié gauche venait avant la droite.",
+      "skill": 1
+    },
+    {
+      "prompt": "Pire cas du tri par insertion classique ?",
+      "options": [
+        "Ordre croissant",
+        "Tous égaux",
+        "Ordre décroissant strict"
+      ],
+      "answer": 2,
+      "why": "Chaque clé remonte tout le préfixe.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quelle taille ne demande plus de division ?",
+      "options": [
+        "0 ou 1",
+        "2 ou 3",
+        "Toute taille paire"
+      ],
+      "answer": 0,
+      "why": "Une liste singleton est déjà triée.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que signifie en place ici ?",
+      "options": [
+        "Temps constant",
+        "Aucune écriture",
+        "Mémoire supplémentaire constante"
+      ],
+      "answer": 2,
+      "why": "Quelques variables suffisent.",
+      "skill": 2
+    },
+    {
+      "prompt": "Après une passe de bulles de gauche à droite, où est un maximum ?",
+      "options": [
+        "À la fin",
+        "Au début",
+        "Au milieu"
+      ],
+      "answer": 0,
+      "why": "Les échanges le poussent vers la droite.",
+      "skill": 0
+    },
+    {
+      "prompt": "Premier élément de la fusion de [2,8] et [1,9] ?",
+      "options": [
+        "8",
+        "1",
+        "2"
+      ],
+      "answer": 1,
+      "why": "On compare 2 et 1.",
+      "skill": 1
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Insertion",
+      "signature": "tri(t)",
+      "task": "Renvoyez une copie triée par insertion, sans sorted ni sort.",
+      "hint": "Décalez les valeurs plus grandes que la clé.",
+      "why": "Le préfixe est trié avant chaque tour. Les décalages conservent l’ordre relatif des clés égales.",
+      "solution": "def tri(t):\n    a = t[:]\n    for i in range(1,len(a)):\n        x,j = a[i],i\n        while j > 0 and a[j-1] > x:\n            a[j] = a[j-1]\n            j -= 1\n        a[j] = x\n    return a",
+      "tests": [
+        {
+          "call": "tri([3,1,2])",
+          "expected": "[1,2,3]"
+        },
+        {
+          "call": "tri([])",
+          "expected": "[]"
+        },
+        {
+          "call": "tri([2,2,-1])",
+          "expected": "[-1,2,2]"
+        }
+      ]
+    },
+    {
+      "title": "Fusion linéaire",
+      "signature": "fusion(a, b)",
+      "task": "Fusionnez deux listes triées en ordre croissant sans les retrier.",
+      "hint": "Maintenez un indice par liste.",
+      "why": "Chaque tour consomme une tête. Quand une liste est épuisée, le suffixe restant est déjà trié.",
+      "solution": "def fusion(a, b):\n    i = j = 0\n    r = []\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            r.append(a[i])\n            i += 1\n        else:\n            r.append(b[j])\n            j += 1\n    return r + a[i:] + b[j:]",
+      "tests": [
+        {
+          "call": "fusion([1,3],[2,4])",
+          "expected": "[1,2,3,4]"
+        },
+        {
+          "call": "fusion([],[2])",
+          "expected": "[2]"
+        },
+        {
+          "call": "fusion([1,2],[1])",
+          "expected": "[1,1,2]"
+        }
+      ]
+    },
+    {
+      "title": "Comptage",
+      "signature": "trier(t)",
+      "task": "Triez par comptage des entiers de 0 à 5 inclus.",
+      "hint": "Utilisez six compteurs.",
+      "why": "Reconstruisez la liste en répétant chaque valeur selon son effectif.",
+      "solution": "def trier(t):\n    c = [0]*6\n    for x in t:\n        c[x] += 1\n    r = []\n    for i in range(6):\n        r += [i]*c[i]\n    return r",
+      "tests": [
+        {
+          "call": "trier([5,0,2,2])",
+          "expected": "[0,2,2,5]"
+        },
+        {
+          "call": "trier([])",
+          "expected": "[]"
+        },
+        {
+          "call": "trier([1])",
+          "expected": "[1]"
+        }
+      ]
+    },
+    {
+      "title": "Passe de bulles",
+      "signature": "passe(t)",
+      "task": "Renvoyez la liste après une seule passe de bulles croissante de gauche à droite.",
+      "hint": "Comparez chaque paire adjacente une fois.",
+      "why": "Le plus grand des deux voisins avance à chaque comparaison. Une passe ne trie pas toujours tout.",
+      "solution": "def passe(t):\n    a = t[:]\n    for i in range(len(a)-1):\n        if a[i] > a[i+1]:\n            a[i],a[i+1] = a[i+1],a[i]\n    return a",
+      "tests": [
+        {
+          "call": "passe([3,2,1])",
+          "expected": "[2,1,3]"
+        },
+        {
+          "call": "passe([])",
+          "expected": "[]"
+        },
+        {
+          "call": "passe([1,2])",
+          "expected": "[1,2]"
+        }
+      ]
+    }
+  ]
+}

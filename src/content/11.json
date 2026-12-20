@@ -1,0 +1,280 @@
+{
+  "objective": "Spécifier une fonction et concevoir des tests qui révèlent ses défauts.",
+  "prereq": "Fonctions et collections",
+  "pitfall": "Un test qui utilise la fonction elle-même pour calculer la sortie attendue peut reproduire exactement son erreur.",
+  "title": "Qualité des programmes",
+  "subtitle": "Contrats, effets de bord et tests",
+  "skills": [
+    "Spécification",
+    "Effets de bord",
+    "Tests"
+  ],
+  "lesson": "## Écrire avant de coder\nUne signature donne le nom et les paramètres. Précisez le type et le domaine de chaque entrée (précondition), puis la relation attendue entre résultat et entrées (postcondition). Documentez les décisions, par exemple le choix d’un dictionnaire pour retrouver les quantités par référence.\n\n## Repérer les mutations\nUne expression comme `x+1` fournit une valeur. Une instruction comme `x = 1` organise le calcul. Un appel peut aussi modifier la liste reçue, écrire un fichier ou afficher un message. Documentez ces effets ou copiez les données.\n\n## Construire un jeu de tests\nPartitionnez les entrées en familles de comportement comparable. Pour une alarme au-dessus de 80, testez 79, 80 et 81. Écrivez les résultats attendus avant les appels. Ajoutez les entrées invalides pour lesquelles le contrat demande une assertion. Une batterie de tests ne constitue généralement pas une preuve.",
+  "example": "def alarme(t):\n    # Entrée en °C, alarme strictement au-dessus de 80\n    return t > 80\n\nassert alarme(79) == False\nassert alarme(80) == False\nassert alarme(81) == True\nprint(\"Trois tests réussis\")",
+  "remember": "Testez les frontières et vérifiez aussi l’état des paramètres modifiables après l’appel.",
+  "questions": [
+    {
+      "prompt": "Quand une précondition doit-elle être vraie ?",
+      "options": [
+        "Seulement à la sortie",
+        "Jamais",
+        "À l’entrée"
+      ],
+      "answer": 2,
+      "why": "Elle délimite les appels admis.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel appel modifie t ?",
+      "options": [
+        "t.append(3)",
+        "len(t)",
+        "t[:]"
+      ],
+      "answer": 0,
+      "why": "append ajoute à la liste existante.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que consigner avec les entrées d’un test ?",
+      "options": [
+        "Nom du PC",
+        "Sortie attendue",
+        "Couleur du texte"
+      ],
+      "answer": 1,
+      "why": "La comparaison exige une référence.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quel élément décrit le résultat garanti ?",
+      "options": [
+        "Postcondition",
+        "Indice",
+        "Import"
+      ],
+      "answer": 0,
+      "why": "Elle décrit la sortie pour une entrée valide.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel exemple est une expression ?",
+      "options": [
+        "return x",
+        "x+1",
+        "x = 1"
+      ],
+      "answer": 1,
+      "why": "La somme possède une valeur.",
+      "skill": 1
+    },
+    {
+      "prompt": "Précondition de t[0] pour une liste ?",
+      "options": [
+        "len(t) == 0",
+        "t est triée",
+        "len(t) > 0"
+      ],
+      "answer": 2,
+      "why": "Le premier élément doit exister.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel effet a print ?",
+      "options": [
+        "Copie profonde",
+        "Écriture dans la console",
+        "Tri de liste"
+      ],
+      "answer": 1,
+      "why": "L’affichage est observable hors de la fonction.",
+      "skill": 1
+    },
+    {
+      "prompt": "Pour x >= 10 sur les entiers, quel trio cible la frontière ?",
+      "options": [
+        "1,2,3",
+        "20,30,40",
+        "9,10,11"
+      ],
+      "answer": 2,
+      "why": "Il couvre avant, sur et après le seuil.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quel commentaire est le plus utile ?",
+      "options": [
+        "Pourquoi la borne est exclue",
+        "i augmente pour i += 1",
+        "Ceci est du code"
+      ],
+      "answer": 0,
+      "why": "La justification précise une décision.",
+      "skill": 0
+    },
+    {
+      "prompt": "Comment préserver une liste plate d’entiers avant modification ?",
+      "options": [
+        "Faire u=t",
+        "Faire t.pop()",
+        "Travailler sur t[:]"
+      ],
+      "answer": 2,
+      "why": "La copie a ses propres cases.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quelle entrée exclure pour une moyenne ordinaire ?",
+      "options": [
+        "Liste vide",
+        "Liste négative",
+        "Liste singleton"
+      ],
+      "answer": 0,
+      "why": "L’effectif au dénominateur doit être non nul.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel appel modifie la longueur d’une liste non vide ?",
+      "options": [
+        "len(t)",
+        "t.pop()",
+        "t[0]"
+      ],
+      "answer": 1,
+      "why": "Le dernier élément est retiré.",
+      "skill": 1
+    },
+    {
+      "prompt": "Des tests réussis prouvent-ils toujours la correction ?",
+      "options": [
+        "Non",
+        "Oui",
+        "Avec trois tests"
+      ],
+      "answer": 0,
+      "why": "Des cas non testés peuvent échouer.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quel contrat convient à une distance physique ?",
+      "options": [
+        "Une chaîne obligatoire",
+        "Résultat positif ou nul",
+        "Résultat négatif strict"
+      ],
+      "answer": 1,
+      "why": "La distance peut être nulle.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel objet peut être modifié en place ?",
+      "options": [
+        "Entier",
+        "Chaîne",
+        "Dictionnaire"
+      ],
+      "answer": 2,
+      "why": "On peut ajouter une clé au dictionnaire.",
+      "skill": 1
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Borner une consigne",
+      "signature": "borner(x, a, b)",
+      "task": "Imposez a ≤ b avec assert puis limitez x à [a,b].",
+      "hint": "Traitez les deux dépassements séparément.",
+      "why": "La précondition garantit un intervalle valide. Chaque sortie satisfait les bornes.",
+      "solution": "def borner(x, a, b):\n    assert a <= b\n    if x < a:\n        return a\n    if x > b:\n        return b\n    return x",
+      "tests": [
+        {
+          "call": "borner(3,1,4)",
+          "expected": "3"
+        },
+        {
+          "call": "borner(-1,0,4)",
+          "expected": "0"
+        },
+        {
+          "call": "borner(5,1,4)",
+          "expected": "4"
+        },
+        {
+          "call": "borner(2,3,1)",
+          "expected": "AssertionError"
+        }
+      ]
+    },
+    {
+      "title": "Test de frontière",
+      "signature": "jeu(s)",
+      "task": "Une alarme se déclenche strictement au-dessus de s. Construisez les trois couples (entrée, booléen attendu) juste avant, au seuil et juste après, dans cet ordre, pour des entiers.",
+      "hint": "Le cas égal n’active rien.",
+      "why": "Les valeurs voisines détectent une confusion entre supérieur strict et large.",
+      "solution": "def jeu(s):\n    return [(s-1,False),(s,False),(s+1,True)]",
+      "tests": [
+        {
+          "call": "jeu(10)",
+          "expected": "[(9,False),(10,False),(11,True)]"
+        },
+        {
+          "call": "jeu(0)",
+          "expected": "[(-1,False),(0,False),(1,True)]"
+        },
+        {
+          "call": "jeu(-2)",
+          "expected": "[(-3,False),(-2,False),(-1,True)]"
+        }
+      ]
+    },
+    {
+      "title": "Rapport sécurisé",
+      "signature": "rapport(a, b)",
+      "task": "Exigez b non nul par assertion, puis renvoyez a/b.",
+      "hint": "Une valeur négative reste valide.",
+      "why": "Le contrat exclut seulement zéro et permet les rapports négatifs.",
+      "solution": "def rapport(a, b):\n    assert b != 0\n    return a/b",
+      "tests": [
+        {
+          "call": "rapport(5,2)",
+          "expected": "2.5"
+        },
+        {
+          "call": "rapport(0,-1)",
+          "expected": "0"
+        },
+        {
+          "call": "rapport(2,0)",
+          "expected": "AssertionError"
+        }
+      ]
+    },
+    {
+      "title": "Lecture contrôlée",
+      "signature": "element(t, i)",
+      "task": "Renvoyez la valeur d’indice i. Pour cet entier i, imposez par assertion 0 ≤ i < len(t).",
+      "hint": "Excluez explicitement les indices négatifs.",
+      "why": "Les deux bornes assurent que la lecture respecte le domaine demandé.",
+      "solution": "def element(t, i):\n    assert 0 <= i < len(t)\n    return t[i]",
+      "tests": [
+        {
+          "call": "element([4,2],1)",
+          "expected": "2"
+        },
+        {
+          "call": "element([1],-1)",
+          "expected": "AssertionError"
+        },
+        {
+          "call": "element([],0)",
+          "expected": "AssertionError"
+        },
+        {
+          "call": "element([1],1)",
+          "expected": "AssertionError"
+        }
+      ]
+    }
+  ]
+}

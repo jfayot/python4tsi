@@ -1,0 +1,41 @@
+{
+  "name": "python4tsi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run src && python3 tests/solutions.py",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/theme-one-dark": "^6.1.2",
+    "codemirror": "^6.0.1",
+    "@codemirror/view": "^6.38.1",
+    "@codemirror/commands": "^6.8.1",
+    "@fontsource-variable/manrope": "^5.2.5",
+    "@fontsource-variable/inter": "^5.2.5",
+    "lucide-react": "^0.540.0",
+    "idb-keyval": "^6.2.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-router-dom": "^7.8.0",
+    "react-markdown": "^10.1.0",
+    "pyodide": "0.27.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.2",
+    "vite": "^7.1.3",
+    "vitest": "^3.2.4",
+    "typescript": "^5.9.2",
+    "tailwindcss": "^4.1.12",
+    "@tailwindcss/vite": "^4.1.12",
+    "prettier": "^3.6.2"
+  }
+}

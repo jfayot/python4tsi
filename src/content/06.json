@@ -1,0 +1,272 @@
+{
+  "objective": "Passer d’un fichier brut à une série de mesures et à un graphique.",
+  "prereq": "Listes et compréhensions",
+  "pitfall": "Deux lectures successives ne recommencent pas au début. Le curseur avance à chaque lecture.",
+  "title": "Fichiers et bibliothèques",
+  "subtitle": "Données, statistiques et graphiques",
+  "skills": [
+    "Fichiers",
+    "Modules",
+    "Statistiques"
+  ],
+  "lesson": "## Lire des mesures\nLa sandbox fournit `mesures.txt` contenant trois lignes 2, 4 et 9. `open(nom, \"r\")` ouvre en lecture. `read()` lit le reste, `readline()` une ligne et `readlines()` une liste de lignes. `split()` découpe sur les espaces et retours à la ligne. `int(s)` convertit un texte entier. Fermez le fichier avec `close()`. En mode `\"w\"`, `write(texte)` écrit dans un fichier réinitialisé.\n\n## Réutiliser un module\n`import math as m` permet `m.sqrt(9)` (racine carrée). `from statistics import mean` importe la moyenne arithmétique. Pour n mesures, la moyenne vaut la somme divisée par n. La médiane sépare la série ordonnée en deux moitiés.\n\n## Visualiser\nRegroupez les mesures en classes disjointes puis tracez les effectifs. La fonction de la sandbox `graphique(liste)` dessine une barre par valeur positive ou nulle. Vérifiez le titre, les unités et l’échelle avant interprétation.\n\n## Application en physique\nOn échantillonne une vitesse en m/s à intervalles réguliers de h secondes. Entre deux mesures, approchez la distance par l’aire du trapèze de hauteur h et de bases les deux vitesses. Additionnez ces aires pour obtenir la distance totale si les vitesses sont positives.\n\n```python\ndef distance(v, h):\n    d = 0\n    for i in range(1, len(v)):\n        d += h * (v[i-1] + v[i]) / 2\n    return d\n\nprint(distance([0, 4, 6], 2))\n```\n\nLe premier intervalle donne 4 m et le second 10 m. Le résultat vaut 14 m.",
+  "example": "from statistics import mean\nf = open(\"mesures.txt\", \"r\")\nvaleurs = [int(s) for s in f.read().split()]\nf.close()\nprint(mean(valeurs))\ngraphique(valeurs)",
+  "remember": "Les lectures fournissent du texte. Convertissez les valeurs avant toute opération numérique.",
+  "questions": [
+    {
+      "prompt": "Quel mode lit un fichier ?",
+      "options": [
+        "r",
+        "w",
+        "x"
+      ],
+      "answer": 0,
+      "why": "r correspond à la lecture.",
+      "skill": 0
+    },
+    {
+      "prompt": "Après import math as m, quelle racine utiliser ?",
+      "options": [
+        "sqrt.m(4)",
+        "m.sqrt(4)",
+        "math.sqrt(4)"
+      ],
+      "answer": 1,
+      "why": "Le nom local du module est m.",
+      "skill": 1
+    },
+    {
+      "prompt": "Moyenne de 2, 4 et 9 ?",
+      "options": [
+        "4",
+        "15",
+        "5"
+      ],
+      "answer": 2,
+      "why": "15 divisé par 3 vaut 5.",
+      "skill": 2
+    },
+    {
+      "prompt": "Que renvoie readlines() ?",
+      "options": [
+        "Un graphique",
+        "Une liste de lignes",
+        "Un nombre"
+      ],
+      "answer": 1,
+      "why": "Chaque ligne devient un élément.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel mot introduit un alias ?",
+      "options": [
+        "def",
+        "is",
+        "as"
+      ],
+      "answer": 2,
+      "why": "as choisit le nom local.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quelle méthode ferme un fichier ?",
+      "options": [
+        "close()",
+        "stop()",
+        "end()"
+      ],
+      "answer": 0,
+      "why": "close libère la ressource.",
+      "skill": 0
+    },
+    {
+      "prompt": "Comment importer seulement mean ?",
+      "options": [
+        "import mean from statistics",
+        "from mean import statistics",
+        "from statistics import mean"
+      ],
+      "answer": 2,
+      "why": "Le module suit from.",
+      "skill": 1
+    },
+    {
+      "prompt": "Médiane de 9, 1, 3 ?",
+      "options": [
+        "3",
+        "9",
+        "1"
+      ],
+      "answer": 0,
+      "why": "L’ordre croissant donne 1, 3, 9.",
+      "skill": 2
+    },
+    {
+      "prompt": "Que produit \"2 4\".split() ?",
+      "options": [
+        "\"24\"",
+        "[\"2\",\"4\"]",
+        "[2,4]"
+      ],
+      "answer": 1,
+      "why": "Le découpage conserve du texte.",
+      "skill": 0
+    },
+    {
+      "prompt": "Après import math, quel appel est valide ?",
+      "options": [
+        "math.sqrt(9)",
+        "sqrt(9)",
+        "math(9)"
+      ],
+      "answer": 0,
+      "why": "La fonction appartient au module.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quel mode écrase le contenu précédent à l’ouverture ?",
+      "options": [
+        "a",
+        "w",
+        "r"
+      ],
+      "answer": 1,
+      "why": "w initialise un fichier vide.",
+      "skill": 0
+    },
+    {
+      "prompt": "Après from math import sqrt, comment calculer la racine de 16 ?",
+      "options": [
+        "math.sqrt(16)",
+        "sqrt.math(16)",
+        "sqrt(16)"
+      ],
+      "answer": 2,
+      "why": "Le nom sqrt est importé directement.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quelle somme des effectifs pour 8 mesures classées une fois ?",
+      "options": [
+        "16",
+        "8",
+        "1"
+      ],
+      "answer": 1,
+      "why": "Chaque observation contribue une fois.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quel appel lit une ligne ?",
+      "options": [
+        "f.write()",
+        "f.close()",
+        "f.readline()"
+      ],
+      "answer": 2,
+      "why": "readline avance jusqu’à la fin de ligne.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel module fournit mean ?",
+      "options": [
+        "statistics",
+        "math",
+        "collections"
+      ],
+      "answer": 0,
+      "why": "statistics rassemble des outils statistiques.",
+      "skill": 1
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Charger un fichier",
+      "signature": "lire(nom)",
+      "task": "Lisez les entiers séparés par des espaces ou retours à la ligne. mesures.txt contient 2 4 9, vide.txt est vide et essai.txt contient −1 3.",
+      "hint": "Utilisez read puis split et int.",
+      "why": "On ferme le fichier après lecture et on convertit chaque mot indépendamment.",
+      "solution": "def lire(nom):\n    f = open(nom,\"r\")\n    texte = f.read()\n    f.close()\n    return [int(x) for x in texte.split()]",
+      "tests": [
+        {
+          "call": "lire(\"mesures.txt\")",
+          "expected": "[2,4,9]"
+        },
+        {
+          "call": "lire(\"vide.txt\")",
+          "expected": "[]"
+        },
+        {
+          "call": "lire(\"essai.txt\")",
+          "expected": "[-1,3]"
+        }
+      ]
+    },
+    {
+      "title": "Histogramme",
+      "signature": "classes(t)",
+      "task": "Renvoyez les effectifs des classes [0,10[, [10,20[, [20,30[ pour des entiers de 0 à 29. Pour le visualiser, ajoutez après la fonction un appel à graphique(classes([0,9,10,20])).",
+      "hint": "Le quotient par 10 donne la classe.",
+      "why": "Trois compteurs suffisent, l’indice est la dizaine de chaque mesure.",
+      "solution": "def classes(t):\n    c = [0,0,0]\n    for x in t:\n        c[x//10] += 1\n    return c",
+      "tests": [
+        {
+          "call": "classes([0,9,10,20])",
+          "expected": "[2,1,1]"
+        },
+        {
+          "call": "classes([])",
+          "expected": "[0,0,0]"
+        },
+        {
+          "call": "classes([29])",
+          "expected": "[0,0,1]"
+        }
+      ]
+    },
+    {
+      "title": "Moyenne",
+      "signature": "moyenne(t)",
+      "task": "Renvoyez la moyenne de mesures non vides. Le module statistics fournit mean(liste).",
+      "hint": "Importez mean ou cumulez les mesures.",
+      "why": "La fonction mean calcule la somme divisée par l’effectif.",
+      "solution": "def moyenne(t):\n    from statistics import mean\n    return mean(t)",
+      "tests": [
+        {
+          "call": "moyenne([2,4,9])",
+          "expected": "5"
+        },
+        {
+          "call": "moyenne([1,2])",
+          "expected": "1.5"
+        },
+        {
+          "call": "moyenne([-1])",
+          "expected": "-1"
+        }
+      ]
+    },
+    {
+      "title": "Décoder une ligne",
+      "signature": "decoder(ligne)",
+      "task": "Convertissez une ligne de mesures entières séparées par des espaces en liste d’entiers.",
+      "hint": "split accepte plusieurs espaces.",
+      "why": "La compréhension applique int à chaque fragment non vide.",
+      "solution": "def decoder(ligne):\n    return [int(x) for x in ligne.split()]",
+      "tests": [
+        {
+          "call": "decoder(\"2  3\")",
+          "expected": "[2,3]"
+        },
+        {
+          "call": "decoder(\"\")",
+          "expected": "[]"
+        },
+        {
+          "call": "decoder(\" -1 0 \")",
+          "expected": "[-1,0]"
+        }
+      ]
+    }
+  ]
+}

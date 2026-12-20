@@ -1,0 +1,280 @@
+{
+  "objective": "Transformer une formule en fonction réutilisable avec un contrat précis.",
+  "prereq": "Conditions et boucles",
+  "pitfall": "Les parenthèses comptent. Écrire f désigne la fonction, écrire f(3) demande son résultat.",
+  "title": "Fonctions",
+  "subtitle": "Paramètres, portée et valeurs de retour",
+  "skills": [
+    "Appel",
+    "Portée",
+    "Contrat"
+  ],
+  "lesson": "## Isoler une opération\n`def aire(a, b):` définit la signature. Un appel comme `aire(2 + 1, 4)` évalue les arguments puis lie les paramètres locaux aux valeurs obtenues. `return` termine immédiatement la fonction, même dans une boucle. Sans retour explicite, le résultat est `None`.\n\n## Comprendre la portée\nUn nom lu dans une fonction est recherché localement puis dans l’environnement englobant, notamment le module. Une affectation dans le corps crée normalement un nom local. Passez les données comme paramètres pour rendre la fonction réutilisable.\n\n## Rédiger un contrat\nIndiquez en commentaire le rôle, les unités, les entrées admissibles et le résultat. Une assertion `assert condition` interrompt le programme si la condition est fausse. Testez des valeurs courantes et les bornes.",
+  "example": "def vitesse(d, t):\n    # d en m, t strictement positif en s\n    assert t > 0\n    return d / t\n\nassert vitesse(0, 3) == 0\nprint(vitesse(120, 10))",
+  "remember": "Afficher un résultat ne permet pas de le réutiliser. Renvoyez-le avec return.",
+  "questions": [
+    {
+      "prompt": "Quel mot définit une fonction ?",
+      "options": [
+        "def",
+        "return",
+        "for"
+      ],
+      "answer": 0,
+      "why": "def introduit la signature.",
+      "skill": 0
+    },
+    {
+      "prompt": "Où vit un paramètre ?",
+      "options": [
+        "Dans le fichier entier",
+        "Dans l’appel courant",
+        "Dans toutes les fonctions"
+      ],
+      "answer": 1,
+      "why": "Chaque appel a ses liaisons locales.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que produit assert False en exécution normale ?",
+      "options": [
+        "False",
+        "Aucun effet",
+        "Un arrêt avec erreur"
+      ],
+      "answer": 2,
+      "why": "Une AssertionError est levée.",
+      "skill": 2
+    },
+    {
+      "prompt": "Que renvoie une fonction sans return ?",
+      "options": [
+        "True",
+        "None",
+        "0"
+      ],
+      "answer": 1,
+      "why": "Le retour implicite vaut None.",
+      "skill": 0
+    },
+    {
+      "prompt": "Une affectation locale de x change-t-elle le global entier x ?",
+      "options": [
+        "Toujours",
+        "Seulement si x vaut zéro",
+        "Non"
+      ],
+      "answer": 2,
+      "why": "Les deux noms ont une portée distincte.",
+      "skill": 1
+    },
+    {
+      "prompt": "Si f(x) renvoie x*x, combien vaut f(2+1) ?",
+      "options": [
+        "9",
+        "5",
+        "6"
+      ],
+      "answer": 0,
+      "why": "L’argument vaut 3 avant l’appel.",
+      "skill": 0
+    },
+    {
+      "prompt": "Deux appels partagent-ils leurs paramètres locaux ?",
+      "options": [
+        "Oui",
+        "Pour les nombres seulement",
+        "Non"
+      ],
+      "answer": 2,
+      "why": "Chaque appel crée un cadre distinct.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quel prérequis pour 1/t ?",
+      "options": [
+        "t != 0",
+        "t == 0",
+        "t > 1"
+      ],
+      "answer": 0,
+      "why": "Tout réel non nul convient.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quelle instruction transmet le double de n ?",
+      "options": [
+        "n = 2*n",
+        "return 2*n",
+        "print(2*n)"
+      ],
+      "answer": 1,
+      "why": "return fournit la valeur à l’appelant.",
+      "skill": 0
+    },
+    {
+      "prompt": "Où Python peut-il lire une constante définie au niveau du module ?",
+      "options": [
+        "Dans une fonction sans nom local homonyme",
+        "Uniquement dans une boucle",
+        "Nulle part"
+      ],
+      "answer": 0,
+      "why": "La portée globale est consultée à défaut de liaison locale.",
+      "skill": 1
+    },
+    {
+      "prompt": "Si f(x) renvoie x+1, que vaut f(f(1)) ?",
+      "options": [
+        "1",
+        "3",
+        "2"
+      ],
+      "answer": 1,
+      "why": "L’appel interne donne 2 puis l’externe 3.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel choix limite les dépendances globales ?",
+      "options": [
+        "Lire uniquement des globales",
+        "Réutiliser le même nom partout",
+        "Passer les données en paramètres"
+      ],
+      "answer": 2,
+      "why": "Les entrées deviennent explicites.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quel test vérifie un résultat de fonction ?",
+      "options": [
+        "print(4)",
+        "assert f(2) == 4",
+        "assert f(2) = 4"
+      ],
+      "answer": 1,
+      "why": "Une comparaison fournit le booléen attendu.",
+      "skill": 2
+    },
+    {
+      "prompt": "Dans une boucle, return quitte quoi ?",
+      "options": [
+        "Un seul tour",
+        "Seulement la boucle",
+        "La fonction"
+      ],
+      "answer": 2,
+      "why": "L’appel prend fin immédiatement.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quand l’expression fournie comme argument est-elle calculée ?",
+      "options": [
+        "Avant le corps",
+        "Après le retour",
+        "À la définition"
+      ],
+      "answer": 0,
+      "why": "Python évalue les arguments avant d’exécuter la fonction.",
+      "skill": 0
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Vitesse moyenne",
+      "signature": "vitesse(d, t)",
+      "task": "Renvoyez d/t et imposez t strictement positif par assertion.",
+      "hint": "Écrivez assert avant la division.",
+      "why": "Valider le domaine évite une division par zéro et exclut une durée négative.",
+      "solution": "def vitesse(d, t):\n    assert t > 0\n    return d / t",
+      "tests": [
+        {
+          "call": "vitesse(10, 2)",
+          "expected": "5"
+        },
+        {
+          "call": "vitesse(0, 4)",
+          "expected": "0"
+        },
+        {
+          "call": "vitesse(9, 0)",
+          "expected": "AssertionError"
+        }
+      ]
+    },
+    {
+      "title": "Étalonnage",
+      "signature": "calibrer(x, gain, offset)",
+      "task": "Appliquez gain × x + offset, puis limitez la mesure entre 0 et 100 inclus.",
+      "hint": "Calculez une valeur locale avant les deux tests.",
+      "why": "Les deux sorties anticipées saturent la mesure. À l’intérieur de la plage, on garde la valeur calculée.",
+      "solution": "def calibrer(x, gain, offset):\n    y = gain*x + offset\n    if y < 0:\n        return 0\n    if y > 100:\n        return 100\n    return y",
+      "tests": [
+        {
+          "call": "calibrer(4, 2, 1)",
+          "expected": "9"
+        },
+        {
+          "call": "calibrer(-4, 1, 0)",
+          "expected": "0"
+        },
+        {
+          "call": "calibrer(75, 2, 0)",
+          "expected": "100"
+        }
+      ]
+    },
+    {
+      "title": "Prix remisé",
+      "signature": "prix(p, remise)",
+      "task": "Renvoyez le prix après remise en pourcentage. Exigez par assertion une remise entre 0 et 100 inclus.",
+      "hint": "Le facteur vaut 1 moins la fraction retirée.",
+      "why": "On vérifie les bornes avant de multiplier par la fraction restante.",
+      "solution": "def prix(p, remise):\n    assert 0 <= remise <= 100\n    return p*(1-remise/100)",
+      "tests": [
+        {
+          "call": "prix(80, 25)",
+          "expected": "60"
+        },
+        {
+          "call": "prix(5, 100)",
+          "expected": "0"
+        },
+        {
+          "call": "prix(10, -1)",
+          "expected": "AssertionError"
+        },
+        {
+          "call": "prix(20, 0)",
+          "expected": "20"
+        }
+      ]
+    },
+    {
+      "title": "Durée de trajet",
+      "signature": "duree(d, v)",
+      "task": "Calculez d/v. Exigez d positive ou nulle et v strictement positive par assertion.",
+      "hint": "Combinez les contraintes avec and.",
+      "why": "Les distances négatives et les vitesses nulles sont hors du domaine.",
+      "solution": "def duree(d, v):\n    assert d >= 0 and v > 0\n    return d/v",
+      "tests": [
+        {
+          "call": "duree(12, 3)",
+          "expected": "4"
+        },
+        {
+          "call": "duree(-1, 2)",
+          "expected": "AssertionError"
+        },
+        {
+          "call": "duree(0, 1)",
+          "expected": "0"
+        },
+        {
+          "call": "duree(2, 0)",
+          "expected": "AssertionError"
+        }
+      ]
+    }
+  ]
+}

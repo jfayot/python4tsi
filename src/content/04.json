@@ -1,0 +1,272 @@
+{
+  "objective": "Choisir une collection adaptée et anticiper les conséquences d’une modification.",
+  "prereq": "Boucles et fonctions",
+  "pitfall": "Après t = t.append(3), t vaut None. La méthode modifie la liste puis renvoie None.",
+  "title": "Structures de données",
+  "subtitle": "Listes, chaînes, tuples et dictionnaires",
+  "skills": [
+    "Séquences",
+    "Mutabilité",
+    "Dictionnaires"
+  ],
+  "lesson": "## Ordonner des valeurs\nChaînes, tuples et listes commencent à l’indice 0. `len(t)` donne la longueur, `t[a:b]` extrait de a inclus à b exclu. `+` concatène et `*` répète. Une chaîne ou un tuple est immuable. Le dépaquetage `x, y = (3, 5)` associe les valeurs dans l’ordre.\n\n## Partager ou copier\n`t = [0] * 4` crée quatre zéros. `t.append(x)` ajoute en fin et `t.pop()` retire et renvoie le dernier élément. `u = t` partage la liste. `u = t[:]` copie seulement le premier niveau. Une compréhension comme `[x*x for x in t]` construit une nouvelle liste.\n\n## Associer des clés\n`d = {}` crée un dictionnaire. `d[\"A\"] = 2` insère ou remplace. Vérifiez la présence d’une clé avec `in` avant lecture. `d.keys()` fournit les clés, `d.items()` les couples et `d.copy()` une copie superficielle.",
+  "example": "a = [2, 4]\nb = a[:]\nb.append(8)\nprint(a, b)\nd = {\"A\": 12, \"B\": 6}\nfor cle, valeur in d.items():\n    print(cle, valeur)",
+  "remember": "Les tranches excluent leur borne droite. Deux noms peuvent désigner une même liste modifiable.",
+  "questions": [
+    {
+      "prompt": "Que vaut \"TSI\"[1] ?",
+      "options": [
+        "I",
+        "S",
+        "T"
+      ],
+      "answer": 1,
+      "why": "Le premier indice est zéro.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quelle structure est modifiable ?",
+      "options": [
+        "Tuple",
+        "Chaîne",
+        "Liste"
+      ],
+      "answer": 2,
+      "why": "Les éléments d’une liste peuvent être réaffectés.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que crée {} ?",
+      "options": [
+        "Un dictionnaire",
+        "Un tuple",
+        "Une liste"
+      ],
+      "answer": 0,
+      "why": "Les accolades vides initialisent un dictionnaire.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quelle longueur pour [0]*4 ?",
+      "options": [
+        "0",
+        "1",
+        "4"
+      ],
+      "answer": 2,
+      "why": "L’élément est répété quatre fois.",
+      "skill": 0
+    },
+    {
+      "prompt": "Que retire t.pop() ?",
+      "options": [
+        "Le dernier élément",
+        "Le premier élément",
+        "Tous les éléments"
+      ],
+      "answer": 0,
+      "why": "Sans argument, pop agit en fin de liste.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que vaut \"abcd\"[1:3] ?",
+      "options": [
+        "ab",
+        "bc",
+        "bcd"
+      ],
+      "answer": 1,
+      "why": "Les indices retenus sont 1 et 2.",
+      "skill": 0
+    },
+    {
+      "prompt": "Après a=[1], b=a, b.append(2), que vaut a ?",
+      "options": [
+        "[1, 2]",
+        "[1]",
+        "[2]"
+      ],
+      "answer": 0,
+      "why": "a et b partagent le même objet.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que donne d.items() en itération ?",
+      "options": [
+        "Les indices",
+        "Des couples clé-valeur",
+        "Les clés seules"
+      ],
+      "answer": 1,
+      "why": "Chaque élément se dépaquette en deux valeurs.",
+      "skill": 2
+    },
+    {
+      "prompt": "Après x,y = (7,9), que vaut y ?",
+      "options": [
+        "7",
+        "(7,9)",
+        "9"
+      ],
+      "answer": 2,
+      "why": "y reçoit le second élément.",
+      "skill": 0
+    },
+    {
+      "prompt": "Que produit t[:] pour une liste ?",
+      "options": [
+        "Un entier",
+        "Une copie superficielle",
+        "Une copie profonde garantie"
+      ],
+      "answer": 1,
+      "why": "Les objets internes restent partagés.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que donne [i*i for i in range(3)] ?",
+      "options": [
+        "[1, 4, 9]",
+        "[0, 2, 4]",
+        "[0, 1, 4]"
+      ],
+      "answer": 2,
+      "why": "On élève 0, 1, 2 au carré.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quelle opération ajoute en fin de liste ?",
+      "options": [
+        "append",
+        "pop",
+        "len"
+      ],
+      "answer": 0,
+      "why": "append modifie la liste en place.",
+      "skill": 1
+    },
+    {
+      "prompt": "Après d={\"a\":1} puis d[\"a\"]=5, combien de clés ?",
+      "options": [
+        "2",
+        "5",
+        "1"
+      ],
+      "answer": 2,
+      "why": "La clé existante est remplacée.",
+      "skill": 2
+    },
+    {
+      "prompt": "Combien vaut len(\"ab\"*3) ?",
+      "options": [
+        "6",
+        "3",
+        "2"
+      ],
+      "answer": 0,
+      "why": "Deux caractères répétés trois fois.",
+      "skill": 0
+    },
+    {
+      "prompt": "Après a=[[0]], b=a[:], b[0][0]=8, que vaut a[0][0] ?",
+      "options": [
+        "1",
+        "8",
+        "0"
+      ],
+      "answer": 1,
+      "why": "La ligne interne est partagée.",
+      "skill": 1
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Carrés",
+      "signature": "carres(t)",
+      "task": "Renvoyez une nouvelle liste des carrés dans l’ordre.",
+      "hint": "Une compréhension parcourt directement t.",
+      "why": "Le produit de x par lui-même est ajouté pour chaque valeur.",
+      "solution": "def carres(t):\n    return [x*x for x in t]",
+      "tests": [
+        {
+          "call": "carres([2, -3])",
+          "expected": "[4, 9]"
+        },
+        {
+          "call": "carres([])",
+          "expected": "[]"
+        },
+        {
+          "call": "carres([0])",
+          "expected": "[0]"
+        }
+      ]
+    },
+    {
+      "title": "Inventaire",
+      "signature": "inventaire(t)",
+      "task": "À partir de couples (nom, quantité), renvoyez un dictionnaire des quantités cumulées par nom.",
+      "hint": "Initialisez à zéro les clés absentes.",
+      "why": "Le dépaquetage sépare chaque couple. Chaque passage augmente le total de la clé correspondante.",
+      "solution": "def inventaire(t):\n    d = {}\n    for nom, q in t:\n        if nom not in d:\n            d[nom] = 0\n        d[nom] += q\n    return d",
+      "tests": [
+        {
+          "call": "inventaire([(\"x\",2),(\"x\",3)])",
+          "expected": "{\"x\":5}"
+        },
+        {
+          "call": "inventaire([])",
+          "expected": "{}"
+        },
+        {
+          "call": "inventaire([(\"a\",1),(\"b\",2)])",
+          "expected": "{\"a\":1,\"b\":2}"
+        }
+      ]
+    },
+    {
+      "title": "Rotation",
+      "signature": "rotation(t)",
+      "task": "Renvoyez une liste où le premier élément passe à la fin. Acceptez la liste vide.",
+      "hint": "Concaténez deux tranches.",
+      "why": "La première tranche ignore le premier élément, la seconde l’isole sans erreur sur le vide.",
+      "solution": "def rotation(t):\n    return t[1:] + t[:1]",
+      "tests": [
+        {
+          "call": "rotation([1,2,3])",
+          "expected": "[2,3,1]"
+        },
+        {
+          "call": "rotation([])",
+          "expected": "[]"
+        },
+        {
+          "call": "rotation([4])",
+          "expected": "[4]"
+        }
+      ]
+    },
+    {
+      "title": "Colonnes",
+      "signature": "colonnes(t)",
+      "task": "Transformez une liste de couples en un tuple contenant les deux listes des premières et secondes coordonnées.",
+      "hint": "Utilisez deux listes distinctes.",
+      "why": "Les append préservent l’ordre de chaque colonne.",
+      "solution": "def colonnes(t):\n    a, b = [], []\n    for x, y in t:\n        a.append(x)\n        b.append(y)\n    return a, b",
+      "tests": [
+        {
+          "call": "colonnes([(1,2),(3,4)])",
+          "expected": "([1,3],[2,4])"
+        },
+        {
+          "call": "colonnes([])",
+          "expected": "([],[])"
+        },
+        {
+          "call": "colonnes([(0,1)])",
+          "expected": "([0],[1])"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "objective": "Comparer deux algorithmes en justifiant le coût dans le pire cas.",
+  "prereq": "Parcours, tris et dichotomie",
+  "pitfall": "Une boucle de n tours qui recopie une liste de taille n à chaque passage est quadratique.",
+  "title": "Complexité algorithmique",
+  "subtitle": "Ordres de grandeur et pire cas",
+  "skills": [
+    "Modèle",
+    "Boucles",
+    "Mémoire"
+  ],
+  "lesson": "## Définir la taille\nChoisissez n (nombre de valeurs, longueur du texte…) et une opération élémentaire, par exemple une comparaison. Le pire cas maximise ce coût pour une taille fixée. En notation O on donne une majoration asymptotique. Cherchez ici l’ordre le plus précis. 3n + 7 est linéaire.\n\n## Compter les tours\nDeux balayages successifs s’additionnent. Deux boucles complètes imbriquées se multiplient. Si le tour i coûte i opérations pour i de 0 à n−1, la somme n(n−1)/2 est quadratique. Diviser par deux à chaque tour donne un coût logarithmique.\n\n## Compter la mémoire\nQuelques indices occupent un espace auxiliaire constant dans le modèle usuel. Copier une tranche de n valeurs demande O(n) temps et mémoire. Comptez aussi les appels récursifs suspendus. Une opération sur un très grand entier Python peut dépendre de sa longueur.",
+  "example": "for n in [4, 8, 16]:\n    c = 0\n    for i in range(n):\n        for j in range(i):\n            c += 1\n    print(n, c)",
+  "remember": "Annoncez toujours la taille d’entrée, l’opération comptée et le cas étudié.",
+  "questions": [
+    {
+      "prompt": "Ordre précis de 4n + 12 ?",
+      "options": [
+        "Quadratique",
+        "Linéaire",
+        "Constant"
+      ],
+      "answer": 1,
+      "why": "Le terme en n domine.",
+      "skill": 0
+    },
+    {
+      "prompt": "Deux boucles successives de n tours constants ?",
+      "options": [
+        "Quadratique",
+        "Logarithmique",
+        "Linéaire"
+      ],
+      "answer": 2,
+      "why": "Le total est 2n.",
+      "skill": 1
+    },
+    {
+      "prompt": "Mémoire auxiliaire d’une copie de liste de taille n ?",
+      "options": [
+        "O(n)",
+        "O(1)",
+        "O(log n)"
+      ],
+      "answer": 0,
+      "why": "La copie possède n cases.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quel cas maximise le coût à taille fixée ?",
+      "options": [
+        "Meilleur",
+        "Médian",
+        "Pire"
+      ],
+      "answer": 2,
+      "why": "On prend le maximum.",
+      "skill": 0
+    },
+    {
+      "prompt": "Deux boucles imbriquées indépendantes de n tours ?",
+      "options": [
+        "Quadratique",
+        "Linéaire",
+        "Constant"
+      ],
+      "answer": 0,
+      "why": "n fois n donne n².",
+      "skill": 1
+    },
+    {
+      "prompt": "Ordre dominant de n² + 100n ?",
+      "options": [
+        "Constant",
+        "Quadratique",
+        "Linéaire"
+      ],
+      "answer": 1,
+      "why": "Le terme carré finit par dominer.",
+      "skill": 0
+    },
+    {
+      "prompt": "Somme de i pour i de 0 à n−1 ?",
+      "options": [
+        "n(n−1)/2",
+        "n²",
+        "n"
+      ],
+      "answer": 0,
+      "why": "Les termes extrêmes se regroupent par paires.",
+      "skill": 1
+    },
+    {
+      "prompt": "Espace auxiliaire pour trois indices seulement ?",
+      "options": [
+        "Quadratique",
+        "Constant",
+        "Linéaire"
+      ],
+      "answer": 1,
+      "why": "Le nombre de variables est fixe.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quel paramètre pour un parcours de texte ?",
+      "options": [
+        "Couleur",
+        "Première lettre",
+        "Nombre de caractères"
+      ],
+      "answer": 2,
+      "why": "Le nombre de visites dépend de la longueur.",
+      "skill": 0
+    },
+    {
+      "prompt": "Divisions successives de n par deux jusqu’à 1 ?",
+      "options": [
+        "Exponentiel",
+        "Logarithmique",
+        "Quadratique"
+      ],
+      "answer": 1,
+      "why": "Après k tours on approche n/2ᵏ.",
+      "skill": 1
+    },
+    {
+      "prompt": "Si n double, par quel facteur est multiplié n² ?",
+      "options": [
+        "2",
+        "8",
+        "4"
+      ],
+      "answer": 2,
+      "why": "(2n)² = 4n².",
+      "skill": 0
+    },
+    {
+      "prompt": "Une boucle de n tours avec 5 additions par tour ?",
+      "options": [
+        "5n",
+        "n⁵",
+        "n+5"
+      ],
+      "answer": 0,
+      "why": "Les cinq additions sont répétées n fois.",
+      "skill": 1
+    },
+    {
+      "prompt": "Mémoire de n appels suspendus de taille fixe ?",
+      "options": [
+        "Constante",
+        "Logarithmique",
+        "Linéaire"
+      ],
+      "answer": 2,
+      "why": "Chaque cadre occupe un espace.",
+      "skill": 2
+    },
+    {
+      "prompt": "Accéder à une case par indice valide coûte…",
+      "options": [
+        "Un temps constant",
+        "Un parcours complet",
+        "Un tri"
+      ],
+      "answer": 0,
+      "why": "L’emplacement est calculé directement.",
+      "skill": 0
+    },
+    {
+      "prompt": "Combien de paires i < j pour 4 indices ?",
+      "options": [
+        "16",
+        "6",
+        "8"
+      ],
+      "answer": 1,
+      "why": "4 × 3 / 2 vaut 6.",
+      "skill": 1
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Nombre de couples",
+      "signature": "couples(n)",
+      "task": "Comptez les couples 0 ≤ i < j < n en temps constant dans le modèle usuel.",
+      "hint": "La somme de 0 à n−1 est connue.",
+      "why": "Chaque paire ordonnée distincte est comptée deux fois sans la restriction i < j.",
+      "solution": "def couples(n):\n    return n*(n-1)//2",
+      "tests": [
+        {
+          "call": "couples(4)",
+          "expected": "6"
+        },
+        {
+          "call": "couples(0)",
+          "expected": "0"
+        },
+        {
+          "call": "couples(1)",
+          "expected": "0"
+        },
+        {
+          "call": "couples(10)",
+          "expected": "45"
+        }
+      ]
+    },
+    {
+      "title": "Compter les comparaisons",
+      "signature": "cout(t, x)",
+      "task": "Comptez les comparaisons à x avant arrêt d’une recherche séquentielle, succès inclus.",
+      "hint": "Arrêtez au premier succès.",
+      "why": "Une seule comparaison est effectuée par élément visité. Le pire cas est la longueur.",
+      "solution": "def cout(t, x):\n    c = 0\n    for v in t:\n        c += 1\n        if v == x:\n            break\n    return c",
+      "tests": [
+        {
+          "call": "cout([1,2,3],2)",
+          "expected": "2"
+        },
+        {
+          "call": "cout([],0)",
+          "expected": "0"
+        },
+        {
+          "call": "cout([1,2],4)",
+          "expected": "2"
+        }
+      ]
+    },
+    {
+      "title": "Boucle triangulaire",
+      "signature": "triangle(n)",
+      "task": "Donnez en temps constant le nombre de passages pour i allant de 1 à n inclus et j allant de 1 à i inclus.",
+      "hint": "Sommez les n premiers entiers.",
+      "why": "Chaque tour externe ajoute i passages, la somme arithmétique évite les deux boucles.",
+      "solution": "def triangle(n):\n    return n*(n+1)//2",
+      "tests": [
+        {
+          "call": "triangle(4)",
+          "expected": "10"
+        },
+        {
+          "call": "triangle(0)",
+          "expected": "0"
+        },
+        {
+          "call": "triangle(10)",
+          "expected": "55"
+        }
+      ]
+    },
+    {
+      "title": "Coût logarithmique",
+      "signature": "cout(n)",
+      "task": "Comptez les tours de la boucle qui remplace n par n//2 tant que n > 1, pour n ≥ 1.",
+      "hint": "Comptez chaque division.",
+      "why": "Le compteur donne la partie entière du logarithme en base deux.",
+      "solution": "def cout(n):\n    c = 0\n    while n > 1:\n        n //= 2\n        c += 1\n    return c",
+      "tests": [
+        {
+          "call": "cout(8)",
+          "expected": "3"
+        },
+        {
+          "call": "cout(1)",
+          "expected": "0"
+        },
+        {
+          "call": "cout(7)",
+          "expected": "2"
+        }
+      ]
+    }
+  ]
+}

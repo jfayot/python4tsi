@@ -1,0 +1,272 @@
+{
+  "objective": "Reconnaître les erreurs de représentation et choisir un critère de proximité.",
+  "prereq": "Types numériques et puissances",
+  "pitfall": "Une tolérance unique de 0,01 peut être excessive pour des millimètres et trop faible pour de grandes distances en mètres.",
+  "title": "Nombres flottants",
+  "subtitle": "Précision et erreurs numériques",
+  "skills": [
+    "Représentation",
+    "Arrondi",
+    "Comparaison"
+  ],
+  "lesson": "## Du réel au flottant\nUn réel peut avoir une infinité de décimales. Un décimal possède une écriture décimale finie, mais 0,1 n’a pas d’écriture binaire finie. Un flottant sur un mot de taille fixe représente une collection finie de valeurs. Pour les nombres normalisés, on combine signe, mantisse et puissance de deux. Par exemple 6 = 1,5 × 2². Zéro a une représentation dédiée.\n\n## Propagation des erreurs\nLa mantisse limite les chiffres significatifs. Ajouter une petite correction à une grande valeur peut perdre cette correction. Changer les parenthèses peut donc changer le résultat. Soustraire deux valeurs très proches peut amplifier l’erreur relative.\n\n## Tester avec prudence\nComparez `abs(a-b) <= eps` pour une tolérance absolue eps adaptée aux unités. `abs` donne la valeur absolue. Pour des échelles variables, combinez un seuil absolu et un seuil relatif proportionnel à la plus grande amplitude.",
+  "example": "print(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)\nprint(abs(0.1 + 0.2 - 0.3) < 1e-12)\nprint((1e16 + 1) - 1e16)",
+  "remember": "Choisissez une tolérance cohérente avec l’échelle et la précision des données.",
+  "questions": [
+    {
+      "prompt": "Quelle partie contient les chiffres significatifs ?",
+      "options": [
+        "Mantisse",
+        "Exposant",
+        "Signe"
+      ],
+      "answer": 0,
+      "why": "La mantisse porte la précision.",
+      "skill": 0
+    },
+    {
+      "prompt": "Pourquoi 0.1 est-il approché en binaire ?",
+      "options": [
+        "Entier trop grand",
+        "Écriture binaire infinie",
+        "Nombre négatif"
+      ],
+      "answer": 1,
+      "why": "Un dixième contient un facteur cinq au dénominateur réduit.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quel test mesure un écart absolu ?",
+      "options": [
+        "a-b <= eps",
+        "a+b == eps",
+        "abs(a-b) <= eps"
+      ],
+      "answer": 2,
+      "why": "La valeur absolue traite les deux sens.",
+      "skill": 2
+    },
+    {
+      "prompt": "Que règle l’exposant ?",
+      "options": [
+        "Nombre de variables",
+        "Échelle",
+        "Signe uniquement"
+      ],
+      "answer": 1,
+      "why": "Il fixe une puissance de deux.",
+      "skill": 0
+    },
+    {
+      "prompt": "Peut-on représenter tous les réels sur 64 bits ?",
+      "options": [
+        "Oui",
+        "Seulement en Python",
+        "Non"
+      ],
+      "answer": 2,
+      "why": "Il existe un nombre fini de codes.",
+      "skill": 0
+    },
+    {
+      "prompt": "Que vaut 1.5 × 2³ ?",
+      "options": [
+        "12",
+        "6",
+        "9"
+      ],
+      "answer": 0,
+      "why": "1.5 fois 8 donne 12.",
+      "skill": 0
+    },
+    {
+      "prompt": "En Python usuel, 0.1 + 0.2 == 0.3 ?",
+      "options": [
+        "True",
+        "Erreur",
+        "False"
+      ],
+      "answer": 2,
+      "why": "La somme arrondie dépasse légèrement 0.3.",
+      "skill": 1
+    },
+    {
+      "prompt": "Avec eps=0.01, 2 et 2.005 sont-ils proches ?",
+      "options": [
+        "Oui",
+        "Non",
+        "Seulement si égaux"
+      ],
+      "answer": 0,
+      "why": "L’écart 0.005 est inférieur au seuil.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quelle valeur est exacte en binaire ?",
+      "options": [
+        "0.3",
+        "0.5",
+        "0.1"
+      ],
+      "answer": 1,
+      "why": "Un demi est une puissance de deux.",
+      "skill": 0
+    },
+    {
+      "prompt": "Une petite quantité ajoutée à un très grand flottant peut-elle disparaître ?",
+      "options": [
+        "Oui",
+        "Non",
+        "Seulement si négative"
+      ],
+      "answer": 0,
+      "why": "L’écart entre flottants voisins peut dépasser l’ajout.",
+      "skill": 1
+    },
+    {
+      "prompt": "Combien de valeurs distinctes peut coder un mot de taille fixe ?",
+      "options": [
+        "Aucune",
+        "Un nombre fini",
+        "Une infinité"
+      ],
+      "answer": 1,
+      "why": "Les combinaisons de bits sont finies.",
+      "skill": 0
+    },
+    {
+      "prompt": "L’addition flottante est-elle toujours associative ?",
+      "options": [
+        "Oui",
+        "Sauf pour zéro",
+        "Non"
+      ],
+      "answer": 2,
+      "why": "L’arrondi intervient à chaque opération.",
+      "skill": 1
+    },
+    {
+      "prompt": "Pourquoi prévoir un seuil absolu près de zéro ?",
+      "options": [
+        "Pour changer de base",
+        "Le seuil relatif peut devenir minuscule",
+        "Pour trier"
+      ],
+      "answer": 1,
+      "why": "L’échelle tend elle aussi vers zéro.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quel nombre est décimal mais sans écriture binaire finie ?",
+      "options": [
+        "0.25",
+        "0.5",
+        "0.2"
+      ],
+      "answer": 2,
+      "why": "Un cinquième n’est pas une fraction de dénominateur puissance de deux.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel calcul peut perdre des chiffres significatifs ?",
+      "options": [
+        "Différence de mesures approchées très proches",
+        "Multiplier 1 par 1",
+        "Ajouter zéro à 1"
+      ],
+      "answer": 0,
+      "why": "Les premiers chiffres communs s’annulent.",
+      "skill": 1
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Proximité",
+      "signature": "proches(a, b, eps)",
+      "task": "Testez si l’écart absolu est au plus eps ≥ 0. abs(x) donne la valeur absolue.",
+      "hint": "Soustrayez puis prenez la valeur absolue.",
+      "why": "Le test symétrique accepte aussi une égalité avec la tolérance.",
+      "solution": "def proches(a, b, eps):\n    return abs(a-b) <= eps",
+      "tests": [
+        {
+          "call": "proches(0.1+0.2,0.3,1e-12)",
+          "expected": "True"
+        },
+        {
+          "call": "proches(1,3,1)",
+          "expected": "False"
+        },
+        {
+          "call": "proches(3,2,1)",
+          "expected": "True"
+        }
+      ]
+    },
+    {
+      "title": "Tolérance mixte",
+      "signature": "proche(a, b, atol, rtol)",
+      "task": "Testez si l’écart absolu est au plus le maximum entre atol et rtol fois la plus grande amplitude. max(x,y) donne le plus grand, abs(x) l’amplitude.",
+      "hint": "Calculez d’abord l’échelle.",
+      "why": "Le seuil absolu protège le voisinage de zéro, le seuil relatif suit l’échelle.",
+      "solution": "def proche(a, b, atol, rtol):\n    echelle = max(abs(a),abs(b))\n    return abs(a-b) <= max(atol,rtol*echelle)",
+      "tests": [
+        {
+          "call": "proche(1000,1001,0,0.01)",
+          "expected": "True"
+        },
+        {
+          "call": "proche(0,0.001,0.01,0)",
+          "expected": "True"
+        },
+        {
+          "call": "proche(-10,-5,0.1,0.1)",
+          "expected": "False"
+        }
+      ]
+    },
+    {
+      "title": "Erreur relative",
+      "signature": "erreur(x, ref)",
+      "task": "Renvoyez l’écart absolu divisé par la valeur absolue de la référence non nulle. abs donne la valeur absolue.",
+      "hint": "Utilisez abs sur le quotient.",
+      "why": "Le rapport sans unité reste positif même pour une référence négative.",
+      "solution": "def erreur(x, ref):\n    return abs((x-ref)/ref)",
+      "tests": [
+        {
+          "call": "erreur(9,10)",
+          "expected": "0.1"
+        },
+        {
+          "call": "erreur(-3,-4)",
+          "expected": "0.25"
+        },
+        {
+          "call": "erreur(5,5)",
+          "expected": "0.0"
+        }
+      ]
+    },
+    {
+      "title": "Recomposition",
+      "signature": "valeur(s, m, e)",
+      "task": "Recomposez le flottant représenté par un signe s valant 1 ou −1, une mantisse m et un exposant binaire e.",
+      "hint": "La base est 2.",
+      "why": "La puissance règle l’échelle avant application du signe.",
+      "solution": "def valeur(s, m, e):\n    return s*m*2**e",
+      "tests": [
+        {
+          "call": "valeur(1,1.5,2)",
+          "expected": "6"
+        },
+        {
+          "call": "valeur(-1,1.25,1)",
+          "expected": "-2.5"
+        },
+        {
+          "call": "valeur(1,1,-2)",
+          "expected": "0.25"
+        }
+      ]
+    }
+  ]
+}

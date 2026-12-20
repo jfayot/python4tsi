@@ -1,0 +1,280 @@
+{
+  "objective": "Maintenir un intervalle de recherche et expliquer pourquoi sa taille diminue.",
+  "prereq": "Indices, boucles et fonctions",
+  "pitfall": "Sur les flottants, attendre une égalité exacte peut bloquer la boucle. Fixez aussi une limite d’itérations.",
+  "title": "Dichotomie",
+  "subtitle": "Recherche rapide et approximation de racines",
+  "skills": [
+    "Bornes",
+    "Complexité",
+    "Racines"
+  ],
+  "lesson": "## Réduire la zone\nSur une liste triée croissante, maintenez une zone inclusive [g,d]. Si la cible est présente, elle reste dans cette zone. Comparez au milieu `m = (g+d)//2`. Éliminez m et la moitié incompatible. L’absence est certaine quand g dépasse d.\n\n## Justifier le coût\nLa taille d − g + 1 décroît strictement et est au moins divisée par deux à chaque échec. Il suffit d’environ log₂(n) étapes, contre n pour un balayage.\n\n## Approcher un zéro\nSi f est continue et change de signe entre a et b, elle s’annule dans l’intervalle. Testez le milieu, puis conservez une moitié où les signes restent opposés. Arrêtez à la largeur voulue ou sur un zéro exact. Après k réductions, la largeur vaut (b − a) / 2ᵏ.",
+  "example": "t = [1, 3, 5, 6, 9]\ng, d = 0, len(t)-1\nwhile g <= d:\n    m = (g+d)//2\n    print(g, d, t[m])\n    if t[m] == 6:\n        break\n    if t[m] < 6:\n        g = m+1\n    else:\n        d = m-1",
+  "remember": "Écartez le milieu déjà testé dans une recherche discrète. En continu, fixez une tolérance réaliste.",
+  "questions": [
+    {
+      "prompt": "Condition classique pour chercher par dichotomie ?",
+      "options": [
+        "Liste positive",
+        "Liste triée",
+        "Liste de taille paire"
+      ],
+      "answer": 1,
+      "why": "L’ordre permet d’éliminer une moitié.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel coût temporel pour la recherche dichotomique ?",
+      "options": [
+        "Quadratique",
+        "Exponentiel",
+        "Logarithmique"
+      ],
+      "answer": 2,
+      "why": "La zone est divisée par deux.",
+      "skill": 1
+    },
+    {
+      "prompt": "Largeur initiale 8 après deux réductions ?",
+      "options": [
+        "2",
+        "4",
+        "1"
+      ],
+      "answer": 0,
+      "why": "8 divisé par 4 donne 2.",
+      "skill": 2
+    },
+    {
+      "prompt": "Milieu entier inférieur de [2,7] ?",
+      "options": [
+        "5",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "why": "9 // 2 donne 4.",
+      "skill": 0
+    },
+    {
+      "prompt": "Combien de divisions par deux pour passer de 32 à 1 ?",
+      "options": [
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": 0,
+      "why": "32 vaut 2 puissance 5.",
+      "skill": 1
+    },
+    {
+      "prompt": "Si t[m] < cible en ordre croissant, quelle nouvelle borne gauche inclusive ?",
+      "options": [
+        "0",
+        "m+1",
+        "m-1"
+      ],
+      "answer": 1,
+      "why": "Les valeurs jusqu’à m sont trop petites.",
+      "skill": 0
+    },
+    {
+      "prompt": "Une zone de 64 cases après trois divisions exactes ?",
+      "options": [
+        "8",
+        "16",
+        "32"
+      ],
+      "answer": 0,
+      "why": "64 divisé par 8 vaut 8.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quel critère assure un zéro pour f continue ?",
+      "options": [
+        "a < b",
+        "f(a) × f(b) < 0",
+        "f(a) > 0"
+      ],
+      "answer": 1,
+      "why": "Des signes opposés garantissent un passage par zéro.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quand [g,d] inclusif est-il vide ?",
+      "options": [
+        "g == d",
+        "g < d",
+        "g > d"
+      ],
+      "answer": 2,
+      "why": "À égalité il reste une case.",
+      "skill": 0
+    },
+    {
+      "prompt": "Doubler la taille ajoute environ combien de tours ?",
+      "options": [
+        "n²",
+        "1",
+        "n"
+      ],
+      "answer": 1,
+      "why": "log₂(2n) vaut 1 + log₂(n).",
+      "skill": 1
+    },
+    {
+      "prompt": "Si t[m] > cible, quelle nouvelle borne droite inclusive ?",
+      "options": [
+        "m+1",
+        "m",
+        "m-1"
+      ],
+      "answer": 2,
+      "why": "Le milieu et ses successeurs sont exclus.",
+      "skill": 0
+    },
+    {
+      "prompt": "De 1024 à 1 par moitiés, combien de réductions ?",
+      "options": [
+        "10",
+        "9",
+        "11"
+      ],
+      "answer": 0,
+      "why": "2 puissance 10 vaut 1024.",
+      "skill": 1
+    },
+    {
+      "prompt": "Pour x²−2 sur [1,2], quelle moitié garder après le premier test ?",
+      "options": [
+        "[1.5,2]",
+        "Aucune",
+        "[1,1.5]"
+      ],
+      "answer": 2,
+      "why": "En 1.5 la valeur est positive, en 1 elle est négative.",
+      "skill": 2
+    },
+    {
+      "prompt": "Pourquoi éviter g = m si g et d sont consécutifs ?",
+      "options": [
+        "Le milieu peut rester g",
+        "La liste change",
+        "Une addition déborde toujours"
+      ],
+      "answer": 0,
+      "why": "La zone ne rétrécit plus.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel algorithme passe sur une liste non triée sans préparation ?",
+      "options": [
+        "Aucun",
+        "Recherche séquentielle",
+        "Dichotomie classique"
+      ],
+      "answer": 1,
+      "why": "Le balayage n’utilise aucun ordre.",
+      "skill": 0
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Indice dans une liste triée",
+      "signature": "chercher(t, x)",
+      "task": "Trouvez par dichotomie l’indice de x dans une liste strictement croissante ou −1.",
+      "hint": "Commencez avec g = 0 et d = len(t)−1.",
+      "why": "Chaque comparaison exclut le milieu ou conclut. La zone vide signale l’absence.",
+      "solution": "def chercher(t, x):\n    g, d = 0, len(t)-1\n    while g <= d:\n        m = (g+d)//2\n        if t[m] == x:\n            return m\n        if t[m] < x:\n            g = m+1\n        else:\n            d = m-1\n    return -1",
+      "tests": [
+        {
+          "call": "chercher([1,4,8],8)",
+          "expected": "2"
+        },
+        {
+          "call": "chercher([],2)",
+          "expected": "-1"
+        },
+        {
+          "call": "chercher([2],1)",
+          "expected": "-1"
+        },
+        {
+          "call": "chercher([2],2)",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "title": "Racine carrée",
+      "signature": "racine(x)",
+      "task": "Pour 1 ≤ x ≤ 100, approchez la racine carrée par dichotomie à 10⁻⁷ près.",
+      "hint": "Encadrez entre 0 et x et comparez le carré du milieu à x.",
+      "why": "Sur les positifs le carré est croissant. 40 divisions ramènent la largeur sous 10⁻⁹.",
+      "solution": "def racine(x):\n    a,b = 0,x\n    for i in range(40):\n        m = (a+b)/2\n        if m*m < x:\n            a = m\n        else:\n            b = m\n    return (a+b)/2",
+      "tests": [
+        {
+          "call": "racine(2)",
+          "expected": "1.4142135623730951"
+        },
+        {
+          "call": "racine(1)",
+          "expected": "1.0"
+        },
+        {
+          "call": "racine(100)",
+          "expected": "10.0"
+        }
+      ]
+    },
+    {
+      "title": "Position d’insertion",
+      "signature": "insertion(t, x)",
+      "task": "Par dichotomie, renvoyez le premier indice où insérer x dans t croissante, avant toute valeur égale.",
+      "hint": "Utilisez une borne haute exclue len(t).",
+      "why": "À gauche de g les valeurs sont strictement inférieures. À partir de d elles sont supérieures ou égales.",
+      "solution": "def insertion(t, x):\n    g,d = 0,len(t)\n    while g < d:\n        m = (g+d)//2\n        if t[m] < x:\n            g = m+1\n        else:\n            d = m\n    return g",
+      "tests": [
+        {
+          "call": "insertion([1,2,2],2)",
+          "expected": "1"
+        },
+        {
+          "call": "insertion([],4)",
+          "expected": "0"
+        },
+        {
+          "call": "insertion([1,3],4)",
+          "expected": "2"
+        },
+        {
+          "call": "insertion([2],1)",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "title": "Réductions",
+      "signature": "etapes(largeur, epsilon)",
+      "task": "Comptez les divisions par deux nécessaires pour obtenir une largeur au plus égale à epsilon, les deux entrées étant positives.",
+      "hint": "Testez la largeur avant de diviser.",
+      "why": "Chaque tour réalise exactement une réduction. L’égalité suffit pour sortir.",
+      "solution": "def etapes(largeur, epsilon):\n    k = 0\n    while largeur > epsilon:\n        largeur /= 2\n        k += 1\n    return k",
+      "tests": [
+        {
+          "call": "etapes(8,1)",
+          "expected": "3"
+        },
+        {
+          "call": "etapes(5,1)",
+          "expected": "3"
+        },
+        {
+          "call": "etapes(1,1)",
+          "expected": "0"
+        }
+      ]
+    }
+  ]
+}

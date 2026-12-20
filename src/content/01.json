@@ -1,0 +1,276 @@
+{
+  "objective": "Écrire et exécuter un calcul en vérifiant les unités et le type du résultat.",
+  "prereq": "Aucun prérequis en programmation.",
+  "pitfall": "En Python, 2 ^ 3 ne calcule pas une puissance. Écrivez 2 ** 3.",
+  "title": "Découvrir Python",
+  "subtitle": "Variables, types et premières instructions",
+  "skills": [
+    "Affectation",
+    "Types",
+    "Calculs"
+  ],
+  "lesson": "## Un programme, ligne par ligne\nUn script est un fichier texte d’instructions. Ouvrez la sandbox, écrivez `print(2 + 3)` et exécutez. L’interpréteur Python 3 calcule l’expression puis affiche 5 dans la console. Le texte après `#` est un commentaire.\n\n## Nommer une valeur\nAvec `v = 12`, Python évalue le membre de droite puis associe le nom `v` à cet entier. Dans `v = v + 1`, il lit d’abord l’ancienne valeur. Le typage est dynamique, une affectation ultérieure peut changer le type associé au nom.\n\n- `12` est un entier (int), `12.0` un flottant (float).\n- `\"12\"` est du texte (str). `\"12\" + \"3\"` donne `\"123\"`.\n- `12 > 3` est un booléen (bool), ici `True`.\n\n## Décomposer un calcul\nLes parenthèses rendent les priorités explicites. La puissance `**` précède les produits et divisions, puis viennent les sommes. Pour 17 pièces en boîtes de 5, `17 // 5` donne 3 boîtes pleines et `17 % 5` donne 2 pièces restantes. La division `/` donne un flottant. Pour modifier une variable, `n += 2` est une écriture courte de `n = n + 2` pour les nombres.\n\nDans les exercices, complétez la ligne indentée après `def`. L’enveloppe fournie nomme le calcul et `return` transmet le résultat aux tests.",
+  "example": "# Durée d'un trajet en secondes\ndistance = 150\nvitesse = 12\ntemps = distance / vitesse\nprint(temps)\nprint(17 // 5, 17 % 5)",
+  "remember": "Utilisez le point pour les décimales. Une affectation mémorise une valeur, print l’affiche et return la transmet.",
+  "questions": [
+    {
+      "prompt": "Après x = 4 puis x = x + 3, que vaut x ?",
+      "options": [
+        "3",
+        "7",
+        "4"
+      ],
+      "answer": 1,
+      "why": "Le membre droit utilise l’ancienne valeur 4.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel est le type de 3.0 ?",
+      "options": [
+        "int",
+        "str",
+        "float"
+      ],
+      "answer": 2,
+      "why": "Le point décimal signale un flottant.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que vaut 2 + 3 * 4 ?",
+      "options": [
+        "14",
+        "20",
+        "24"
+      ],
+      "answer": 0,
+      "why": "Le produit 3 × 4 est calculé en premier.",
+      "skill": 2
+    },
+    {
+      "prompt": "Comment associer 8 au nom n ?",
+      "options": [
+        "8 = n",
+        "n == 8",
+        "n = 8"
+      ],
+      "answer": 2,
+      "why": "La cible de l’affectation se place à gauche.",
+      "skill": 0
+    },
+    {
+      "prompt": "Que donne \"4\" + \"2\" ?",
+      "options": [
+        "\"42\"",
+        "6",
+        "8"
+      ],
+      "answer": 0,
+      "why": "Les deux chaînes sont concaténées.",
+      "skill": 1
+    },
+    {
+      "prompt": "Après a = 2, b = a puis a = 9, que vaut b ?",
+      "options": [
+        "11",
+        "2",
+        "9"
+      ],
+      "answer": 1,
+      "why": "b conserve l’entier qui lui a été affecté.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel est le type de 6 / 2 ?",
+      "options": [
+        "float",
+        "int",
+        "bool"
+      ],
+      "answer": 0,
+      "why": "La division / produit ici 3.0.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que vaut 19 % 6 ?",
+      "options": [
+        "6",
+        "1",
+        "3"
+      ],
+      "answer": 1,
+      "why": "19 = 3 × 6 + 1.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quelle ligne affiche la valeur de v ?",
+      "options": [
+        "print(\"v\")",
+        "v = 0",
+        "print(v)"
+      ],
+      "answer": 2,
+      "why": "Sans guillemets, v désigne la valeur du nom.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel littéral est une chaîne ?",
+      "options": [
+        "1",
+        "\"True\"",
+        "True"
+      ],
+      "answer": 1,
+      "why": "Les guillemets délimitent du texte.",
+      "skill": 1
+    },
+    {
+      "prompt": "Après n = 5 puis n = 2 * n, que vaut n ?",
+      "options": [
+        "5",
+        "25",
+        "10"
+      ],
+      "answer": 2,
+      "why": "On double la valeur précédente.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel type produit 3 < 7 ?",
+      "options": [
+        "bool",
+        "str",
+        "int"
+      ],
+      "answer": 0,
+      "why": "Une comparaison produit ici True.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que vaut 2 ** 3 + 1 ?",
+      "options": [
+        "7",
+        "16",
+        "9"
+      ],
+      "answer": 2,
+      "why": "2 puissance 3 vaut 8.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quel nom de variable est valide ?",
+      "options": [
+        "vitesse_2",
+        "2vitesse",
+        "ma vitesse"
+      ],
+      "answer": 0,
+      "why": "Un nom peut contenir un chiffre après le premier caractère.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quelle valeur est un entier ?",
+      "options": [
+        "\"12\"",
+        "12",
+        "12.0"
+      ],
+      "answer": 1,
+      "why": "Sans guillemets ni point, ce littéral désigne un entier.",
+      "skill": 1
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Puissance électrique",
+      "signature": "puissance(u, i)",
+      "task": "Renvoyez la puissance en watts pour une tension u en volts et une intensité i en ampères. P = U × I.",
+      "hint": "Le produit s’écrit avec une étoile.",
+      "why": "La fonction multiplie les deux mesures puis renvoie leur produit en watts.",
+      "solution": "def puissance(u, i):\n    return u * i",
+      "tests": [
+        {
+          "call": "puissance(12, 2)",
+          "expected": "24"
+        },
+        {
+          "call": "puissance(0, 3)",
+          "expected": "0"
+        },
+        {
+          "call": "puissance(5, 0.5)",
+          "expected": "2.5"
+        }
+      ]
+    },
+    {
+      "title": "Durée restante",
+      "signature": "secondes_restantes(duree)",
+      "task": "Renvoyez le nombre de secondes restant après avoir retiré toutes les minutes entières de la durée positive en secondes.",
+      "hint": "Une minute contient 60 secondes.",
+      "why": "Le reste de la division par 60 est compris entre 0 et 59.",
+      "solution": "def secondes_restantes(duree):\n    return duree % 60",
+      "tests": [
+        {
+          "call": "secondes_restantes(125)",
+          "expected": "5"
+        },
+        {
+          "call": "secondes_restantes(60)",
+          "expected": "0"
+        },
+        {
+          "call": "secondes_restantes(59)",
+          "expected": "59"
+        },
+        {
+          "call": "secondes_restantes(0)",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "title": "Énergie consommée",
+      "signature": "energie(p, t)",
+      "task": "Renvoyez l’énergie en Wh d’un appareil de puissance p en W fonctionnant t minutes.",
+      "hint": "Convertissez les minutes en heures.",
+      "why": "Multiplier les watts par la durée en heures donne les wattheures.",
+      "solution": "def energie(p, t):\n    return p * t / 60",
+      "tests": [
+        {
+          "call": "energie(120, 30)",
+          "expected": "60"
+        },
+        {
+          "call": "energie(10, 0)",
+          "expected": "0"
+        },
+        {
+          "call": "energie(50, 90)",
+          "expected": "75"
+        }
+      ]
+    },
+    {
+      "title": "Lots de composants",
+      "signature": "lots(n, taille)",
+      "task": "Renvoyez le nombre de lots complets de taille strictement positive réalisables avec n composants.",
+      "hint": "Cherchez le quotient entier.",
+      "why": "La division entière écarte les pièces ne formant pas un lot complet.",
+      "solution": "def lots(n, taille):\n    return n // taille",
+      "tests": [
+        {
+          "call": "lots(17, 5)",
+          "expected": "3"
+        },
+        {
+          "call": "lots(2, 4)",
+          "expected": "0"
+        },
+        {
+          "call": "lots(12, 3)",
+          "expected": "4"
+        }
+      ]
+    }
+  ]
+}

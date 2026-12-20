@@ -1,0 +1,272 @@
+{
+  "objective": "Justifier séparément la terminaison et la correction d’une boucle.",
+  "prereq": "Contrats et boucles",
+  "pitfall": "Une propriété vraie après la dernière itération peut être fausse au départ et ne constitue alors pas un invariant.",
+  "title": "Correction et terminaison",
+  "subtitle": "Invariants, variants et preuves",
+  "skills": [
+    "Variant",
+    "Invariant",
+    "Conclusion"
+  ],
+  "lesson": "## Prouver l’arrêt\nUn variant entier reste positif ou nul et décroît strictement à chaque tour exécuté. Il ne peut donc pas descendre indéfiniment. Dans un balayage de n cases, si i augmente de 1, n − i convient. Une décroissance réelle seule ne suffit pas, comme le montre la suite 1/2ᵏ.\n\n## Prouver le résultat\nUn invariant est une propriété vérifiée avant le premier tour et préservée par chaque tour. Pour sommer t, avant le tour d’indice i, s est la somme des i premières valeurs. Initialement la somme vide vaut 0. Ajouter t[i] puis incrémenter i préserve la propriété.\n\n## Conclure\nÀ la sortie, l’invariant et la négation de la condition impliquent la postcondition. Ici i vaut n, donc s contient toute la somme. La preuve d’arrêt complète celle du résultat.\n\n## Deuxième exemple\nPour une division euclidienne par soustractions de b > 0, posez q = 0 et r = a avec a entier naturel. À chaque tour, q augmente de 1 et r diminue de b. La quantité b × q + r reste égale à a. Tant que r ≥ b, le variant r reste entier naturel et décroît strictement. À la sortie, 0 ≤ r < b complète la preuve.",
+  "example": "t = [4, 7, 2]\ni = s = 0\nwhile i < len(t):\n    # s est la somme du préfixe de taille i\n    s += t[i]\n    i += 1\n    print(i, s, len(t)-i)",
+  "remember": "Pour un invariant, justifiez initialisation, conservation et exploitation à la sortie.",
+  "questions": [
+    {
+      "prompt": "Quel objet justifie la terminaison ?",
+      "options": [
+        "Variant",
+        "Commentaire",
+        "Chronomètre"
+      ],
+      "answer": 0,
+      "why": "La décroissance entière bornée force l’arrêt.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quand initialiser un invariant ?",
+      "options": [
+        "Jamais",
+        "Avant le premier tour",
+        "Après le dernier tour"
+      ],
+      "answer": 1,
+      "why": "La propriété sert de point de départ.",
+      "skill": 1
+    },
+    {
+      "prompt": "À la sortie normale de while i < n, que sait-on ?",
+      "options": [
+        "i < n",
+        "i == 0",
+        "i >= n"
+      ],
+      "answer": 2,
+      "why": "La condition est fausse.",
+      "skill": 2
+    },
+    {
+      "prompt": "Si i augmente vers n, quel variant ?",
+      "options": [
+        "n+i",
+        "n-i",
+        "i"
+      ],
+      "answer": 1,
+      "why": "Le nombre de tours restants diminue.",
+      "skill": 0
+    },
+    {
+      "prompt": "Somme du préfixe vide ?",
+      "options": [
+        "1",
+        "−1",
+        "0"
+      ],
+      "answer": 2,
+      "why": "Zéro est neutre pour l’addition.",
+      "skill": 1
+    },
+    {
+      "prompt": "Un variant entier naturel peut-il stagner à chaque tour ?",
+      "options": [
+        "Non",
+        "Oui",
+        "Pour les listes"
+      ],
+      "answer": 0,
+      "why": "La décroissance doit être stricte.",
+      "skill": 0
+    },
+    {
+      "prompt": "Après deux ajouts de [3,5,7], somme du préfixe ?",
+      "options": [
+        "15",
+        "3",
+        "8"
+      ],
+      "answer": 2,
+      "why": "Les deux premières valeurs ont été ajoutées.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que combine-t-on avec l’invariant pour conclure à la sortie normale ?",
+      "options": [
+        "Négation du test",
+        "Test vrai",
+        "Premier élément"
+      ],
+      "answer": 0,
+      "why": "La boucle a épuisé sa condition.",
+      "skill": 2
+    },
+    {
+      "prompt": "Pour n positif remplacé par n//2 tant que n>0, quel variant ?",
+      "options": [
+        "1",
+        "n",
+        "−n"
+      ],
+      "answer": 1,
+      "why": "Le quotient entier est strictement plus petit.",
+      "skill": 0
+    },
+    {
+      "prompt": "Montrer la conservation consiste à…",
+      "options": [
+        "Supposer la propriété puis la retrouver après un tour",
+        "Tester deux valeurs",
+        "Calculer la durée"
+      ],
+      "answer": 0,
+      "why": "Un tour doit préserver la propriété.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quel exemple peut décroître sans atteindre zéro en mathématiques ?",
+      "options": [
+        "0 constant",
+        "1/2ᵏ",
+        "Entier naturel strictement décroissant"
+      ],
+      "answer": 1,
+      "why": "Le réel reste positif pour tout k.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel invariant pour un maximum courant après i lectures ?",
+      "options": [
+        "Dernière valeur lue",
+        "Minimum global",
+        "Maximum des i premières valeurs"
+      ],
+      "answer": 2,
+      "why": "Chaque mise à jour conserve le record.",
+      "skill": 1
+    },
+    {
+      "prompt": "Une preuve de correction totale inclut quoi ?",
+      "options": [
+        "Syntaxe seule",
+        "Résultat et arrêt",
+        "Temps seul"
+      ],
+      "answer": 1,
+      "why": "Une fonction correcte doit aussi terminer.",
+      "skill": 2
+    },
+    {
+      "prompt": "Si d diminue et g est fixe, quel variant pour [g,d] non vide ?",
+      "options": [
+        "g-d",
+        "g",
+        "d-g+1"
+      ],
+      "answer": 2,
+      "why": "La longueur décroît.",
+      "skill": 0
+    },
+    {
+      "prompt": "Un invariant impose-t-il des variables constantes ?",
+      "options": [
+        "Non",
+        "Oui",
+        "Seulement pour i"
+      ],
+      "answer": 0,
+      "why": "Une relation peut rester vraie entre des valeurs changeantes.",
+      "skill": 1
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Trace du variant",
+      "signature": "trace(n)",
+      "task": "Renvoyez les valeurs successives de n, y compris 0, quand on divise l’entier naturel par 2 avec // jusqu’à 0.",
+      "hint": "Incluez la valeur initiale.",
+      "why": "Tant que n est positif son quotient décroît. Le dernier zéro est ajouté avant le test final.",
+      "solution": "def trace(n):\n    t = [n]\n    while n > 0:\n        n //= 2\n        t.append(n)\n    return t",
+      "tests": [
+        {
+          "call": "trace(9)",
+          "expected": "[9,4,2,1,0]"
+        },
+        {
+          "call": "trace(0)",
+          "expected": "[0]"
+        },
+        {
+          "call": "trace(1)",
+          "expected": "[1,0]"
+        }
+      ]
+    },
+    {
+      "title": "Sommes préfixes",
+      "signature": "prefixes(t)",
+      "task": "Renvoyez les sommes des préfixes de longueurs 0 à len(t).",
+      "hint": "La première valeur est 0.",
+      "why": "Après i tours s contient la somme des i premiers éléments, conservée dans la liste.",
+      "solution": "def prefixes(t):\n    r = [0]\n    s = 0\n    for x in t:\n        s += x\n        r.append(s)\n    return r",
+      "tests": [
+        {
+          "call": "prefixes([2,3])",
+          "expected": "[0,2,5]"
+        },
+        {
+          "call": "prefixes([])",
+          "expected": "[0]"
+        },
+        {
+          "call": "prefixes([-1,1])",
+          "expected": "[0,-1,0]"
+        }
+      ]
+    },
+    {
+      "title": "Division euclidienne",
+      "signature": "division(a, b)",
+      "task": "Pour a ≥ 0 et b > 0, renvoyez (quotient, reste) par soustractions successives.",
+      "hint": "Préservez a = b*q + r.",
+      "why": "Le reste diminue de b. À la sortie, il appartient à [0,b[ et l’égalité caractérise la division.",
+      "solution": "def division(a, b):\n    q,r = 0,a\n    while r >= b:\n        r -= b\n        q += 1\n    return q,r",
+      "tests": [
+        {
+          "call": "division(17,5)",
+          "expected": "(3,2)"
+        },
+        {
+          "call": "division(0,3)",
+          "expected": "(0,0)"
+        },
+        {
+          "call": "division(8,4)",
+          "expected": "(2,0)"
+        }
+      ]
+    },
+    {
+      "title": "Premier dépassement",
+      "signature": "indice(t, s)",
+      "task": "Dans une liste de valeurs positives, renvoyez la plus petite longueur de préfixe dont la somme atteint s ≥ 0, ou −1.",
+      "hint": "Considérez le préfixe vide.",
+      "why": "Le cumul est exact après i lectures. Le premier test réussi donne la longueur minimale.",
+      "solution": "def indice(t, s):\n    i = total = 0\n    while i < len(t) and total < s:\n        total += t[i]\n        i += 1\n    if total >= s:\n        return i\n    return -1",
+      "tests": [
+        {
+          "call": "indice([3,4],5)",
+          "expected": "2"
+        },
+        {
+          "call": "indice([],0)",
+          "expected": "0"
+        },
+        {
+          "call": "indice([2],3)",
+          "expected": "-1"
+        }
+      ]
+    }
+  ]
+}

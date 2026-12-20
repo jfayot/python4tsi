@@ -1,0 +1,280 @@
+{
+  "objective": "Parcourir un réseau, tester la connexité et reconnaître un cycle.",
+  "prereq": "Graphes, récursivité et listes",
+  "pitfall": "Un graphe non connexe peut contenir un cycle hors de la composante de départ. Explorez toutes les composantes.",
+  "title": "Parcours de graphes",
+  "subtitle": "Largeur, profondeur et connexité",
+  "skills": [
+    "File",
+    "Pile",
+    "Connexité"
+  ],
+  "lesson": "## En largeur (BFS)\nPlacez le départ dans une file FIFO et marquez-le immédiatement. Retirez le plus ancien élément, puis marquez et ajoutez ses voisins inédits. Les distances en nombre d’arêtes croissent par couches. `collections.deque` crée une file, `append` ajoute à droite et `popleft()` retire à gauche en temps constant. Retirer le premier élément d’une liste décale les suivants.\n\n## En profondeur (DFS)\nUne pile LIFO utilise `append` et `pop`. La version récursive marque le sommet puis explore chaque voisin inédit avant de passer au suivant. Les marques évitent les retours infinis. Avec des listes d’adjacence un parcours complet coûte O(n+m).\n\n## Diagnostiquer un réseau\nEn non orienté, si un parcours depuis un sommet atteint tout le graphe, il est connexe. Relancez depuis chaque sommet encore inédit pour compter les composantes. Pour détecter un cycle dans un graphe simple non orienté, un voisin déjà visité autre que le parent indique un cycle.\n\n## Détecter un cycle\nPour un graphe simple non orienté, mémorisez le parent pendant la descente. Dans le triangle 0–1–2–0, en arrivant en 2 depuis 1, le voisin 0 est déjà marqué et différent du parent. Il ferme un cycle.\n\n```python\ndef cycle(g):\n    vus = [False] * len(g)\n    def visiter(u, parent):\n        vus[u] = True\n        for v in g[u]:\n            if not vus[v]:\n                if visiter(v, u):\n                    return True\n            elif v != parent:\n                return True\n        return False\n\n    for u in range(len(g)):\n        if not vus[u] and visiter(u, -1):\n            return True\n    return False\n```\nLe sommet fictif −1 indique que la racine du parcours n’a pas de parent.",
+  "example": "from collections import deque\ng = [[1,2],[0,3],[0],[1]]\nfile = deque([0])\nvus = [True,False,False,False]\nwhile file:\n    u = file.popleft()\n    print(u)\n    for v in g[u]:\n        if not vus[v]:\n            vus[v] = True\n            file.append(v)",
+  "remember": "Marquez dès la découverte. La file explore par distance et la pile privilégie une branche.",
+  "questions": [
+    {
+      "prompt": "Quelle structure utilise BFS ?",
+      "options": [
+        "File",
+        "Pile",
+        "Mot binaire"
+      ],
+      "answer": 0,
+      "why": "Le premier arrivé est traité en premier.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel principe suit une pile ?",
+      "options": [
+        "Ordre alphabétique",
+        "LIFO",
+        "FIFO"
+      ],
+      "answer": 1,
+      "why": "Le dernier entré sort le premier.",
+      "skill": 1
+    },
+    {
+      "prompt": "Pourquoi marquer les sommets ?",
+      "options": [
+        "Trier les poids",
+        "Créer des arcs",
+        "Éviter des revisites"
+      ],
+      "answer": 2,
+      "why": "Les cycles ne provoquent plus de répétitions infinies.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quelle opération retire à gauche d’une deque ?",
+      "options": [
+        "pop()",
+        "popleft()",
+        "append()"
+      ],
+      "answer": 1,
+      "why": "popleft retire le plus ancien si on ajoute à droite.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel parcours descend une branche avant de revenir ?",
+      "options": [
+        "BFS",
+        "Tri fusion",
+        "DFS"
+      ],
+      "answer": 2,
+      "why": "La profondeur privilégie le voisin courant.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que minimise BFS depuis une source dans un graphe non pondéré ?",
+      "options": [
+        "Nombre d’arêtes",
+        "Poids arbitraire",
+        "Degré"
+      ],
+      "answer": 0,
+      "why": "Les couches correspondent aux distances.",
+      "skill": 0
+    },
+    {
+      "prompt": "Après empilement de 2 puis 5, qui sort en premier ?",
+      "options": [
+        "2",
+        "7",
+        "5"
+      ],
+      "answer": 2,
+      "why": "Le sommet de pile est 5.",
+      "skill": 1
+    },
+    {
+      "prompt": "Un parcours atteint tous les sommets d’un graphe non orienté. Conclusion ?",
+      "options": [
+        "Connexe",
+        "Sans cycle",
+        "Complet"
+      ],
+      "answer": 0,
+      "why": "Tous sont reliés au départ.",
+      "skill": 2
+    },
+    {
+      "prompt": "Pourquoi éviter de retirer en tête d’une liste Python ?",
+      "options": [
+        "Liste immuable",
+        "Décalages linéaires",
+        "Ordre aléatoire"
+      ],
+      "answer": 1,
+      "why": "Les éléments restants doivent être déplacés.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quel mécanisme porte le DFS récursif ?",
+      "options": [
+        "Pile d’appels",
+        "File FIFO",
+        "Tri"
+      ],
+      "answer": 0,
+      "why": "Chaque appel attend la fin de ses descendants.",
+      "skill": 1
+    },
+    {
+      "prompt": "Après ajout de 2 puis 5 en file, qui sort en premier ?",
+      "options": [
+        "7",
+        "2",
+        "5"
+      ],
+      "answer": 1,
+      "why": "La file respecte l’ordre d’arrivée.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quelle méthode de liste dépile en fin ?",
+      "options": [
+        "append()",
+        "copy()",
+        "pop()"
+      ],
+      "answer": 2,
+      "why": "pop retire et renvoie le dernier élément.",
+      "skill": 1
+    },
+    {
+      "prompt": "En DFS non orienté simple, quel voisin marqué faut-il ignorer pour les cycles ?",
+      "options": [
+        "Tout sommet de degré 2",
+        "Parent direct",
+        "Tout voisin"
+      ],
+      "answer": 1,
+      "why": "L’arête d’arrivée est aussi visible en retour.",
+      "skill": 2
+    },
+    {
+      "prompt": "Quand marquer en BFS pour éviter les doublons en file ?",
+      "options": [
+        "À la toute fin",
+        "Jamais",
+        "À l’ajout"
+      ],
+      "answer": 2,
+      "why": "Un autre voisin ne pourra plus le réinsérer.",
+      "skill": 0
+    },
+    {
+      "prompt": "Coût d’un DFS complet avec listes de voisins ?",
+      "options": [
+        "O(n+m)",
+        "O(1)",
+        "O(n³)"
+      ],
+      "answer": 0,
+      "why": "Chaque sommet et chaque entrée de voisinage sont examinés une fois.",
+      "skill": 2
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Parcours en largeur",
+      "signature": "largeur(g, s)",
+      "task": "Renvoyez l’ordre BFS depuis s en suivant les voisins dans l’ordre fourni. collections.deque([s]) crée une file, popleft retire en tête.",
+      "hint": "Marquez avant l’ajout à la file.",
+      "why": "La file conserve l’ordre par couche. Le marquage à l’insertion garantit une seule visite.",
+      "solution": "def largeur(g, s):\n    from collections import deque\n    q = deque([s])\n    vus = [False]*len(g)\n    vus[s] = True\n    r = []\n    while q:\n        u = q.popleft()\n        r.append(u)\n        for v in g[u]:\n            if not vus[v]:\n                vus[v] = True\n                q.append(v)\n    return r",
+      "tests": [
+        {
+          "call": "largeur([[1,2],[3],[],[]],0)",
+          "expected": "[0,1,2,3]"
+        },
+        {
+          "call": "largeur([[1],[0]],1)",
+          "expected": "[1,0]"
+        },
+        {
+          "call": "largeur([[],[]],0)",
+          "expected": "[0]"
+        }
+      ]
+    },
+    {
+      "title": "Composantes",
+      "signature": "composantes(g)",
+      "task": "Comptez les composantes connexes d’un graphe non orienté en listes de voisins.",
+      "hint": "Lancez un DFS depuis chaque sommet non marqué.",
+      "why": "Un parcours marque une composante entière. Le compteur augmente uniquement au début d’une nouvelle composante.",
+      "solution": "def composantes(g):\n    vus = [False]*len(g)\n    c = 0\n    for s in range(len(g)):\n        if not vus[s]:\n            c += 1\n            pile = [s]\n            vus[s] = True\n            while pile:\n                u = pile.pop()\n                for v in g[u]:\n                    if not vus[v]:\n                        vus[v] = True\n                        pile.append(v)\n    return c",
+      "tests": [
+        {
+          "call": "composantes([[1],[0],[]])",
+          "expected": "2"
+        },
+        {
+          "call": "composantes([])",
+          "expected": "0"
+        },
+        {
+          "call": "composantes([[1,2],[0],[0]])",
+          "expected": "1"
+        },
+        {
+          "call": "composantes([[],[]])",
+          "expected": "2"
+        }
+      ]
+    },
+    {
+      "title": "Connexité",
+      "signature": "connexe(g)",
+      "task": "Testez si un graphe non orienté non vide est connexe depuis 0.",
+      "hint": "Comptez les sommets atteints par une pile.",
+      "why": "Un voisin inédit entre une seule fois dans la pile. Tous les sommets doivent avoir été retirés.",
+      "solution": "def connexe(g):\n    vus = [False]*len(g)\n    vus[0] = True\n    pile = [0]\n    n = 0\n    while pile:\n        u = pile.pop()\n        n += 1\n        for v in g[u]:\n            if not vus[v]:\n                vus[v] = True\n                pile.append(v)\n    return n == len(g)",
+      "tests": [
+        {
+          "call": "connexe([[1],[0]])",
+          "expected": "True"
+        },
+        {
+          "call": "connexe([[],[]])",
+          "expected": "False"
+        },
+        {
+          "call": "connexe([[]])",
+          "expected": "True"
+        },
+        {
+          "call": "connexe([[1,2],[0,2],[0,1]])",
+          "expected": "True"
+        }
+      ]
+    },
+    {
+      "title": "Parcours en profondeur",
+      "signature": "profondeur(g, s)",
+      "task": "Renvoyez l’ordre de découverte du DFS récursif depuis s, en suivant les listes dans leur ordre.",
+      "hint": "Une fonction interne peut partager la liste des visites.",
+      "why": "Marquez dès l’entrée puis terminez chaque branche avant de poursuivre la boucle.",
+      "solution": "def profondeur(g, s):\n    vus = [False]*len(g)\n    r = []\n    def visite(u):\n        vus[u] = True\n        r.append(u)\n        for v in g[u]:\n            if not vus[v]:\n                visite(v)\n    visite(s)\n    return r",
+      "tests": [
+        {
+          "call": "profondeur([[1,2],[3],[],[]],0)",
+          "expected": "[0,1,3,2]"
+        },
+        {
+          "call": "profondeur([[1],[0]],1)",
+          "expected": "[1,0]"
+        },
+        {
+          "call": "profondeur([[],[]],1)",
+          "expected": "[1]"
+        }
+      ]
+    }
+  ]
+}

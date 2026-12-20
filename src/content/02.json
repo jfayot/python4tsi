@@ -1,0 +1,276 @@
+{
+  "objective": "Choisir une boucle, tracer ses tours et vérifier sa condition de sortie.",
+  "prereq": "Variables et calculs",
+  "pitfall": "Si vous remettez le compteur à zéro dans le corps de la boucle, les tours précédents seront oubliés.",
+  "title": "Conditions et boucles",
+  "subtitle": "Tests logiques et instructions répétées",
+  "skills": [
+    "Conditions",
+    "Boucle for",
+    "Boucle while"
+  ],
+  "lesson": "## Décider\n`if` teste une condition, `elif` une alternative et `else` couvre le reste. Seul le premier bloc vrai est exécuté. Terminez chaque en-tête par deux points et indentez son corps de quatre espaces. Comparez avec `==`, `!=`, `<`, `<=`, `>`, `>=`.\n\n`not` inverse un booléen. `and` et `or` court-circuitent l’évaluation dès que le résultat est déterminé. Dans `x != 0 and 1/x > 2`, la division est évitée pour zéro.\n\n## Répéter\nAvec `for i in range(a, b)`, i prend les valeurs de a à b exclu. Deux boucles imbriquées de 3 et 4 tours exécutent 12 fois le bloc interne. Initialisez un compteur avant la boucle et incrémentez-le dans le bloc voulu.\n\nUtilisez `while` quand l’arrêt dépend d’un test réévalué avant chaque tour. Faites évoluer l’état vers la sortie. `break` quitte la boucle la plus intérieure.",
+  "example": "n = 1\nwhile n < 20:\n    n = 2 * n\nprint(n)\nfor i in range(1, 5):\n    if i % 2 == 0:\n        print(i)",
+  "remember": "Tracez les valeurs sur papier. Une boucle while peut faire zéro tour ou ne jamais s’arrêter.",
+  "questions": [
+    {
+      "prompt": "Quel test signifie différent ?",
+      "options": [
+        "==",
+        "=",
+        "!="
+      ],
+      "answer": 2,
+      "why": "!= compare deux valeurs.",
+      "skill": 0
+    },
+    {
+      "prompt": "Combien de tours pour range(2, 6) ?",
+      "options": [
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 0,
+      "why": "On visite 2, 3, 4 et 5.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quand while vérifie-t-il sa condition ?",
+      "options": [
+        "Une seule fois",
+        "Avant chaque tour",
+        "Après le premier tour"
+      ],
+      "answer": 1,
+      "why": "Le corps peut ne jamais être exécuté.",
+      "skill": 2
+    },
+    {
+      "prompt": "Que vaut not False ?",
+      "options": [
+        "True",
+        "False",
+        "0"
+      ],
+      "answer": 0,
+      "why": "La négation inverse le booléen.",
+      "skill": 0
+    },
+    {
+      "prompt": "Deux boucles imbriquées de 2 et 5 tours font combien de passages internes ?",
+      "options": [
+        "5",
+        "10",
+        "7"
+      ],
+      "answer": 1,
+      "why": "Pour chacun des deux tours on en effectue cinq.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quel test inclut les deux bornes de [1, 5] ?",
+      "options": [
+        "1 < x < 5",
+        "x < 1 or x > 5",
+        "1 <= x <= 5"
+      ],
+      "answer": 2,
+      "why": "Les deux égalités sont autorisées.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quelle dernière valeur pour range(3, 8) ?",
+      "options": [
+        "5",
+        "7",
+        "8"
+      ],
+      "answer": 1,
+      "why": "La borne haute est exclue.",
+      "skill": 1
+    },
+    {
+      "prompt": "x vaut 1 et double tant que x < 5. Valeur finale ?",
+      "options": [
+        "4",
+        "5",
+        "8"
+      ],
+      "answer": 2,
+      "why": "La suite est 1, 2, 4, 8.",
+      "skill": 2
+    },
+    {
+      "prompt": "Que vaut False and 1/0 ?",
+      "options": [
+        "False",
+        "Une erreur",
+        "True"
+      ],
+      "answer": 0,
+      "why": "Le second opérande est ignoré.",
+      "skill": 0
+    },
+    {
+      "prompt": "Somme des valeurs de range(4) ?",
+      "options": [
+        "10",
+        "4",
+        "6"
+      ],
+      "answer": 2,
+      "why": "0 + 1 + 2 + 3 vaut 6.",
+      "skill": 1
+    },
+    {
+      "prompt": "Quel opérateur exprime une alternative inclusive ?",
+      "options": [
+        "or",
+        "and",
+        "not"
+      ],
+      "answer": 0,
+      "why": "Un seul vrai suffit, les deux sont permis.",
+      "skill": 0
+    },
+    {
+      "prompt": "Combien de valeurs dans range(5, 5) ?",
+      "options": [
+        "5",
+        "0",
+        "1"
+      ],
+      "answer": 1,
+      "why": "Les bornes égales donnent une plage vide.",
+      "skill": 1
+    },
+    {
+      "prompt": "Que fait break ?",
+      "options": [
+        "Quitte la boucle interne",
+        "Relance la boucle",
+        "Quitte toujours la fonction"
+      ],
+      "answer": 0,
+      "why": "Le code reprend après cette boucle.",
+      "skill": 2
+    },
+    {
+      "prompt": "Si if et elif ont tous deux un test vrai, que se passe-t-il ?",
+      "options": [
+        "Seul elif passe",
+        "Seul if est exécuté",
+        "Les deux blocs passent"
+      ],
+      "answer": 1,
+      "why": "La première branche vraie est retenue.",
+      "skill": 0
+    },
+    {
+      "prompt": "Combien de tours pour for c in \"TSI\" ?",
+      "options": [
+        "2",
+        "1",
+        "3"
+      ],
+      "answer": 2,
+      "why": "Un tour par caractère.",
+      "skill": 1
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Signe",
+      "signature": "signe(x)",
+      "task": "Renvoyez −1, 0 ou 1 selon le signe de x.",
+      "hint": "Traitez le zéro à part.",
+      "why": "Chaque return termine immédiatement le calcul, le dernier cas est donc zéro.",
+      "solution": "def signe(x):\n    if x < 0:\n        return -1\n    if x > 0:\n        return 1\n    return 0",
+      "tests": [
+        {
+          "call": "signe(-3)",
+          "expected": "-1"
+        },
+        {
+          "call": "signe(0)",
+          "expected": "0"
+        },
+        {
+          "call": "signe(7)",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "title": "Seuil de production",
+      "signature": "jours(cible)",
+      "task": "Une machine produit 1 pièce le premier jour puis double sa production quotidienne. Renvoyez le nombre minimal de jours pour atteindre la cible cumulée.",
+      "hint": "Suivez séparément le cumul et la production du jour.",
+      "why": "Chaque tour ajoute la production avant de préparer celle du lendemain. Le cumul après k jours vaut 2**k − 1.",
+      "solution": "def jours(cible):\n    total = jours = 0\n    p = 1\n    while total < cible:\n        total += p\n        p *= 2\n        jours += 1\n    return jours",
+      "tests": [
+        {
+          "call": "jours(7)",
+          "expected": "3"
+        },
+        {
+          "call": "jours(8)",
+          "expected": "4"
+        },
+        {
+          "call": "jours(0)",
+          "expected": "0"
+        },
+        {
+          "call": "jours(1)",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "title": "Somme des pairs",
+      "signature": "pairs(n)",
+      "task": "Additionnez les entiers pairs de 0 à n inclus, n positif ou nul.",
+      "hint": "Testez le reste modulo 2.",
+      "why": "La borne n + 1 inclut n. Seuls les multiples de deux contribuent.",
+      "solution": "def pairs(n):\n    s = 0\n    for i in range(n+1):\n        if i % 2 == 0:\n            s += i\n    return s",
+      "tests": [
+        {
+          "call": "pairs(6)",
+          "expected": "12"
+        },
+        {
+          "call": "pairs(5)",
+          "expected": "6"
+        },
+        {
+          "call": "pairs(0)",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "title": "Puissance minimale",
+      "signature": "seuil(n)",
+      "task": "Pour n ≥ 1, trouvez le plus petit entier k ≥ 0 tel que 2**k ≥ n.",
+      "hint": "Partez de 1.",
+      "why": "Chaque doublement ajoute un à l’exposant. Le premier dépassement donne le minimum.",
+      "solution": "def seuil(n):\n    k = 0\n    while 2**k < n:\n        k += 1\n    return k",
+      "tests": [
+        {
+          "call": "seuil(9)",
+          "expected": "4"
+        },
+        {
+          "call": "seuil(1)",
+          "expected": "0"
+        },
+        {
+          "call": "seuil(8)",
+          "expected": "3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "objective": "Trouver un élément, compter ses occurrences et estimer le nombre de comparaisons.",
+  "prereq": "Listes et dictionnaires",
+  "pitfall": "Dans « aaa », un saut de deux lettres après le premier « aa » fait perdre la seconde occurrence.",
+  "title": "Recherche séquentielle",
+  "subtitle": "Parcours, comptages et recherche de motifs",
+  "skills": [
+    "Recherche",
+    "Comptage",
+    "Coût"
+  ],
+  "lesson": "## Chercher et mémoriser\nParcourez les indices de gauche à droite. Pour la première occurrence, renvoyez l’indice dès le succès et signalez l’absence après la boucle. Pour un maximum, partez du premier élément et gardez le plus grand déjà rencontré. Pour le second maximum distinct, conservez aussi le précédent record et ignorez les égalités.\n\n## Compter\nUn compteur augmente à chaque succès. Pour compter par catégorie, utilisez un dictionnaire dont les clés sont les catégories. Un accès par indice est de coût constant. Un balayage complet coûte un temps proportionnel à n.\n\n## Reconnaître un motif\nPour un mot de longueur m dans un texte de longueur n, essayez les positions 0 à n − m incluses. Comparer les m caractères à chaque départ coûte au pire O(nm). Décaler d’un seul caractère conserve les occurrences qui se chevauchent.",
+  "example": "def premier(t, x):\n    for i in range(len(t)):\n        if t[i] == x:\n            return i\n    return -1\n\nprint(premier([8, 3, 3], 3))",
+  "remember": "Un échec ne se conclut qu’après avoir épuisé toutes les positions possibles.",
+  "questions": [
+    {
+      "prompt": "Pour un maximum de nombres tous négatifs, quelle initialisation sûre ?",
+      "options": [
+        "0",
+        "1",
+        "Premier élément"
+      ],
+      "answer": 2,
+      "why": "Le candidat doit appartenir à la liste non vide.",
+      "skill": 0
+    },
+    {
+      "prompt": "Comment compter chaque mot ?",
+      "options": [
+        "Dictionnaire de fréquences",
+        "Un seul booléen",
+        "Un tuple vide"
+      ],
+      "answer": 0,
+      "why": "Chaque clé possède son compteur.",
+      "skill": 1
+    },
+    {
+      "prompt": "Coût d’un parcours complet simple de n valeurs ?",
+      "options": [
+        "Logarithmique",
+        "Linéaire",
+        "Constant"
+      ],
+      "answer": 1,
+      "why": "Il y a n visites.",
+      "skill": 2
+    },
+    {
+      "prompt": "Premier indice de 2 dans [1,2,2] ?",
+      "options": [
+        "1",
+        "2",
+        "0"
+      ],
+      "answer": 0,
+      "why": "On s’arrête au premier succès.",
+      "skill": 0
+    },
+    {
+      "prompt": "Combien de aa dans aaa avec chevauchement ?",
+      "options": [
+        "3",
+        "2",
+        "1"
+      ],
+      "answer": 1,
+      "why": "Les départs sont 0 et 1.",
+      "skill": 1
+    },
+    {
+      "prompt": "Où signaler une absence dans une recherche simple ?",
+      "options": [
+        "Dès le premier échec",
+        "Avant le premier test",
+        "Après la boucle"
+      ],
+      "answer": 2,
+      "why": "Une position ultérieure peut convenir.",
+      "skill": 0
+    },
+    {
+      "prompt": "Fréquence de 3 dans [3,0,3,3] ?",
+      "options": [
+        "4",
+        "3",
+        "2"
+      ],
+      "answer": 1,
+      "why": "Trois cases égalent 3.",
+      "skill": 1
+    },
+    {
+      "prompt": "Pire nombre de comparaisons pour chercher une valeur absente parmi 12 ?",
+      "options": [
+        "1",
+        "6",
+        "12"
+      ],
+      "answer": 2,
+      "why": "Chaque case doit être lue.",
+      "skill": 2
+    },
+    {
+      "prompt": "Second maximum distinct de [4,9,9,7] ?",
+      "options": [
+        "7",
+        "9",
+        "4"
+      ],
+      "answer": 0,
+      "why": "On écarte les doublons du maximum.",
+      "skill": 0
+    },
+    {
+      "prompt": "Combien de départs pour m=3 et n=7 ?",
+      "options": [
+        "4",
+        "7",
+        "5"
+      ],
+      "answer": 2,
+      "why": "De 0 à 4 inclus.",
+      "skill": 1
+    },
+    {
+      "prompt": "Dernier départ pour un mot de taille 4 dans 10 lettres ?",
+      "options": [
+        "6",
+        "7",
+        "9"
+      ],
+      "answer": 0,
+      "why": "Il doit rester quatre caractères.",
+      "skill": 0
+    },
+    {
+      "prompt": "Quelle opération accumule une occurrence ?",
+      "options": [
+        "c = 0",
+        "c += 1",
+        "c = 1"
+      ],
+      "answer": 1,
+      "why": "On ajoute au total précédent.",
+      "skill": 1
+    },
+    {
+      "prompt": "Coût de t[3] pour une liste valide ?",
+      "options": [
+        "Constant",
+        "Linéaire",
+        "Quadratique"
+      ],
+      "answer": 0,
+      "why": "L’indice permet un accès direct.",
+      "skill": 2
+    },
+    {
+      "prompt": "Maximum de [-8,-2,-5] ?",
+      "options": [
+        "-8",
+        "-2",
+        "0"
+      ],
+      "answer": 1,
+      "why": "−2 est supérieur aux deux autres.",
+      "skill": 0
+    },
+    {
+      "prompt": "Combien de clés pour les fréquences de banana ?",
+      "options": [
+        "6",
+        "2",
+        "3"
+      ],
+      "answer": 2,
+      "why": "Les clés distinctes sont b, a et n.",
+      "skill": 1
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Dernière position",
+      "signature": "dernier(t, x)",
+      "task": "Renvoyez le dernier indice de x ou −1 en cas d’absence.",
+      "hint": "Actualisez un indice à chaque succès.",
+      "why": "La dernière mise à jour est celle de l’occurrence cherchée. Sans succès la sentinelle reste −1.",
+      "solution": "def dernier(t, x):\n    r = -1\n    for i in range(len(t)):\n        if t[i] == x:\n            r = i\n    return r",
+      "tests": [
+        {
+          "call": "dernier([1,2,1],1)",
+          "expected": "2"
+        },
+        {
+          "call": "dernier([],2)",
+          "expected": "-1"
+        },
+        {
+          "call": "dernier([3],2)",
+          "expected": "-1"
+        }
+      ]
+    },
+    {
+      "title": "Occurrences imbriquées",
+      "signature": "motifs(texte, mot)",
+      "task": "Comptez les occurrences, chevauchements compris, d’un mot non vide.",
+      "hint": "Essayez chaque tranche de longueur len(mot).",
+      "why": "Le +1 inclut le dernier départ. Un mot trop long donne une plage vide.",
+      "solution": "def motifs(texte, mot):\n    m = len(mot)\n    n = 0\n    for i in range(len(texte)-m+1):\n        if texte[i:i+m] == mot:\n            n += 1\n    return n",
+      "tests": [
+        {
+          "call": "motifs(\"aaaa\",\"aa\")",
+          "expected": "3"
+        },
+        {
+          "call": "motifs(\"a\",\"ab\")",
+          "expected": "0"
+        },
+        {
+          "call": "motifs(\"abc\",\"bc\")",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "title": "Record",
+      "signature": "maximum(t)",
+      "task": "Sans max, renvoyez le plus grand élément de t non vide.",
+      "hint": "Initialisez avec t[0].",
+      "why": "Après chaque tour, le candidat est le maximum du préfixe traité.",
+      "solution": "def maximum(t):\n    m = t[0]\n    for x in t:\n        if x > m:\n            m = x\n    return m",
+      "tests": [
+        {
+          "call": "maximum([-5,-2])",
+          "expected": "-2"
+        },
+        {
+          "call": "maximum([7])",
+          "expected": "7"
+        },
+        {
+          "call": "maximum([3,8,2,8])",
+          "expected": "8"
+        }
+      ]
+    },
+    {
+      "title": "Fréquences",
+      "signature": "frequences(t)",
+      "task": "Comptez les occurrences de chaque valeur dans un dictionnaire.",
+      "hint": "Créez un compteur pour chaque nouvelle valeur.",
+      "why": "Chaque clé est initialisée une seule fois puis incrémentée par occurrence.",
+      "solution": "def frequences(t):\n    d = {}\n    for x in t:\n        if x not in d:\n            d[x] = 0\n        d[x] += 1\n    return d",
+      "tests": [
+        {
+          "call": "frequences([1,2,1])",
+          "expected": "{1:2,2:1}"
+        },
+        {
+          "call": "frequences([])",
+          "expected": "{}"
+        },
+        {
+          "call": "frequences(\"aba\")",
+          "expected": "{\"a\":2,\"b\":1}"
+        }
+      ]
+    }
+  ]
+}
