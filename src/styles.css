@@ -1119,3 +1119,36 @@ input[type="radio"] {
   background: none;
   font-size: 13px;
 }
+.answer-review {
+  margin-top: 16px;
+  padding: 16px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.answer-review > div {
+  margin-top: 10px;
+}
+.mistake strong {
+  color: #8e451a;
+}
+.expected strong {
+  color: var(--green);
+}
+.choice-explanation {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+}
+.question details {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.question details > div {
+  margin-top: 8px;
+}
+.question summary {
+  color: var(--green);
+  font-weight: 600;
+}

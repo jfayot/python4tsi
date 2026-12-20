@@ -21,8 +21,12 @@
         "Arête"
       ],
       "answer": 1,
-      "why": "Une station est un point du réseau.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Le poids donne par exemple la durée d’un trajet, pas l’emplacement d’une station.",
+        "Une station est un point du réseau.",
+        "Une arête représente la liaison entre deux stations. La station elle-même est une extrémité."
+      ]
     },
     {
       "prompt": "Combien ajoute une arête non orientée à la somme des degrés ?",
@@ -32,8 +36,12 @@
         "2"
       ],
       "answer": 2,
-      "why": "Elle possède deux extrémités.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Vous comptez une seule extrémité. L’autre contribue également au degré de son sommet.",
+        "Même sans orientation, la liaison touche deux extrémités qui comptent toutes les deux.",
+        "Elle possède deux extrémités."
+      ]
     },
     {
       "prompt": "Qu’est-ce qu’un graphe non orienté connexe ?",
@@ -43,8 +51,12 @@
         "Il est sans arête"
       ],
       "answer": 0,
-      "why": "Un chemin suffit entre deux sommets.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Un chemin suffit entre deux sommets.",
+        "Deux triangles séparés ont tous leurs degrés pairs sans aucun chemin entre les deux groupes.",
+        "Avec deux sommets ou plus, l’absence d’arêtes empêche de passer d’un sommet à un autre."
+      ]
     },
     {
       "prompt": "Quel objet possède un sens ?",
@@ -54,8 +66,12 @@
         "Arc"
       ],
       "answer": 2,
-      "why": "L’arc précise source et destination.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Une arête non orientée peut être parcourue dans les deux sens sans départ imposé.",
+        "Le degré est un nombre de liaisons. Même entrant ou sortant, il ne désigne pas un trajet.",
+        "L’arc précise source et destination."
+      ]
     },
     {
       "prompt": "Un sommet isolé a quel degré ?",
@@ -65,8 +81,12 @@
         "2"
       ],
       "answer": 0,
-      "why": "Il ne touche aucune liaison.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Il ne touche aucune liaison.",
+        "Un degré de 1 supposerait une liaison reliant ce sommet au réseau.",
+        "Deux incidences supposeraient des liaisons ou une boucle. Un sommet isolé n’en a aucune."
+      ]
     },
     {
       "prompt": "Que représente le poids d’une route exprimé en minutes ?",
@@ -76,8 +96,12 @@
         "Sommet"
       ],
       "answer": 1,
-      "why": "Le poids chiffre un coût de parcours.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Le degré compte des liaisons et ne se mesure pas en minutes.",
+        "Le poids chiffre un coût de parcours.",
+        "Le sommet représente un lieu. Les minutes mesurent le trajet entre deux lieux."
+      ]
     },
     {
       "prompt": "Somme des degrés pour 5 arêtes non orientées ?",
@@ -87,8 +111,12 @@
         "25"
       ],
       "answer": 0,
-      "why": "Chaque arête contribue deux fois.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Chaque arête contribue deux fois.",
+        "5 compte les arêtes une seule fois. La somme des degrés compte leurs deux extrémités.",
+        "Chaque arête apporte deux incidences. Il faut multiplier par 2 et non par le nombre d’arêtes."
+      ]
     },
     {
       "prompt": "Combien d’arêtes dans A–B–C–D ?",
@@ -98,8 +126,12 @@
         "4"
       ],
       "answer": 1,
-      "why": "Trois transitions relient quatre sommets successifs.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "2 compte les sommets intermédiaires B et C. Les liaisons sont AB, BC et CD.",
+        "Trois transitions relient quatre sommets successifs.",
+        "4 compte les sommets. La première arête ne commence qu’entre A et B."
+      ]
     },
     {
       "prompt": "Une liaison d’un sommet à lui-même est…",
@@ -109,8 +141,12 @@
         "Une boucle"
       ],
       "answer": 2,
-      "why": "Ses extrémités coïncident.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Une file organise les sommets à visiter. Elle ne modélise aucune liaison du graphe.",
+        "La source et la destination sont le même sommet. Aucun second sommet n’intervient.",
+        "Ses extrémités coïncident."
+      ]
     },
     {
       "prompt": "Avec A→B et C→B, degré entrant de B ?",
@@ -120,8 +156,12 @@
         "0"
       ],
       "answer": 1,
-      "why": "Les deux arcs arrivent à B.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Les deux flèches ont B pour destination. Chacune apporte une unité.",
+        "Les deux arcs arrivent à B.",
+        "Aucun arc ne part de B dans cet exemple, mais le degré demandé compte les arrivées."
+      ]
     },
     {
       "prompt": "Que note S dans G=(S,A) ?",
@@ -131,8 +171,12 @@
         "Ensemble des sommets"
       ],
       "answer": 2,
-      "why": "Les éléments de S sont les nœuds.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Les poids sont des valeurs associées aux liaisons. S désigne les objets reliés.",
+        "S est un ensemble et non une quantité numérique obtenue en additionnant les degrés.",
+        "Les éléments de S sont les nœuds."
+      ]
     },
     {
       "prompt": "Somme des degrés sortants pour 7 arcs ?",
@@ -142,8 +186,12 @@
         "0"
       ],
       "answer": 0,
-      "why": "Chaque arc a une source.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Chaque arc a une source.",
+        "14 compterait à la fois les départs et les arrivées. Seuls les départs interviennent ici.",
+        "Chaque arc possède un sommet de départ. Sept arcs donnent nécessairement sept départs."
+      ]
     },
     {
       "prompt": "Coût d’un chemin de poids 3, 5 et 1 ?",
@@ -153,8 +201,12 @@
         "9"
       ],
       "answer": 2,
-      "why": "Les poids successifs s’additionnent.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "3 compte les liaisons de ce chemin. Son coût utilise la valeur de chaque liaison.",
+        "5 est le poids maximal rencontré. Les deux autres trajets contribuent aussi au coût total.",
+        "Les poids successifs s’additionnent."
+      ]
     },
     {
       "prompt": "A→B garantit-il B→A ?",
@@ -164,8 +216,12 @@
         "Si A est isolé"
       ],
       "answer": 0,
-      "why": "L’arc inverse est distinct.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "L’arc inverse est distinct.",
+        "L’arc A→B autorise uniquement ce sens. Il faut indiquer explicitement le trajet inverse.",
+        "Si A→B existe, A possède déjà une liaison et ne peut pas être isolé."
+      ]
     },
     {
       "prompt": "Une boucle non orientée contribue de combien au degré ?",
@@ -175,8 +231,12 @@
         "1"
       ],
       "answer": 1,
-      "why": "Les deux extrémités sont au même sommet.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Revenir au sommet de départ ne supprime aucune incidence. Les deux extrémités comptent.",
+        "Les deux extrémités sont au même sommet.",
+        "La boucle est une seule arête, mais ses deux extrémités touchent le même sommet."
+      ]
     }
   ],
   "exercises": [

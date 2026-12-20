@@ -21,8 +21,12 @@
         "Chronomètre"
       ],
       "answer": 0,
-      "why": "La décroissance entière bornée force l’arrêt.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "La décroissance entière bornée force l’arrêt.",
+        "Un commentaire peut décrire une preuve, mais sa seule présence ne garantit aucun progrès à chaque tour.",
+        "Un chronomètre mesure une exécution particulière sans prouver l’arrêt sur toutes les entrées."
+      ]
     },
     {
       "prompt": "Quand initialiser un invariant ?",
@@ -32,8 +36,12 @@
         "Après le dernier tour"
       ],
       "answer": 1,
-      "why": "La propriété sert de point de départ.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "La conservation suppose que la propriété est déjà vraie. Il faut prouver ce point de départ.",
+        "La propriété sert de point de départ.",
+        "Le vérifier uniquement à la fin ne permet pas de justifier la propriété au premier tour."
+      ]
     },
     {
       "prompt": "À la sortie normale de while i < n, que sait-on ?",
@@ -43,8 +51,12 @@
         "i >= n"
       ],
       "answer": 2,
-      "why": "La condition est fausse.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Si i < n restait vrai, la boucle effectuerait un tour supplémentaire.",
+        "La sortie impose une comparaison avec n. Pour n = 5, i peut par exemple valoir 5.",
+        "La condition est fausse."
+      ]
     },
     {
       "prompt": "Si i augmente vers n, quel variant ?",
@@ -54,8 +66,12 @@
         "i"
       ],
       "answer": 1,
-      "why": "Le nombre de tours restants diminue.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Avec n fixé, ajouter i fait croître cette somme au lieu de la réduire.",
+        "Le nombre de tours restants diminue.",
+        "i augmente, alors qu’un variant entier naturel doit décroître à chaque tour."
+      ]
     },
     {
       "prompt": "Somme du préfixe vide ?",
@@ -65,8 +81,12 @@
         "0"
       ],
       "answer": 2,
-      "why": "Zéro est neutre pour l’addition.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "1 est l’élément neutre du produit. Le choisir décalerait chaque somme de 1.",
+        "Commencer à −1 retirerait une unité à tous les résultats.",
+        "Zéro est neutre pour l’addition."
+      ]
     },
     {
       "prompt": "Un variant entier naturel peut-il stagner à chaque tour ?",
@@ -76,8 +96,12 @@
         "Pour les listes"
       ],
       "answer": 0,
-      "why": "La décroissance doit être stricte.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "La décroissance doit être stricte.",
+        "Une valeur constante ne permet pas d’exclure une répétition infinie du même état.",
+        "La condition de décroissance reste valable sur les listes. On peut compter les cases restantes."
+      ]
     },
     {
       "prompt": "Après deux ajouts de [3,5,7], somme du préfixe ?",
@@ -87,8 +111,12 @@
         "8"
       ],
       "answer": 2,
-      "why": "Les deux premières valeurs ont été ajoutées.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "15 inclut déjà 7, qui ne sera lu qu’au troisième tour.",
+        "3 est la somme après un seul ajout. Il faut aussi ajouter 5.",
+        "Les deux premières valeurs ont été ajoutées."
+      ]
     },
     {
       "prompt": "Que combine-t-on avec l’invariant pour conclure à la sortie normale ?",
@@ -98,8 +126,12 @@
         "Premier élément"
       ],
       "answer": 0,
-      "why": "La boucle a épuisé sa condition.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "La boucle a épuisé sa condition.",
+        "Un test vrai indique qu’un nouveau tour doit commencer. À la sortie normale, le test est faux.",
+        "Le premier élément peut servir à initialiser une variable mais n’explique pas pourquoi la boucle est terminée."
+      ]
     },
     {
       "prompt": "Pour n positif remplacé par n//2 tant que n>0, quel variant ?",
@@ -109,8 +141,12 @@
         "−n"
       ],
       "answer": 1,
-      "why": "Le quotient entier est strictement plus petit.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "La constante 1 reste identique après chaque division. Elle ne mesure pas les progrès.",
+        "Le quotient entier est strictement plus petit.",
+        "Quand n diminue, −n augmente vers zéro et commence par être négatif."
+      ]
     },
     {
       "prompt": "Montrer la conservation consiste à…",
@@ -120,8 +156,12 @@
         "Calculer la durée"
       ],
       "answer": 0,
-      "why": "Un tour doit préserver la propriété.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Un tour doit préserver la propriété.",
+        "Deux valeurs vérifient seulement deux exemples. La preuve doit fonctionner pour tout état respectant l’invariant et le test.",
+        "Le temps écoulé ne donne aucune information sur la propriété à préserver."
+      ]
     },
     {
       "prompt": "Quel exemple peut décroître sans atteindre zéro en mathématiques ?",
@@ -131,8 +171,12 @@
         "Entier naturel strictement décroissant"
       ],
       "answer": 1,
-      "why": "Le réel reste positif pour tout k.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Zéro est déjà atteint et sa valeur reste fixe. Il n’y a aucune diminution.",
+        "Le réel reste positif pour tout k.",
+        "Une suite d’entiers naturels qui diminue strictement à chaque pas ne peut pas décroître indéfiniment."
+      ]
     },
     {
       "prompt": "Quel invariant pour un maximum courant après i lectures ?",
@@ -142,8 +186,12 @@
         "Maximum des i premières valeurs"
       ],
       "answer": 2,
-      "why": "Chaque mise à jour conserve le record.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Après les lectures 8 puis 3, la dernière valeur vaut 3 mais le maximum reste 8.",
+        "Le minimum décrit l’autre extrême et peut dépendre de valeurs encore inconnues.",
+        "Chaque mise à jour conserve le record."
+      ]
     },
     {
       "prompt": "Une preuve de correction totale inclut quoi ?",
@@ -153,8 +201,12 @@
         "Temps seul"
       ],
       "answer": 1,
-      "why": "Une fonction correcte doit aussi terminer.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Un code syntaxiquement valide peut boucler indéfiniment ou donner un résultat incorrect.",
+        "Une fonction correcte doit aussi terminer.",
+        "La durée du calcul ne prouve pas que le résultat vérifie le contrat."
+      ]
     },
     {
       "prompt": "Si d diminue et g est fixe, quel variant pour [g,d] non vide ?",
@@ -164,8 +216,12 @@
         "d-g+1"
       ],
       "answer": 2,
-      "why": "La longueur décroît.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Quand d diminue, g−d augmente. Il faut compter les cases restantes dans l’autre sens.",
+        "g reste fixe par hypothèse, donc il ne décroît jamais.",
+        "La longueur décroît."
+      ]
     },
     {
       "prompt": "Un invariant impose-t-il des variables constantes ?",
@@ -175,8 +231,12 @@
         "Seulement pour i"
       ],
       "answer": 0,
-      "why": "Une relation peut rester vraie entre des valeurs changeantes.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Une relation peut rester vraie entre des valeurs changeantes.",
+        "Un invariant peut relier deux quantités qui évoluent ensemble, comme la longueur du préfixe et sa somme.",
+        "L’indice i peut augmenter à chaque tour tout en respectant une relation telle que 0 ≤ i ≤ n."
+      ]
     }
   ],
   "exercises": [

@@ -21,8 +21,12 @@
         "Bulles"
       ],
       "answer": 1,
-      "why": "Il le place au début de la zone libre.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "La fusion réunit deux suites déjà ordonnées en comparant leurs premières valeurs disponibles.",
+        "Il le place au début de la zone libre.",
+        "Le tri à bulles compare des voisins. Dans une passe vers la droite, il y pousse un maximum."
+      ]
     },
     {
       "prompt": "Condition de fusion linéaire de deux listes ?",
@@ -32,8 +36,12 @@
         "Listes déjà triées"
       ],
       "answer": 2,
-      "why": "Le plus petit est une des deux têtes.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Deux listes de même taille peuvent être désordonnées. Comparer leurs têtes ne suffit alors pas.",
+        "La positivité ne garantit pas l’ordre et la fusion fonctionne aussi avec des négatifs.",
+        "Le plus petit est une des deux têtes."
+      ]
     },
     {
       "prompt": "Que préserve la stabilité ?",
@@ -43,8 +51,12 @@
         "Position de chaque valeur"
       ],
       "answer": 0,
-      "why": "Les ex æquo restent dans le même ordre.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Les ex æquo restent dans le même ordre.",
+        "Un tri stable peut utiliser ou non un tampon supplémentaire. La mémoire est un autre critère.",
+        "Un tri déplace les valeurs. Seul l’ordre relatif de deux clés égales doit être conservé."
+      ]
     },
     {
       "prompt": "Quel tri décale un préfixe trié ?",
@@ -54,8 +66,12 @@
         "Insertion"
       ],
       "answer": 2,
-      "why": "Il ouvre la place de la clé.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Ce tri dénombre les valeurs avant de reconstituer la liste. Il ne décale pas un préfixe.",
+        "La sélection échange le minimum avec la première position libre au lieu de décaler les valeurs précédentes.",
+        "Il ouvre la place de la clé."
+      ]
     },
     {
       "prompt": "Combien de niveaux de division de 8 à 1 ?",
@@ -65,8 +81,12 @@
         "8"
       ],
       "answer": 0,
-      "why": "8 devient 4 puis 2 puis 1.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "8 devient 4 puis 2 puis 1.",
+        "Vous comptez les quatre tailles 8, 4, 2 et 1. Seules les transitions sont des divisions.",
+        "8 est le nombre de singletons obtenus, pas la profondeur de la division."
+      ]
     },
     {
       "prompt": "Après la première sélection du minimum dans [4,2,1] ?",
@@ -76,8 +96,12 @@
         "[2,4,1]"
       ],
       "answer": 1,
-      "why": "1 et 4 sont échangés.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "1 a été déplacé en deuxième position alors que la première sélection doit le placer en tête.",
+        "1 et 4 sont échangés.",
+        "C’est le résultat du premier échange entre voisins. Le minimum global est encore à la fin."
+      ]
     },
     {
       "prompt": "Quel est l’ordre de grandeur précis du coût du tri fusion classique ?",
@@ -87,8 +111,12 @@
         "O(1)"
       ],
       "answer": 0,
-      "why": "Les niveaux logarithmiques ont un coût linéaire.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Les niveaux logarithmiques ont un coût linéaire.",
+        "Même au pire, chaque niveau fusionne au total n éléments sur environ log₂(n) niveaux. La borne quadratique est trop large.",
+        "Il faut au minimum lire les valeurs à fusionner. Leur nombre varie avec n."
+      ]
     },
     {
       "prompt": "Quel tri convient à un million de notes de 0 à 20 ?",
@@ -98,8 +126,12 @@
         "Sélection quadratique"
       ],
       "answer": 1,
-      "why": "21 compteurs suffisent.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Des passes complètes de bulles répètent des comparaisons inutiles pour un domaine aussi réduit.",
+        "21 compteurs suffisent.",
+        "Chercher le minimum à chaque étape impose un très grand nombre de comparaisons malgré les 21 notes possibles."
+      ]
     },
     {
       "prompt": "Quel tri échange des voisins ?",
@@ -109,8 +141,12 @@
         "Bulles"
       ],
       "answer": 2,
-      "why": "Chaque comparaison porte sur deux cases adjacentes.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Le comptage incrémente des compteurs et reconstruit la sortie sans échanges entre voisins.",
+        "La fusion compare les têtes de deux sous-listes, qui ne sont pas forcément voisines.",
+        "Chaque comparaison porte sur deux cases adjacentes."
+      ]
     },
     {
       "prompt": "Pour une fusion stable, quelle tête prendre à égalité ?",
@@ -120,8 +156,12 @@
         "Droite"
       ],
       "answer": 1,
-      "why": "La moitié gauche venait avant la droite.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Un choix aléatoire peut inverser deux clés égales et ne garantit donc pas la stabilité.",
+        "La moitié gauche venait avant la droite.",
+        "Une clé de droite était après celle de gauche dans la liste initiale. La prendre en premier inverse deux ex æquo."
+      ]
     },
     {
       "prompt": "Pire cas du tri par insertion classique ?",
@@ -131,8 +171,12 @@
         "Ordre décroissant strict"
       ],
       "answer": 2,
-      "why": "Chaque clé remonte tout le préfixe.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Dans une liste croissante, chaque élément est déjà au bon endroit et n’a pas besoin de remonter.",
+        "En décalant uniquement les valeurs strictement supérieures, aucune clé égale ne se déplace.",
+        "Chaque clé remonte tout le préfixe."
+      ]
     },
     {
       "prompt": "Quelle taille ne demande plus de division ?",
@@ -142,8 +186,12 @@
         "Toute taille paire"
       ],
       "answer": 0,
-      "why": "Une liste singleton est déjà triée.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Une liste singleton est déjà triée.",
+        "Deux ou trois éléments peuvent encore être dans le désordre. La version classique poursuit la division.",
+        "La parité facilite le partage en deux moitiés mais ne garantit aucun ordre."
+      ]
     },
     {
       "prompt": "Que signifie en place ici ?",
@@ -153,8 +201,12 @@
         "Mémoire supplémentaire constante"
       ],
       "answer": 2,
-      "why": "Quelques variables suffisent.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Un tri en place peut être lent. La notion concerne la quantité de mémoire utilisée.",
+        "Un tri en place écrit précisément dans la liste initiale pour réorganiser ses éléments.",
+        "Quelques variables suffisent."
+      ]
     },
     {
       "prompt": "Après une passe de bulles de gauche à droite, où est un maximum ?",
@@ -164,8 +216,12 @@
         "Au milieu"
       ],
       "answer": 0,
-      "why": "Les échanges le poussent vers la droite.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Les échanges le poussent vers la droite.",
+        "Une passe croissante de gauche à droite déplace les grandes valeurs vers les indices élevés.",
+        "Une fois le milieu atteint, le maximum continue à avancer au fil des comparaisons suivantes."
+      ]
     },
     {
       "prompt": "Premier élément de la fusion de [2,8] et [1,9] ?",
@@ -175,8 +231,12 @@
         "2"
       ],
       "answer": 1,
-      "why": "On compare 2 et 1.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "8 n’est même pas encore en tête de sa propre liste. 2 doit le précéder.",
+        "On compare 2 et 1.",
+        "2 est la première tête de gauche. Il faut la comparer à 1, la tête de droite."
+      ]
     }
   ],
   "exercises": [

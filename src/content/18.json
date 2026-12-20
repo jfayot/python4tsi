@@ -21,8 +21,12 @@
         "Mot binaire"
       ],
       "answer": 0,
-      "why": "Le premier arrivé est traité en premier.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Le premier arrivé est traité en premier.",
+        "Une pile privilégie le dernier voisin découvert. Le parcours en largeur traite d’abord les plus anciens.",
+        "Des bits peuvent indiquer les sommets visités, mais ils ne donnent pas l’ordre de traitement des prochains sommets."
+      ]
     },
     {
       "prompt": "Quel principe suit une pile ?",
@@ -32,8 +36,12 @@
         "FIFO"
       ],
       "answer": 1,
-      "why": "Le dernier entré sort le premier.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Le contenu des éléments ne détermine pas leur sortie. Seul l’ordre d’empilement intervient.",
+        "Le dernier entré sort le premier.",
+        "FIFO retire le premier arrivé, comme une file d’attente. Une pile retire l’élément posé au sommet."
+      ]
     },
     {
       "prompt": "Pourquoi marquer les sommets ?",
@@ -43,8 +51,12 @@
         "Éviter des revisites"
       ],
       "answer": 2,
-      "why": "Les cycles ne provoquent plus de répétitions infinies.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Les marques indiquent les sommets déjà découverts. Elles ne changent pas les poids ni leur ordre.",
+        "Marquer modifie l’état du parcours sans ajouter de liaison au graphe.",
+        "Les cycles ne provoquent plus de répétitions infinies."
+      ]
     },
     {
       "prompt": "Quelle opération retire à gauche d’une deque ?",
@@ -54,8 +66,12 @@
         "append()"
       ],
       "answer": 1,
-      "why": "popleft retire le plus ancien si on ajoute à droite.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "pop retire du côté droit. Pour l’autre extrémité, utilisez popleft.",
+        "popleft retire le plus ancien si on ajoute à droite.",
+        "append ajoute une valeur à droite. Il ne retire aucun élément."
+      ]
     },
     {
       "prompt": "Quel parcours descend une branche avant de revenir ?",
@@ -65,8 +81,12 @@
         "DFS"
       ],
       "answer": 2,
-      "why": "La profondeur privilégie le voisin courant.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "BFS visite d’abord les sommets à la même distance du départ avant de passer à la couche suivante.",
+        "Le tri fusion ordonne des valeurs. Il ne définit pas un parcours de graphe.",
+        "La profondeur privilégie le voisin courant."
+      ]
     },
     {
       "prompt": "Que minimise BFS depuis une source dans un graphe non pondéré ?",
@@ -76,8 +96,12 @@
         "Degré"
       ],
       "answer": 0,
-      "why": "Les couches correspondent aux distances.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Les couches correspondent aux distances.",
+        "Deux arcs peu coûteux peuvent valoir moins qu’un seul arc cher. BFS ne prend pas ces coûts en compte.",
+        "Le degré mesure le nombre de liaisons d’un sommet. Le parcours ne cherche pas à le réduire."
+      ]
     },
     {
       "prompt": "Après empilement de 2 puis 5, qui sort en premier ?",
@@ -87,8 +111,12 @@
         "5"
       ],
       "answer": 2,
-      "why": "Le sommet de pile est 5.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "2 est entré en premier et se trouve sous 5. Il faut d’abord retirer le sommet de la pile.",
+        "La pile conserve les valeurs séparées. Elle ne les additionne pas.",
+        "Le sommet de pile est 5."
+      ]
     },
     {
       "prompt": "Un parcours atteint tous les sommets d’un graphe non orienté. Conclusion ?",
@@ -98,8 +126,12 @@
         "Complet"
       ],
       "answer": 0,
-      "why": "Tous sont reliés au départ.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Tous sont reliés au départ.",
+        "Un triangle permet d’atteindre ses trois sommets tout en contenant un cycle.",
+        "Dans une chaîne A–B–C, tous les sommets sont accessibles même si A et C ne sont pas reliés directement."
+      ]
     },
     {
       "prompt": "Pourquoi éviter de retirer en tête d’une liste Python ?",
@@ -109,8 +141,12 @@
         "Ordre aléatoire"
       ],
       "answer": 1,
-      "why": "Les éléments restants doivent être déplacés.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Une liste Python est modifiable. Le retrait est possible mais coûteux en tête.",
+        "Les éléments restants doivent être déplacés.",
+        "L’ordre reste déterministe. Le problème est le travail nécessaire pour déplacer les éléments restants."
+      ]
     },
     {
       "prompt": "Quel mécanisme porte le DFS récursif ?",
@@ -120,8 +156,12 @@
         "Tri"
       ],
       "answer": 0,
-      "why": "Chaque appel attend la fin de ses descendants.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Chaque appel attend la fin de ses descendants.",
+        "Une file traiterait les appels les plus anciens en premier. La récursion termine le dernier appel avant de reprendre le précédent.",
+        "Les voisins peuvent être parcourus dans leur ordre initial. La récursion n’impose aucun tri."
+      ]
     },
     {
       "prompt": "Après ajout de 2 puis 5 en file, qui sort en premier ?",
@@ -131,8 +171,12 @@
         "5"
       ],
       "answer": 1,
-      "why": "La file respecte l’ordre d’arrivée.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Une file restitue chaque élément tel qu’il a été inséré, sans addition.",
+        "La file respecte l’ordre d’arrivée.",
+        "5 a été ajouté après 2. Le retirer en premier correspondrait au comportement d’une pile."
+      ]
     },
     {
       "prompt": "Quelle méthode de liste dépile en fin ?",
@@ -142,8 +186,12 @@
         "pop()"
       ],
       "answer": 2,
-      "why": "pop retire et renvoie le dernier élément.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "append empile une nouvelle valeur en fin de liste sans en retirer.",
+        "copy construit une autre liste en laissant tous les éléments de la première en place.",
+        "pop retire et renvoie le dernier élément."
+      ]
     },
     {
       "prompt": "En DFS non orienté simple, quel voisin marqué faut-il ignorer pour les cycles ?",
@@ -153,8 +201,12 @@
         "Tout voisin"
       ],
       "answer": 1,
-      "why": "L’arête d’arrivée est aussi visible en retour.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Dans un triangle, tous les sommets ont degré 2. Les ignorer masquerait le cycle.",
+        "L’arête d’arrivée est aussi visible en retour.",
+        "Ignorer tous les voisins marqués ferait manquer les arêtes qui referment réellement un cycle."
+      ]
     },
     {
       "prompt": "Quand marquer en BFS pour éviter les doublons en file ?",
@@ -164,8 +216,12 @@
         "À l’ajout"
       ],
       "answer": 2,
-      "why": "Un autre voisin ne pourra plus le réinsérer.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Avant la fin, plusieurs sommets peuvent déjà avoir ajouté le même voisin à la file.",
+        "Sans marquage, un cycle peut même provoquer des ajouts sans fin.",
+        "Un autre voisin ne pourra plus le réinsérer."
+      ]
     },
     {
       "prompt": "Coût d’un DFS complet avec listes de voisins ?",
@@ -175,8 +231,12 @@
         "O(n³)"
       ],
       "answer": 0,
-      "why": "Chaque sommet et chaque entrée de voisinage sont examinés une fois.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Chaque sommet et chaque entrée de voisinage sont examinés une fois.",
+        "Un parcours complet doit au moins prendre en compte chaque sommet. Sa durée dépend donc de la taille du graphe.",
+        "Le DFS n’examine pas tous les triplets. Chaque liste de voisins est parcourue une fois."
+      ]
     }
   ],
   "exercises": [

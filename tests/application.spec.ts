@@ -39,7 +39,16 @@ test("parcours, correction, sandbox, évaluation et sauvegarde", async ({
   });
   await click("QCM");
   await page.locator("fieldset").first().locator("input").first().check();
+  await expect(page.locator(".choice-explanation")).toHaveCount(0);
   await button("Corriger le QCM");
+  await expect(page.locator(".choice-explanation")).toHaveText(
+    first.questions[0].explanations[0],
+  );
+  await expect(page.locator(".question").nth(1)).toContainText("Sans réponse.");
+  await page.locator(".question summary").first().click();
+  await expect(page.locator(".question details[open]")).toContainText(
+    first.questions[0].explanations[2],
+  );
   await expect(page.locator(".question p")).toHaveCount(5);
   await click("Exercice 1");
   if (mobile) await button("Passer au code");
@@ -56,19 +65,30 @@ test("parcours, correction, sandbox, évaluation et sauvegarde", async ({
   });
   await click("Évaluation");
   await expect(page.locator(".question")).toHaveCount(5);
+  // Le quotient 3 est une erreur plausible pour le reste de 19 / 6.
+  const modulo = first.questions[7];
+  const quotient = modulo.options.indexOf("3");
   for (let i = 0; i < 5; i++)
     await page
       .locator("fieldset")
       .nth(i)
       .locator("input")
-      .nth(first.questions[i + 5].answer)
+      .nth(i === 2 ? quotient : first.questions[i + 5].answer)
       .check();
   await code(page, first.exercises[2].solution);
   await button("Terminer l’évaluation");
   await expect(page.getByText("Chapitre validé !")).toBeVisible({
     timeout: 10000,
   });
+  const review = page.locator('[data-pass="true"] .answer-review');
+  await expect(review).toContainText(modulo.explanations[quotient]);
+  await expect(review).toContainText(modulo.explanations[modulo.answer]);
+  await expect(page.locator(".choice-explanation")).toHaveText(
+    modulo.explanations[quotient],
+  );
+  await shot("validation");
   await page.reload();
+  await expect(review).toContainText(modulo.explanations[quotient]);
   await expect(page.getByText("Chapitre validé !")).toBeVisible();
   await button("Réessayer");
   await expect(page.getByText("Évaluation · série B")).toBeVisible();
@@ -79,6 +99,9 @@ test("parcours, correction, sandbox, évaluation et sauvegarde", async ({
   await expect(page.locator(".ring")).toContainText("6%");
   await shot("acquis");
   await page.getByText("Détail de cette tentative").last().click();
+  await expect(page.locator("details[open] .mistake")).toHaveText(
+    "Votre réponse · 3" + modulo.explanations[quotient],
+  );
   await expect(page.locator(".report .good")).toHaveCount(
     first.exercises[2].tests.length,
   );

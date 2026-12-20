@@ -17,7 +17,12 @@ test("contenus complets et questions corrigées", () => {
     expect(new Set(c.questions.map((q) => q.prompt)).size).toBe(15);
     for (const q of c.questions) {
       expect(q.options[q.answer]).toBeTruthy();
-      expect(q.why).toBeTruthy();
+      expect(q.options).toHaveLength(3);
+      expect(q.explanations).toHaveLength(q.options.length);
+      expect(new Set(q.explanations).size).toBe(q.options.length);
+      for (const explanation of q.explanations) {
+        expect(explanation.trim()).not.toBe("");
+      }
       expect(c.skills[q.skill]).toBeTruthy();
     }
     expect(c.exercises).toHaveLength(4);

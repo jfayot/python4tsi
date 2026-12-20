@@ -21,8 +21,12 @@
         "Cas de base"
       ],
       "answer": 2,
-      "why": "Il évite un nouvel appel.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Un appel récursif délègue un problème plus petit. Il faut un cas qui se résout sans nouvel appel.",
+        "Le dépilement intervient au retour des appels. Il ne définit pas la condition d’arrêt.",
+        "Il évite un nouvel appel."
+      ]
     },
     {
       "prompt": "Quel suffixe suit abc avec s[1:] ?",
@@ -32,8 +36,12 @@
         "c"
       ],
       "answer": 0,
-      "why": "On enlève le premier caractère.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "On enlève le premier caractère.",
+        "ab est le préfixe obtenu avec s[:2]. La tranche demandée écarte le premier caractère.",
+        "Pour garder seulement c, il faudrait commencer à l’indice 2. Ici, b est aussi conservé."
+      ]
     },
     {
       "prompt": "Quelle structure mémorise les appels suspendus ?",
@@ -43,8 +51,12 @@
         "File"
       ],
       "answer": 1,
-      "why": "Le dernier appelé termine le premier.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Un ensemble ne conserve pas l’ordre de retour nécessaire aux appels imbriqués.",
+        "Le dernier appelé termine le premier.",
+        "Une file ferait reprendre le premier appel avant que ses sous-appels aient terminé."
+      ]
     },
     {
       "prompt": "Pour n positif, quel appel rapproche de 0 ?",
@@ -54,8 +66,12 @@
         "f(n)"
       ],
       "answer": 0,
-      "why": "La quantité diminue de un.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "La quantité diminue de un.",
+        "Ajouter un à un entier positif l’éloigne de zéro.",
+        "Rappeler sur la même valeur laisse le problème inchangé."
+      ]
     },
     {
       "prompt": "Combien d’appels de n=3 à n=0 inclus par pas de −1 ?",
@@ -65,8 +81,12 @@
         "3"
       ],
       "answer": 1,
-      "why": "On compte aussi le cas de base.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Même avant le cas de base, il y a déjà les appels sur 3, 2 et 1.",
+        "On compte aussi le cas de base.",
+        "Trois est le nombre de transitions. L’appel initial compte également."
+      ]
     },
     {
       "prompt": "Que risque f(n) qui rappelle systématiquement f(n) ?",
@@ -76,8 +96,12 @@
         "RecursionError"
       ],
       "answer": 2,
-      "why": "La profondeur augmente sans fin logique.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Aucune instruction ne renvoie spontanément zéro. Il faut programmer un cas de base.",
+        "Python ne transforme pas les appels répétés en algorithme de tri.",
+        "La profondeur augmente sans fin logique."
+      ]
     },
     {
       "prompt": "Quel résultat pour inverse(\"abc\") ?",
@@ -87,8 +111,12 @@
         "abc"
       ],
       "answer": 1,
-      "why": "Les lettres reviennent en ordre inverse.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Déplacer seulement c en tête laisse a et b dans leur ordre initial.",
+        "Les lettres reviennent en ordre inverse.",
+        "Ce résultat conserve l’ordre initial. La première lettre doit se retrouver à la fin."
+      ]
     },
     {
       "prompt": "Quel appel termine en premier dans f(2) → f(1) → f(0) ?",
@@ -98,8 +126,12 @@
         "f(0)"
       ],
       "answer": 2,
-      "why": "Le cas de base fournit le premier retour.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "f(1) attend encore le résultat de f(0) pour terminer.",
+        "f(2) est le premier appel démarré et le dernier à reprendre.",
+        "Le cas de base fournit le premier retour."
+      ]
     },
     {
       "prompt": "Cas naturel pour une somme récursive de liste ?",
@@ -109,8 +141,12 @@
         "Liste non triée"
       ],
       "answer": 0,
-      "why": "Le vide donne zéro.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Le vide donne zéro.",
+        "Une grande liste demande encore des appels. Cherchez une taille dont le résultat est immédiat.",
+        "L’ordre des valeurs n’intervient pas dans la définition du cas de base."
+      ]
     },
     {
       "prompt": "Si f(0)=1 et f(n)=2*f(n−1), que vaut f(3) ?",
@@ -120,8 +156,12 @@
         "8"
       ],
       "answer": 2,
-      "why": "Trois doublements donnent 8.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "6 correspond à 2 × 3. La relation double le résultat précédent à chaque niveau.",
+        "3 est le nombre de doublements, pas la valeur obtenue après ces doublements.",
+        "Trois doublements donnent 8."
+      ]
     },
     {
       "prompt": "Quel variant pour une récursion sur t[1:] non vide ?",
@@ -131,8 +171,12 @@
         "La somme"
       ],
       "answer": 0,
-      "why": "La longueur décroît de un.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "La longueur décroît de un.",
+        "Le premier élément peut augmenter après une suppression, comme dans [1, 5].",
+        "Retirer un nombre négatif augmente la somme. Elle ne décroît donc pas forcément."
+      ]
     },
     {
       "prompt": "Afficher n avant de rappeler sur n−1 jusqu’à 0 exclu produit depuis 3…",
@@ -142,8 +186,12 @@
         "1 2 3"
       ],
       "answer": 1,
-      "why": "L’affichage a lieu à la descente.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Zéro est exclu de l’affichage et la valeur initiale 3 doit apparaître.",
+        "L’affichage a lieu à la descente.",
+        "Cet ordre serait obtenu en affichant après l’appel récursif, à la remontée."
+      ]
     },
     {
       "prompt": "Profondeur d’une dichotomie par indices ?",
@@ -153,8 +201,12 @@
         "Constante"
       ],
       "answer": 0,
-      "why": "Les tailles sont divisées par deux.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Les tailles sont divisées par deux.",
+        "La recherche ne parcourt pas des couples de cases. Chaque appel divise la zone par deux.",
+        "Une zone plus grande exige davantage de divisions. La profondeur reste donc dépendante de sa taille."
+      ]
     },
     {
       "prompt": "Pour n entier positif, quel appel peut ne jamais atteindre 0 ?",
@@ -164,8 +216,12 @@
         "f(n-1)"
       ],
       "answer": 1,
-      "why": "Un n impair passe de 1 à −1.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "La division entière finit par donner 1 puis 0 pour tout entier positif.",
+        "Un n impair passe de 1 à −1.",
+        "Retirer une unité visite tous les entiers successifs jusqu’à zéro."
+      ]
     },
     {
       "prompt": "Somme récursive de [2,3] avec base 0 ?",
@@ -175,8 +231,12 @@
         "5"
       ],
       "answer": 2,
-      "why": "On calcule 2 + (3 + 0).",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "6 correspond au produit des deux valeurs. La somme utilise l’addition avec 0 pour base.",
+        "2 est seulement la tête de la liste. Il faut ajouter la somme du suffixe [3].",
+        "On calcule 2 + (3 + 0)."
+      ]
     }
   ],
   "exercises": [

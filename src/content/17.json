@@ -21,8 +21,12 @@
         "Destinations depuis u"
       ],
       "answer": 2,
-      "why": "On énumère les voisins sortants.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Une seule ligne décrit les arcs issus de u. Il faut réunir toutes les lignes pour retrouver le graphe entier.",
+        "La ligne contient les destinations des départs de u. Pour compter les arrivées, cherchez u dans les autres lignes et la sienne.",
+        "On énumère les voisins sortants."
+      ]
     },
     {
       "prompt": "Combien de cases pour 5 sommets en matrice ?",
@@ -32,8 +36,12 @@
         "5"
       ],
       "answer": 0,
-      "why": "La matrice est carrée.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "La matrice est carrée.",
+        "Additionner les nombres de lignes et de colonnes ne compte pas les cases. Chaque ligne contient cinq cases.",
+        "5 est le nombre de cases d’une seule ligne. Il y a également cinq lignes."
+      ]
     },
     {
       "prompt": "Tester un arc en matrice coûte…",
@@ -43,8 +51,12 @@
         "O(n²)"
       ],
       "answer": 1,
-      "why": "On lit une seule case.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Aucun tri ni parcours n’est nécessaire pour lire la case située à la ligne u et à la colonne v.",
+        "On lit une seule case.",
+        "Parcourir toute la matrice coûterait cet ordre de grandeur. Les deux indices de l’arc sont déjà connus."
+      ]
     },
     {
       "prompt": "Comment éviter un doublon dans une liste ?",
@@ -54,8 +66,12 @@
         "Trier seulement"
       ],
       "answer": 0,
-      "why": "Un test de présence évite une répétition.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Un test de présence évite une répétition.",
+        "Un double ajout crée justement deux occurrences du même voisin.",
+        "Un tri peut rapprocher les doublons mais il conserve toutes leurs occurrences."
+      ]
     },
     {
       "prompt": "Quelle propriété pour une matrice non orientée ?",
@@ -65,8 +81,12 @@
         "Diagonale toujours pleine"
       ],
       "answer": 1,
-      "why": "Les deux sens sont équivalents.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Il faut une ligne par sommet, même si les liaisons sont réciproques.",
+        "Les deux sens sont équivalents.",
+        "La diagonale représente les boucles. Un graphe non orienté peut très bien n’en avoir aucune."
+      ]
     },
     {
       "prompt": "Quel stockage pour des sommets nommés par des villes ?",
@@ -76,8 +96,12 @@
         "Dictionnaire de voisins"
       ],
       "answer": 2,
-      "why": "Les noms servent de clés.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Un entier peut numéroter une ville, mais il ne relie pas à lui seul tous les noms à leurs voisins.",
+        "Une chaîne vide ne permet pas de retrouver la liste des voisins de chaque ville par son nom.",
+        "Les noms servent de clés."
+      ]
     },
     {
       "prompt": "Où inscrire l’arc 2→1 ?",
@@ -87,8 +111,12 @@
         "M[1][2]"
       ],
       "answer": 1,
-      "why": "Le départ fixe la ligne.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "La ligne et la colonne 2 désignent une boucle sur le sommet 2.",
+        "Le départ fixe la ligne.",
+        "Cette case décrit le trajet inverse, de 1 vers 2."
+      ]
     },
     {
       "prompt": "Mémoire des listes pour n sommets et m arcs ?",
@@ -98,8 +126,12 @@
         "O(n+m)"
       ],
       "answer": 2,
-      "why": "Il faut n lignes et m destinations.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Ajouter un sommet crée une ligne et ajouter un arc crée une entrée. La mémoire croît avec le graphe.",
+        "Il n’y a pas de tableau à trois dimensions. Chaque destination d’arc est stockée une seule fois.",
+        "Il faut n lignes et m destinations."
+      ]
     },
     {
       "prompt": "Comment représenter un sommet sans voisin dans une liste de listes ?",
@@ -109,8 +141,12 @@
         "[0]"
       ],
       "answer": 0,
-      "why": "La ligne vide conserve la numérotation.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "La ligne vide conserve la numérotation.",
+        "Supprimer la ligne décalerait les indices suivants et ferait disparaître le sommet.",
+        "[0] annonce un voisin qui porte le numéro 0. Cela crée une liaison fictive."
+      ]
     },
     {
       "prompt": "Que signifie M[i][i] = 1 ?",
@@ -120,8 +156,12 @@
         "Boucle"
       ],
       "answer": 2,
-      "why": "Source et cible coïncident.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "La case diagonale active montre précisément que le sommet possède une liaison avec lui-même.",
+        "Dans une matrice binaire, l’absence est codée par 0. La valeur 1 signale une liaison.",
+        "Source et cible coïncident."
+      ]
     },
     {
       "prompt": "Dans g=[[1],[]], combien de sommets ?",
@@ -131,8 +171,12 @@
         "0"
       ],
       "answer": 0,
-      "why": "Le nombre de lignes donne l’ordre.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Le nombre de lignes donne l’ordre.",
+        "1 est le nombre d’arcs. Même la ligne vide représente un sommet.",
+        "La seconde ligne sans voisin ne supprime pas les deux sommets représentés par les lignes."
+      ]
     },
     {
       "prompt": "Supprimer l’arc u→v dans une matrice binaire revient à…",
@@ -142,8 +186,12 @@
         "Supprimer la ligne"
       ],
       "answer": 1,
-      "why": "Zéro code l’absence.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Une matrice binaire ne contient que 0 ou 1. Pour effacer la liaison, remplacez le 1 par 0.",
+        "Zéro code l’absence.",
+        "Retirer la ligne ferait disparaître tous les départs de u et casserait les dimensions de la matrice."
+      ]
     },
     {
       "prompt": "Coût d’énumérer les voisins sur une ligne de matrice ?",
@@ -153,8 +201,12 @@
         "Quadratique en n"
       ],
       "answer": 0,
-      "why": "Il faut examiner les n colonnes.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Il faut examiner les n colonnes.",
+        "Lire une case est constant. Pour trouver tous les voisins, il faut vérifier chaque colonne.",
+        "Le coût quadratique correspond à la matrice entière. Une seule ligne suffit pour ce sommet."
+      ]
     },
     {
       "prompt": "Combien d’entrées de voisins pour 3 arêtes non orientées sans boucle ?",
@@ -164,8 +216,12 @@
         "3"
       ],
       "answer": 1,
-      "why": "Chaque arête figure dans les deux sens.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "On ne multiplie pas le nombre d’arêtes par lui-même. Une arête crée exactement deux entrées.",
+        "Chaque arête figure dans les deux sens.",
+        "3 compte les liaisons une fois. Dans les listes, chaque extrémité référence aussi l’autre."
+      ]
     },
     {
       "prompt": "Quel espace pour une matrice même sans arcs ?",
@@ -175,8 +231,12 @@
         "Quadratique"
       ],
       "answer": 2,
-      "why": "Les n² cases existent même vides.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Le nombre de zéros stockés augmente avec le nombre de sommets même en l’absence de liaisons.",
+        "Doubler le nombre de sommets double les lignes et les colonnes, donc quadruple le stockage.",
+        "Les n² cases existent même vides."
+      ]
     }
   ],
   "exercises": [

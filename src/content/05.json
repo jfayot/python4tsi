@@ -21,8 +21,12 @@
         "Premier élément"
       ],
       "answer": 2,
-      "why": "Le candidat doit appartenir à la liste non vide.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Aucun nombre strictement négatif ne dépassera zéro. Le résultat pourrait donc être absent de la liste.",
+        "Avec un candidat initial positif, aucune valeur négative ne pourra le remplacer.",
+        "Le candidat doit appartenir à la liste non vide."
+      ]
     },
     {
       "prompt": "Comment compter chaque mot ?",
@@ -32,8 +36,12 @@
         "Un tuple vide"
       ],
       "answer": 0,
-      "why": "Chaque clé possède son compteur.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Chaque clé possède son compteur.",
+        "Un booléen indique une présence ou une absence. Il ne distingue pas deux occurrences de trois.",
+        "Un tuple vide ne fournit aucun compteur modifiable pour les mots rencontrés."
+      ]
     },
     {
       "prompt": "Coût d’un parcours complet simple de n valeurs ?",
@@ -43,8 +51,12 @@
         "Constant"
       ],
       "answer": 1,
-      "why": "Il y a n visites.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Un coût logarithmique demanderait de réduire la zone restante, par exemple de moitié à chaque étape.",
+        "Il y a n visites.",
+        "Doubler le nombre de valeurs double ici le nombre de visites."
+      ]
     },
     {
       "prompt": "Premier indice de 2 dans [1,2,2] ?",
@@ -54,8 +66,12 @@
         "0"
       ],
       "answer": 0,
-      "why": "On s’arrête au premier succès.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "On s’arrête au premier succès.",
+        "L’indice 2 contient bien un 2, mais il s’agit de sa seconde occurrence.",
+        "La case 0 contient 1. Le premier 2 apparaît juste après."
+      ]
     },
     {
       "prompt": "Combien de aa dans aaa avec chevauchement ?",
@@ -65,8 +81,12 @@
         "1"
       ],
       "answer": 1,
-      "why": "Les départs sont 0 et 1.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "À l’indice 2, il ne reste qu’une seule lettre pour former le motif de longueur deux.",
+        "Les départs sont 0 et 1.",
+        "Un seul résultat correspond à une recherche sans chevauchement. La lettre centrale appartient aux deux motifs."
+      ]
     },
     {
       "prompt": "Où signaler une absence dans une recherche simple ?",
@@ -76,8 +96,12 @@
         "Après la boucle"
       ],
       "answer": 2,
-      "why": "Une position ultérieure peut convenir.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "L’élément absent de la première case peut encore apparaître dans les suivantes.",
+        "Sans examiner la liste, vous ne pouvez pas exclure la présence de la cible.",
+        "Une position ultérieure peut convenir."
+      ]
     },
     {
       "prompt": "Fréquence de 3 dans [3,0,3,3] ?",
@@ -87,8 +111,12 @@
         "2"
       ],
       "answer": 1,
-      "why": "Trois cases égalent 3.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "La liste a quatre cases, mais celle d’indice 1 contient zéro.",
+        "Trois cases égalent 3.",
+        "Deux occurrences oublient un des trois indices 0, 2 et 3."
+      ]
     },
     {
       "prompt": "Pire nombre de comparaisons pour chercher une valeur absente parmi 12 ?",
@@ -98,8 +126,12 @@
         "12"
       ],
       "answer": 2,
-      "why": "Chaque case doit être lue.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Un seul échec exclut la première case uniquement.",
+        "Après six échecs, les six autres positions restent possibles sans hypothèse de tri.",
+        "Chaque case doit être lue."
+      ]
     },
     {
       "prompt": "Second maximum distinct de [4,9,9,7] ?",
@@ -109,8 +141,12 @@
         "4"
       ],
       "answer": 0,
-      "why": "On écarte les doublons du maximum.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "On écarte les doublons du maximum.",
+        "La seconde occurrence de 9 est égale au maximum. On cherche la valeur distincte juste en dessous.",
+        "4 est inférieur à 7, qui est aussi distinct du maximum."
+      ]
     },
     {
       "prompt": "Combien de départs pour m=3 et n=7 ?",
@@ -120,8 +156,12 @@
         "5"
       ],
       "answer": 2,
-      "why": "De 0 à 4 inclus.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "4 est le dernier indice de départ. Comptez aussi la position 0.",
+        "Les deux dernières positions ne laissent pas trois caractères disponibles.",
+        "De 0 à 4 inclus."
+      ]
     },
     {
       "prompt": "Dernier départ pour un mot de taille 4 dans 10 lettres ?",
@@ -131,8 +171,12 @@
         "9"
       ],
       "answer": 0,
-      "why": "Il doit rester quatre caractères.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Il doit rester quatre caractères.",
+        "Depuis 7, il ne reste que les indices 7, 8 et 9. Il manque une lettre.",
+        "9 est le dernier indice du texte. Il n’y reste qu’un seul caractère."
+      ]
     },
     {
       "prompt": "Quelle opération accumule une occurrence ?",
@@ -142,8 +186,12 @@
         "c = 1"
       ],
       "answer": 1,
-      "why": "On ajoute au total précédent.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Cette instruction réinitialise le compteur au lieu d’ajouter une occurrence.",
+        "On ajoute au total précédent.",
+        "Cette affectation écrase le total précédent à chaque succès."
+      ]
     },
     {
       "prompt": "Coût de t[3] pour une liste valide ?",
@@ -153,8 +201,12 @@
         "Quadratique"
       ],
       "answer": 0,
-      "why": "L’indice permet un accès direct.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "L’indice permet un accès direct.",
+        "Python accède directement à la case d’indice 3 sans parcourir le début de la liste.",
+        "La lecture d’une case ne compare aucune paire d’éléments et ne dépend pas de la taille."
+      ]
     },
     {
       "prompt": "Maximum de [-8,-2,-5] ?",
@@ -164,8 +216,12 @@
         "0"
       ],
       "answer": 1,
-      "why": "−2 est supérieur aux deux autres.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "−8 est le nombre le plus petit. Parmi des négatifs, le plus proche de zéro est le plus grand.",
+        "−2 est supérieur aux deux autres.",
+        "Zéro dépasse toutes les valeurs mais ne figure pas dans la liste."
+      ]
     },
     {
       "prompt": "Combien de clés pour les fréquences de banana ?",
@@ -175,8 +231,12 @@
         "3"
       ],
       "answer": 2,
-      "why": "Les clés distinctes sont b, a et n.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Six est le nombre de caractères. Les répétitions utilisent les mêmes clés.",
+        "a et n se répètent, mais le b initial possède aussi sa propre clé.",
+        "Les clés distinctes sont b, a et n."
+      ]
     }
   ],
   "exercises": [

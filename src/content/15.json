@@ -21,8 +21,12 @@
         "Signe"
       ],
       "answer": 0,
-      "why": "La mantisse porte la précision.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "La mantisse porte la précision.",
+        "L’exposant fixe la puissance de deux qui multiplie les chiffres significatifs.",
+        "Le signe distingue les valeurs positives et négatives sans en préciser les chiffres."
+      ]
     },
     {
       "prompt": "Pourquoi 0.1 est-il approché en binaire ?",
@@ -32,8 +36,12 @@
         "Nombre négatif"
       ],
       "answer": 1,
-      "why": "Un dixième contient un facteur cinq au dénominateur réduit.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "0,1 est une petite fraction. Sa difficulté vient de son écriture en base deux, indépendamment de sa taille.",
+        "Un dixième contient un facteur cinq au dénominateur réduit.",
+        "0,1 est positif. C’est le dénominateur 10, qui contient un facteur 5, qui empêche une écriture binaire finie."
+      ]
     },
     {
       "prompt": "Quel test mesure un écart absolu ?",
@@ -43,8 +51,12 @@
         "abs(a-b) <= eps"
       ],
       "answer": 2,
-      "why": "La valeur absolue traite les deux sens.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Avec a = 1 et b = 100, la différence −99 serait acceptée pour un seuil de 0,01. Il faut prendre sa valeur absolue.",
+        "La somme ne mesure pas la distance. Par exemple, deux valeurs opposées très éloignées ont une somme nulle.",
+        "La valeur absolue traite les deux sens."
+      ]
     },
     {
       "prompt": "Que règle l’exposant ?",
@@ -54,8 +66,12 @@
         "Signe uniquement"
       ],
       "answer": 1,
-      "why": "Il fixe une puissance de deux.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Le nombre de variables dépend du programme. L’exposant intervient dans la valeur d’un seul flottant.",
+        "Il fixe une puissance de deux.",
+        "Un exposant négatif réduit la grandeur mais ne change pas le signe du nombre."
+      ]
     },
     {
       "prompt": "Peut-on représenter tous les réels sur 64 bits ?",
@@ -65,8 +81,12 @@
         "Non"
       ],
       "answer": 2,
-      "why": "Il existe un nombre fini de codes.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "64 bits offrent au plus 2⁶⁴ codes. Même entre 0 et 1, il existe une infinité de réels.",
+        "Le langage ne change pas le nombre de configurations disponibles sur 64 bits.",
+        "Il existe un nombre fini de codes."
+      ]
     },
     {
       "prompt": "Que vaut 1.5 × 2³ ?",
@@ -76,8 +96,12 @@
         "9"
       ],
       "answer": 0,
-      "why": "1.5 fois 8 donne 12.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "1.5 fois 8 donne 12.",
+        "6 est obtenu avec 2². Il manque un facteur 2 pour atteindre 2³.",
+        "2³ signifie 2 × 2 × 2. Il faut multiplier 1,5 par 8 et non par 6."
+      ]
     },
     {
       "prompt": "En Python usuel, 0.1 + 0.2 == 0.3 ?",
@@ -87,8 +111,12 @@
         "False"
       ],
       "answer": 2,
-      "why": "La somme arrondie dépasse légèrement 0.3.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "L’égalité mathématique exacte ne tient pas compte des arrondis. Python obtient 0.30000000000000004 pour la somme.",
+        "La comparaison est autorisée et donne un booléen, même si les valeurs diffèrent à cause des arrondis.",
+        "La somme arrondie dépasse légèrement 0.3."
+      ]
     },
     {
       "prompt": "Avec eps=0.01, 2 et 2.005 sont-ils proches ?",
@@ -98,8 +126,12 @@
         "Seulement si égaux"
       ],
       "answer": 0,
-      "why": "L’écart 0.005 est inférieur au seuil.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "L’écart 0.005 est inférieur au seuil.",
+        "Leur différence vaut 0,005, soit la moitié de la tolérance admise.",
+        "Le seuil permet précisément d’accepter deux valeurs distinctes dont l’écart est assez petit."
+      ]
     },
     {
       "prompt": "Quelle valeur est exacte en binaire ?",
@@ -109,8 +141,12 @@
         "0.1"
       ],
       "answer": 1,
-      "why": "Un demi est une puissance de deux.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "La fraction réduite 3/10 garde le facteur 5 au dénominateur. Son écriture binaire est infinie.",
+        "Un demi est une puissance de deux.",
+        "Un dixième ne peut pas s’écrire comme un entier divisé par une puissance de deux."
+      ]
     },
     {
       "prompt": "Une petite quantité ajoutée à un très grand flottant peut-elle disparaître ?",
@@ -120,8 +156,12 @@
         "Seulement si négative"
       ],
       "answer": 0,
-      "why": "L’écart entre flottants voisins peut dépasser l’ajout.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "L’écart entre flottants voisins peut dépasser l’ajout.",
+        "À grande échelle, deux flottants voisins peuvent être espacés de plus d’une unité. Essayez 1e16 + 1 == 1e16.",
+        "L’arrondi peut aussi absorber une petite valeur positive, par exemple 1 ajouté à 1e16."
+      ]
     },
     {
       "prompt": "Combien de valeurs distinctes peut coder un mot de taille fixe ?",
@@ -131,8 +171,12 @@
         "Une infinité"
       ],
       "answer": 1,
-      "why": "Les combinaisons de bits sont finies.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Même un mot d’un bit offre déjà deux configurations possibles.",
+        "Les combinaisons de bits sont finies.",
+        "Avec n bits, il n’existe que 2ⁿ combinaisons possibles, quelle que soit leur interprétation."
+      ]
     },
     {
       "prompt": "L’addition flottante est-elle toujours associative ?",
@@ -142,8 +186,12 @@
         "Non"
       ],
       "answer": 2,
-      "why": "L’arrondi intervient à chaque opération.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Avec a = 1e16, (a + 1) − a donne 0 alors que (a − a) + 1 donne 1. Les arrondis intermédiaires comptent.",
+        "Les pertes de précision surviennent aussi avec des opérandes tous non nuls, par exemple 1e16, 1 et −1e16.",
+        "L’arrondi intervient à chaque opération."
+      ]
     },
     {
       "prompt": "Pourquoi prévoir un seuil absolu près de zéro ?",
@@ -153,8 +201,12 @@
         "Pour trier"
       ],
       "answer": 1,
-      "why": "L’échelle tend elle aussi vers zéro.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Le seuil reste exprimé dans les unités des mesures et ne change pas leur représentation.",
+        "L’échelle tend elle aussi vers zéro.",
+        "Le seuil indique si deux valeurs sont assez proches. Il ne sert pas à les ordonner."
+      ]
     },
     {
       "prompt": "Quel nombre est décimal mais sans écriture binaire finie ?",
@@ -164,8 +216,12 @@
         "0.2"
       ],
       "answer": 2,
-      "why": "Un cinquième n’est pas une fraction de dénominateur puissance de deux.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "0,25 vaut 1/4, soit 2⁻². Un nombre fini de bits suffit.",
+        "0,5 vaut exactement 2⁻¹ et s’écrit 0,1 en base deux.",
+        "Un cinquième n’est pas une fraction de dénominateur puissance de deux."
+      ]
     },
     {
       "prompt": "Quel calcul peut perdre des chiffres significatifs ?",
@@ -175,8 +231,12 @@
         "Ajouter zéro à 1"
       ],
       "answer": 0,
-      "why": "Les premiers chiffres communs s’annulent.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Les premiers chiffres communs s’annulent.",
+        "Les deux facteurs et le produit 1 ont une représentation exacte. Aucune précision n’est perdue ici.",
+        "Zéro est représentable et son ajout laisse la valeur 1 exacte."
+      ]
     }
   ],
   "exercises": [

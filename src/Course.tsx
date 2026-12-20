@@ -26,6 +26,7 @@ import {
 } from "./model";
 import Lab from "./Lab";
 import Demo from "./Demo";
+import AnswerReview from "./AnswerReview";
 import Report from "./Report";
 
 export default function Course() {
@@ -177,15 +178,42 @@ function Lesson({ id, step }: { id: number; step: number }) {
                   update(exam ? { answers: values } : { quiz: values });
                 }}
               />
-              {s}
+              <span>
+                {s}
+                {complete && picks[i] === k && k !== q.answer && (
+                  <span className="choice-explanation">
+                    {q.explanations[k]}
+                  </span>
+                )}
+              </span>
               {complete && q.answer === k && <Check size={18} />}
             </label>
           ))}
           {complete && (
-            <p>
-              <b>{picks[i] === q.answer ? "Bonne réponse." : "À revoir."}</b>{" "}
-              {q.why}
-            </p>
+            <>
+              <p>
+                <b>
+                  {picks[i] < 0
+                    ? "Sans réponse."
+                    : picks[i] === q.answer
+                      ? "Bonne réponse !"
+                      : "À retenir."}
+                </b>{" "}
+                {q.explanations[q.answer]}
+              </p>
+              <details>
+                <summary>Comprendre les autres choix</summary>
+                {q.options.map(
+                  (option, k) =>
+                    k !== q.answer &&
+                    k !== picks[i] && (
+                      <div key={k}>
+                        <strong>{option}</strong> · {q.explanations[k]}
+                      </div>
+                    ),
+                )}
+              </details>
+            </>
           )}
         </fieldset>
       ))}
@@ -201,6 +229,7 @@ function Lesson({ id, step }: { id: number; step: number }) {
       </pre>
     </>
   );
+  const firstMiss = questions.findIndex((q, i) => q.answer !== picks[i]);
   const wrong = [
     ...new Set(
       questions
@@ -326,6 +355,13 @@ function Lesson({ id, step }: { id: number; step: number }) {
                 </p>
               )}
               {wrong.length > 0 && <p>À revoir · {wrong.join(", ")}.</p>}
+              {points === questions.length - 1 && (
+                <AnswerReview
+                  question={questions[firstMiss]}
+                  choice={picks[firstMiss]}
+                  number={firstMiss + 1}
+                />
+              )}
               <div className="actions">
                 <Link className="outline" to={url(id)}>
                   Relire la fiche

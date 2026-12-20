@@ -15,7 +15,7 @@ Ouvrir l’adresse locale indiquée par Vite. Le site conserve les données dans
 
 ## Parcours et barème
 
-La fiche précède un QCM, deux exercices et un bilan indépendant. La correction est accessible même en cas d’échec. La validation demande au moins quatre bonnes réponses sur cinq **et** tous les tests Python réussis lors d’une même tentative. Ouvrir la solution avant la soumission termine la tentative sans la valider. Les séries A et B alternent, les chapitres restent accessibles et les réussites antérieures sont conservées.
+La fiche précède un QCM, deux exercices et un bilan indépendant. La correction est accessible même en cas d’échec. La validation demande au moins quatre bonnes réponses sur cinq **et** tous les tests Python réussis lors d’une même tentative. Ouvrir la solution avant la soumission termine la tentative sans la valider. Même avec un chapitre validé à 4/5, le bilan explique le choix incorrect et la réponse attendue. Le détail reste consultable dans **Mes acquis**. Les séries A et B alternent, les chapitres restent accessibles et les réussites antérieures sont conservées.
 
 Le tableau de bord affiche les chapitres validés, les exercices d’entraînement réussis au moins une fois et la moyenne des QCM d’entraînement terminés. Recommencer un QCM remplace son résultat. La page **Mes acquis** affiche les réponses correctes par compétence de la dernière évaluation soumise ou, à défaut, du QCM. Le détail de chaque tentative reste consultable.
 
@@ -50,7 +50,7 @@ Références : [arrêté du 9 juillet 2021](https://www.education.gouv.fr/bo/21/
 
 ## Modifier le contenu
 
-Les fichiers numérotés de `src/content` associent chacun une fiche Markdown, des objectifs, des compétences, un exemple et les activités. Les questions 1 à 5 forment le QCM, 6 à 10 la série A et 11 à 15 la série B. Les indices `answer` et `skill` commencent à 0. Les deux premiers exercices servent à l’entraînement, les deux derniers à l’évaluation.
+Les fichiers numérotés de `src/content` associent chacun une fiche Markdown, des objectifs, des compétences, un exemple et les activités. Les questions 1 à 5 forment le QCM, 6 à 10 la série A et 11 à 15 la série B. Les indices `answer` et `skill` commencent à 0. Le tableau `explanations` contient une justification par choix, dans le même ordre que `options`. Les deux premiers exercices servent à l’entraînement, les deux derniers à l’évaluation.
 
 Pour remplacer un exercice, fournir une signature sans `def`, une consigne, un indice, une explication, la solution Python et des cas `call` / `expected`. Ces deux derniers champs sont des expressions Python de confiance, définies dans le dépôt. Utiliser `AssertionError` pour une entrée volontairement invalide. Conserver les identifiants et l’ordre des activités pour que les sauvegardes demeurent interprétables. Une réorganisation nécessite une migration du format versionné dans `src/model.ts`.
 

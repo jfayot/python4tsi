@@ -21,8 +21,12 @@
         "for"
       ],
       "answer": 0,
-      "why": "def introduit la signature.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "def introduit la signature.",
+        "return transmet le résultat d’une fonction déjà définie.",
+        "for démarre une boucle qui parcourt des éléments."
+      ]
     },
     {
       "prompt": "Où vit un paramètre ?",
@@ -32,8 +36,12 @@
         "Dans toutes les fonctions"
       ],
       "answer": 1,
-      "why": "Chaque appel a ses liaisons locales.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Le paramètre est un nom local. Il n’est pas créé au niveau du module.",
+        "Chaque appel a ses liaisons locales.",
+        "Une autre fonction ne voit pas automatiquement les paramètres de cet appel."
+      ]
     },
     {
       "prompt": "Que produit assert False en exécution normale ?",
@@ -43,8 +51,12 @@
         "Un arrêt avec erreur"
       ],
       "answer": 2,
-      "why": "Une AssertionError est levée.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "False est la condition évaluée. L’instruction assert signale son échec par une exception.",
+        "Avec les assertions activées, une condition fausse interrompt le déroulement normal.",
+        "Une AssertionError est levée."
+      ]
     },
     {
       "prompt": "Que renvoie une fonction sans return ?",
@@ -54,8 +66,12 @@
         "0"
       ],
       "answer": 1,
-      "why": "Le retour implicite vaut None.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Terminer sans erreur ne renvoie pas automatiquement une valeur de succès.",
+        "Le retour implicite vaut None.",
+        "Pour obtenir zéro, la fonction doit le renvoyer explicitement."
+      ]
     },
     {
       "prompt": "Une affectation locale de x change-t-elle le global entier x ?",
@@ -65,8 +81,12 @@
         "Non"
       ],
       "answer": 2,
-      "why": "Les deux noms ont une portée distincte.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "L’affectation locale crée une liaison distincte, même si les noms sont identiques.",
+        "La portée dépend du lieu de l’affectation, quelle que soit la valeur de x.",
+        "Les deux noms ont une portée distincte."
+      ]
     },
     {
       "prompt": "Si f(x) renvoie x*x, combien vaut f(2+1) ?",
@@ -76,8 +96,12 @@
         "6"
       ],
       "answer": 0,
-      "why": "L’argument vaut 3 avant l’appel.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "L’argument vaut 3 avant l’appel.",
+        "5 correspondrait à 2 * 2 + 1. La somme complète est évaluée avant la multiplication.",
+        "6 doublerait 3. La fonction multiplie son argument par lui-même."
+      ]
     },
     {
       "prompt": "Deux appels partagent-ils leurs paramètres locaux ?",
@@ -87,8 +111,12 @@
         "Non"
       ],
       "answer": 2,
-      "why": "Chaque appel crée un cadre distinct.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Chaque appel lie ses propres paramètres. Deux noms locaux peuvent toutefois désigner un même objet.",
+        "Le type de l’argument ne change pas la portée du paramètre.",
+        "Chaque appel crée un cadre distinct."
+      ]
     },
     {
       "prompt": "Quel prérequis pour 1/t ?",
@@ -98,8 +126,12 @@
         "t > 1"
       ],
       "answer": 0,
-      "why": "Tout réel non nul convient.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Tout réel non nul convient.",
+        "Zéro est précisément la valeur qui rend la division impossible.",
+        "Cette condition exclut inutilement 1, les valeurs négatives et les fractions non nulles."
+      ]
     },
     {
       "prompt": "Quelle instruction transmet le double de n ?",
@@ -109,8 +141,12 @@
         "print(2*n)"
       ],
       "answer": 1,
-      "why": "return fournit la valeur à l’appelant.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Cette affectation change le nom local n sans transmettre sa nouvelle valeur à l’appelant.",
+        "return fournit la valeur à l’appelant.",
+        "print affiche la valeur dans la console. L’appelant ne reçoit pas le double par ce moyen."
+      ]
     },
     {
       "prompt": "Où Python peut-il lire une constante définie au niveau du module ?",
@@ -120,8 +156,12 @@
         "Nulle part"
       ],
       "answer": 0,
-      "why": "La portée globale est consultée à défaut de liaison locale.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "La portée globale est consultée à défaut de liaison locale.",
+        "Une boucle n’est pas nécessaire pour lire un nom global depuis une fonction.",
+        "Un nom défini au niveau du module reste accessible en lecture si aucun nom local ne le masque."
+      ]
     },
     {
       "prompt": "Si f(x) renvoie x+1, que vaut f(f(1)) ?",
@@ -131,8 +171,12 @@
         "2"
       ],
       "answer": 1,
-      "why": "L’appel interne donne 2 puis l’externe 3.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "1 est la valeur de départ. Les deux appels successifs ajoutent chacun une unité.",
+        "L’appel interne donne 2 puis l’externe 3.",
+        "2 est le résultat de f(1). Il reste à l’utiliser comme argument du second appel."
+      ]
     },
     {
       "prompt": "Quel choix limite les dépendances globales ?",
@@ -142,8 +186,12 @@
         "Passer les données en paramètres"
       ],
       "answer": 2,
-      "why": "Les entrées deviennent explicites.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Lire uniquement des globales rend le résultat dépendant de l’état du module.",
+        "Un même nom peut désigner des valeurs différentes. Sa répétition ne rend pas les dépendances explicites.",
+        "Les entrées deviennent explicites."
+      ]
     },
     {
       "prompt": "Quel test vérifie un résultat de fonction ?",
@@ -153,8 +201,12 @@
         "assert f(2) = 4"
       ],
       "answer": 1,
-      "why": "Une comparaison fournit le booléen attendu.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Afficher la valeur attendue ne vérifie même pas que f a été appelée.",
+        "Une comparaison fournit le booléen attendu.",
+        "Le signe = sert à affecter. Après assert, il faut une expression de comparaison avec ==."
+      ]
     },
     {
       "prompt": "Dans une boucle, return quitte quoi ?",
@@ -164,8 +216,12 @@
         "La fonction"
       ],
       "answer": 2,
-      "why": "L’appel prend fin immédiatement.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "continue saute seulement la fin du tour. return empêche aussi tous les tours suivants.",
+        "break reprend après la boucle. return quitte aussi le reste du corps de la fonction.",
+        "L’appel prend fin immédiatement."
+      ]
     },
     {
       "prompt": "Quand l’expression fournie comme argument est-elle calculée ?",
@@ -175,8 +231,12 @@
         "À la définition"
       ],
       "answer": 0,
-      "why": "Python évalue les arguments avant d’exécuter la fonction.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Python évalue les arguments avant d’exécuter la fonction.",
+        "Le corps doit disposer de la valeur du paramètre avant de pouvoir calculer un résultat.",
+        "La définition décrit la fonction. Chaque appel peut ensuite fournir une expression différente."
+      ]
     }
   ],
   "exercises": [

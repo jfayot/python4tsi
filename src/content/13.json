@@ -21,8 +21,12 @@
         "Constant"
       ],
       "answer": 1,
-      "why": "Le terme en n domine.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Le facteur 4 est fixe. Il ne crée pas une seconde multiplication par n.",
+        "Le terme en n domine.",
+        "Seul le terme 12 reste constant. Le terme 4n grandit avec l’entrée."
+      ]
     },
     {
       "prompt": "Deux boucles successives de n tours constants ?",
@@ -32,8 +36,12 @@
         "Linéaire"
       ],
       "answer": 2,
-      "why": "Le total est 2n.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "On multiplierait les nombres de tours pour des boucles imbriquées. Ici, la seconde commence après la première.",
+        "Chaque boucle effectue n tours complets sans réduction successive de la taille.",
+        "Le total est 2n."
+      ]
     },
     {
       "prompt": "Mémoire auxiliaire d’une copie de liste de taille n ?",
@@ -43,8 +51,12 @@
         "O(log n)"
       ],
       "answer": 0,
-      "why": "La copie possède n cases.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "La copie possède n cases.",
+        "Une copie possède n cases distinctes même si les objets référencés sont partagés.",
+        "Copier toute la liste exige une case par élément. Doubler n double le nombre de cases."
+      ]
     },
     {
       "prompt": "Quel cas maximise le coût à taille fixée ?",
@@ -54,8 +66,12 @@
         "Pire"
       ],
       "answer": 2,
-      "why": "On prend le maximum.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Le meilleur cas minimise le coût parmi les entrées de même taille.",
+        "La médiane partage les coûts ordonnés en deux groupes. Elle ne mesure pas le maximum.",
+        "On prend le maximum."
+      ]
     },
     {
       "prompt": "Deux boucles imbriquées indépendantes de n tours ?",
@@ -65,8 +81,12 @@
         "Constant"
       ],
       "answer": 0,
-      "why": "n fois n donne n².",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "n fois n donne n².",
+        "Chaque tour extérieur relance les n tours intérieurs. Il faut compter ces n répétitions.",
+        "Les deux nombres de tours dépendent de la taille n."
+      ]
     },
     {
       "prompt": "Ordre dominant de n² + 100n ?",
@@ -76,8 +96,12 @@
         "Linéaire"
       ],
       "answer": 1,
-      "why": "Le terme carré finit par dominer.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Les deux termes augmentent quand n augmente.",
+        "Le terme carré finit par dominer.",
+        "Même si 100n domine au début, n² le dépasse dès que n est supérieur à 100."
+      ]
     },
     {
       "prompt": "Somme de i pour i de 0 à n−1 ?",
@@ -87,8 +111,12 @@
         "n"
       ],
       "answer": 0,
-      "why": "Les termes extrêmes se regroupent par paires.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Les termes extrêmes se regroupent par paires.",
+        "n² correspondrait à n tours de coût n chacun. Ici, les coûts progressent de 0 à n−1.",
+        "n est le nombre de termes. Leur valeur varie à chaque tour."
+      ]
     },
     {
       "prompt": "Espace auxiliaire pour trois indices seulement ?",
@@ -98,8 +126,12 @@
         "Linéaire"
       ],
       "answer": 1,
-      "why": "Le nombre de variables est fixe.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Trois indices ne nécessitent aucune matrice de n lignes et n colonnes.",
+        "Le nombre de variables est fixe.",
+        "On ne réserve pas un indice par élément. Les trois mêmes variables sont réutilisées."
+      ]
     },
     {
       "prompt": "Quel paramètre pour un parcours de texte ?",
@@ -109,8 +141,12 @@
         "Nombre de caractères"
       ],
       "answer": 2,
-      "why": "Le nombre de visites dépend de la longueur.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "La couleur de présentation ne change pas le nombre de caractères à lire.",
+        "Deux textes de même initiale peuvent avoir des longueurs très différentes.",
+        "Le nombre de visites dépend de la longueur."
+      ]
     },
     {
       "prompt": "Divisions successives de n par deux jusqu’à 1 ?",
@@ -120,8 +156,12 @@
         "Quadratique"
       ],
       "answer": 1,
-      "why": "Après k tours on approche n/2ᵏ.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Les puissances de deux donnent les tailles de départ. Le nombre d’étapes est l’exposant à retrouver.",
+        "Après k tours on approche n/2ᵏ.",
+        "Chaque opération élimine la moitié de la taille restante. Le nombre d’étapes ne croît pas comme n²."
+      ]
     },
     {
       "prompt": "Si n double, par quel facteur est multiplié n² ?",
@@ -131,8 +171,12 @@
         "4"
       ],
       "answer": 2,
-      "why": "(2n)² = 4n².",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Doubler n double chacun des deux facteurs de n × n. Vous n’en avez doublé qu’un.",
+        "Le facteur 8 correspondrait à trois facteurs doublés, donc à n³.",
+        "(2n)² = 4n²."
+      ]
     },
     {
       "prompt": "Une boucle de n tours avec 5 additions par tour ?",
@@ -142,8 +186,12 @@
         "n+5"
       ],
       "answer": 0,
-      "why": "Les cinq additions sont répétées n fois.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Les cinq additions sont répétées n fois.",
+        "Cinq additions par tour donnent un facteur multiplicatif fixe. Une puissance cinquième supposerait une autre structure de répétition.",
+        "n + 5 compterait cinq opérations supplémentaires effectuées une seule fois."
+      ]
     },
     {
       "prompt": "Mémoire de n appels suspendus de taille fixe ?",
@@ -153,8 +201,12 @@
         "Linéaire"
       ],
       "answer": 2,
-      "why": "Chaque cadre occupe un espace.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Un cadre seul est de taille fixe. Les n cadres suspendus occupent tous de la mémoire simultanément.",
+        "La profondeur est ici n. Elle serait logarithmique pour une récursion divisant la taille par deux à chaque niveau.",
+        "Chaque cadre occupe un espace."
+      ]
     },
     {
       "prompt": "Accéder à une case par indice valide coûte…",
@@ -164,8 +216,12 @@
         "Un tri"
       ],
       "answer": 0,
-      "why": "L’emplacement est calculé directement.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "L’emplacement est calculé directement.",
+        "L’indice donne directement la position voulue. Un balayage servirait à rechercher une valeur inconnue.",
+        "La position reste accessible quel que soit l’ordre des éléments."
+      ]
     },
     {
       "prompt": "Combien de paires i < j pour 4 indices ?",
@@ -175,8 +231,12 @@
         "8"
       ],
       "answer": 1,
-      "why": "4 × 3 / 2 vaut 6.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "16 compte toutes les paires ordonnées, y compris i = j et i > j.",
+        "4 × 3 / 2 vaut 6.",
+        "Diviser 16 par deux laisse aussi les paires d’indices égaux. Retirez les quatre diagonales avant de diviser."
+      ]
     }
   ],
   "exercises": [

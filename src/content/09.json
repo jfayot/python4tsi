@@ -21,8 +21,12 @@
         "Intensité"
       ],
       "answer": 0,
-      "why": "La première indexation choisit la ligne.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "La première indexation choisit la ligne.",
+        "La colonne est choisie par le deuxième indice j, une fois la ligne sélectionnée.",
+        "L’intensité se lit dans la case a[i][j]. L’indice i donne sa position verticale."
+      ]
     },
     {
       "prompt": "Quel risque avec [[0]*3]*2 ?",
@@ -32,8 +36,12 @@
         "Trois lignes"
       ],
       "answer": 1,
-      "why": "La liste interne est répétée par référence.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Les cases existent. Le piège est que les deux lignes désignent le même objet.",
+        "La liste interne est répétée par référence.",
+        "3 règle la longueur de chaque ligne. Le multiplicateur extérieur 2 répète la même ligne."
+      ]
     },
     {
       "prompt": "Négatif de 100 ?",
@@ -43,8 +51,12 @@
         "155"
       ],
       "answer": 2,
-      "why": "255 moins 100 vaut 155.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Conserver 100 laisse le pixel inchangé. Le négatif échange les niveaux clairs et sombres.",
+        "Il existe 256 niveaux mais leur maximum est 255. La soustraction part de 255.",
+        "255 moins 100 vaut 155."
+      ]
     },
     {
       "prompt": "Hauteur de [[1,2],[3,4],[5,6]] ?",
@@ -54,8 +66,12 @@
         "2"
       ],
       "answer": 1,
-      "why": "On compte les lignes.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "6 est le nombre total de cases. La hauteur compte seulement les lignes.",
+        "On compte les lignes.",
+        "2 est le nombre de colonnes par ligne, donc la largeur."
+      ]
     },
     {
       "prompt": "Comment copier chaque ligne de a ?",
@@ -65,8 +81,12 @@
         "[r[:] for r in a]"
       ],
       "answer": 2,
-      "why": "Chaque tranche crée une nouvelle ligne.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "a[:] copie la liste extérieure en gardant les mêmes références aux lignes.",
+        "Cette expression répète la matrice entière deux fois en partageant le même objet.",
+        "Chaque tranche crée une nouvelle ligne."
+      ]
     },
     {
       "prompt": "Que vaut [[1,2],[3,4]][1][0] ?",
@@ -76,8 +96,12 @@
         "4"
       ],
       "answer": 0,
-      "why": "Seconde ligne puis première colonne.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Seconde ligne puis première colonne.",
+        "2 se trouve dans la première ligne, seconde colonne. Les indices ont été inversés.",
+        "4 est dans la bonne ligne mais à la colonne 1. La colonne 0 contient le premier élément."
+      ]
     },
     {
       "prompt": "Pourquoi séparer entrée et sortie pour un flou ?",
@@ -87,8 +111,12 @@
         "Préserver les voisins"
       ],
       "answer": 2,
-      "why": "Les lectures portent sur les valeurs initiales.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Le flou combine les pixels voisins par une moyenne. Il ne multiplie pas les intensités par deux.",
+        "Un tri changerait les positions des pixels. Le flou dépend de leur voisinage initial.",
+        "Les lectures portent sur les valeurs initiales."
+      ]
     },
     {
       "prompt": "Image h=2, w=5 après rotation de 90°, quelle hauteur ?",
@@ -98,8 +126,12 @@
         "10"
       ],
       "answer": 0,
-      "why": "La largeur devient hauteur.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "La largeur devient hauteur.",
+        "2 devient la largeur après échange des dimensions.",
+        "10 est le nombre total de pixels, conservé par la rotation."
+      ]
     },
     {
       "prompt": "Dernier indice de colonne pour w=4 ?",
@@ -109,8 +141,12 @@
         "4"
       ],
       "answer": 1,
-      "why": "Les indices commencent à zéro.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "L’indice 5 désignerait une sixième colonne dans une ligne qui n’en contient que quatre.",
+        "Les indices commencent à zéro.",
+        "4 est la largeur. L’indexation commence à zéro, donc la quatrième case porte l’indice 3."
+      ]
     },
     {
       "prompt": "Quel constructeur donne deux lignes indépendantes ?",
@@ -120,8 +156,12 @@
         "[0,0]"
       ],
       "answer": 0,
-      "why": "Une liste est créée à chaque passage.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Une liste est créée à chaque passage.",
+        "La répétition utilise deux références vers une seule ligne modifiable.",
+        "Cette expression crée une liste plate de deux entiers, sans sous-listes."
+      ]
     },
     {
       "prompt": "Combien de pixels pour 6 lignes de 8 ?",
@@ -131,8 +171,12 @@
         "14"
       ],
       "answer": 1,
-      "why": "Chaque ligne contient huit valeurs.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "64 conviendrait à un carré de huit lignes. L’image n’en possède que six.",
+        "Chaque ligne contient huit valeurs.",
+        "14 additionne les dimensions. Chacune des six lignes contient huit pixels."
+      ]
     },
     {
       "prompt": "Avec a=[[0]]*2 puis a[0][0]=7, que vaut a[1][0] ?",
@@ -142,8 +186,12 @@
         "7"
       ],
       "answer": 2,
-      "why": "Les deux lignes sont identiques en mémoire.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Les deux entrées pointent vers la même ligne. Écrire dans la première modifie aussi la seconde.",
+        "2 est le nombre de références à la ligne, sans rapport avec le contenu de la case.",
+        "Les deux lignes sont identiques en mémoire."
+      ]
     },
     {
       "prompt": "Où arrive (0,0) après rotation horaire de hauteur 3 ?",
@@ -153,8 +201,12 @@
         "(2,0)"
       ],
       "answer": 1,
-      "why": "La nouvelle colonne vaut 3−1−0.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Le coin supérieur gauche se déplace vers le coin supérieur droit lors d’un quart de tour horaire.",
+        "La nouvelle colonne vaut 3−1−0.",
+        "Le coin supérieur gauche arriverait en bas à gauche avec une rotation antihoraire d’un carré."
+      ]
     },
     {
       "prompt": "Quel gris correspond au noir ?",
@@ -164,8 +216,12 @@
         "0"
       ],
       "answer": 2,
-      "why": "Le noir a une intensité nulle.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "255 correspond au blanc, le niveau de luminosité maximal.",
+        "128 est un gris intermédiaire à mi-chemin entre le noir et le blanc.",
+        "Le noir a une intensité nulle."
+      ]
     },
     {
       "prompt": "Quel coût pour copier tous les pixels d’une image n × n ?",
@@ -175,8 +231,12 @@
         "Constant"
       ],
       "answer": 0,
-      "why": "Il y a n² pixels à recopier.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Il y a n² pixels à recopier.",
+        "Une seule ligne prend déjà n lectures. Il reste n lignes à traiter en tout.",
+        "Le nombre de pixels à recopier augmente avec la taille de l’image."
+      ]
     }
   ],
   "exercises": [

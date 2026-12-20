@@ -21,8 +21,12 @@
         "Liste de taille paire"
       ],
       "answer": 1,
-      "why": "L’ordre permet d’éliminer une moitié.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Des valeurs positives peuvent être dans le désordre, ce qui empêche d’écarter une moitié.",
+        "L’ordre permet d’éliminer une moitié.",
+        "La parité ne donne aucune indication sur le côté où se trouve la cible."
+      ]
     },
     {
       "prompt": "Quel coût temporel pour la recherche dichotomique ?",
@@ -32,8 +36,12 @@
         "Logarithmique"
       ],
       "answer": 2,
-      "why": "La zone est divisée par deux.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Un coût quadratique quadruplerait environ en doublant la taille. La dichotomie ajoute environ un tour.",
+        "La taille de la zone décroît géométriquement. C’est le nombre de divisions nécessaires qu’on mesure.",
+        "La zone est divisée par deux."
+      ]
     },
     {
       "prompt": "Largeur initiale 8 après deux réductions ?",
@@ -43,8 +51,12 @@
         "1"
       ],
       "answer": 0,
-      "why": "8 divisé par 4 donne 2.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "8 divisé par 4 donne 2.",
+        "4 est la largeur après la première division. Il faut encore la diviser par deux.",
+        "Il faut trois divisions pour passer de 8 à 1."
+      ]
     },
     {
       "prompt": "Milieu entier inférieur de [2,7] ?",
@@ -54,8 +66,12 @@
         "4"
       ],
       "answer": 2,
-      "why": "9 // 2 donne 4.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Le milieu exact vaut 4,5. Choisir 5 revient à prendre l’entier supérieur.",
+        "La moitié de la largeur vaut 2,5. Il faut la décaler de la borne gauche 2 avant de prendre la partie entière.",
+        "9 // 2 donne 4."
+      ]
     },
     {
       "prompt": "Combien de divisions par deux pour passer de 32 à 1 ?",
@@ -65,8 +81,12 @@
         "6"
       ],
       "answer": 0,
-      "why": "32 vaut 2 puissance 5.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "32 vaut 2 puissance 5.",
+        "Après quatre divisions, il reste encore 2.",
+        "La cinquième division atteint déjà 1. Une sixième dépasserait l’objectif."
+      ]
     },
     {
       "prompt": "Si t[m] < cible en ordre croissant, quelle nouvelle borne gauche inclusive ?",
@@ -76,8 +96,12 @@
         "m-1"
       ],
       "answer": 1,
-      "why": "Les valeurs jusqu’à m sont trop petites.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Repartir à zéro réintroduit des positions déjà éliminées et peut bloquer la recherche.",
+        "Les valeurs jusqu’à m sont trop petites.",
+        "La case m−1 est encore plus à gauche, dans la zone des valeurs trop petites."
+      ]
     },
     {
       "prompt": "Une zone de 64 cases après trois divisions exactes ?",
@@ -87,8 +111,12 @@
         "32"
       ],
       "answer": 0,
-      "why": "64 divisé par 8 vaut 8.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "64 divisé par 8 vaut 8.",
+        "16 est obtenu après deux divisions. Il reste à diviser par deux une troisième fois.",
+        "32 est la taille obtenue après la première réduction seulement."
+      ]
     },
     {
       "prompt": "Quel critère assure un zéro pour f continue ?",
@@ -98,8 +126,12 @@
         "f(a) > 0"
       ],
       "answer": 1,
-      "why": "Des signes opposés garantissent un passage par zéro.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "L’ordre des bornes ne garantit pas de changement de signe.",
+        "Des signes opposés garantissent un passage par zéro.",
+        "Une valeur positive à gauche ne dit rien du signe à droite. La fonction constante 1 en est un contre-exemple."
+      ]
     },
     {
       "prompt": "Quand [g,d] inclusif est-il vide ?",
@@ -109,8 +141,12 @@
         "g > d"
       ],
       "answer": 2,
-      "why": "À égalité il reste une case.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Les deux bornes sont incluses. À égalité, la case g reste à tester.",
+        "Quand g est inférieur à d, plusieurs indices sont encore possibles.",
+        "À égalité il reste une case."
+      ]
     },
     {
       "prompt": "Doubler la taille ajoute environ combien de tours ?",
@@ -120,8 +156,12 @@
         "n"
       ],
       "answer": 1,
-      "why": "log₂(2n) vaut 1 + log₂(n).",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "La recherche élimine une moitié à chaque tour sans comparer toutes les paires.",
+        "log₂(2n) vaut 1 + log₂(n).",
+        "Ajouter n tours correspondrait à un parcours linéaire. Une division suffit à retrouver la taille initiale."
+      ]
     },
     {
       "prompt": "Si t[m] > cible, quelle nouvelle borne droite inclusive ?",
@@ -131,8 +171,12 @@
         "m-1"
       ],
       "answer": 2,
-      "why": "Le milieu et ses successeurs sont exclus.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "m+1 est encore plus à droite, du côté des valeurs trop grandes.",
+        "Avec une borne inclusive, conserver m laisse une case déjà exclue et peut empêcher la fin de la boucle.",
+        "Le milieu et ses successeurs sont exclus."
+      ]
     },
     {
       "prompt": "De 1024 à 1 par moitiés, combien de réductions ?",
@@ -142,8 +186,12 @@
         "11"
       ],
       "answer": 0,
-      "why": "2 puissance 10 vaut 1024.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "2 puissance 10 vaut 1024.",
+        "Après neuf réductions il reste deux cases, soit 1024 divisé par 512.",
+        "Dix réductions suffisent. Compter la taille de départ comme une réduction ajoute un tour."
+      ]
     },
     {
       "prompt": "Pour x²−2 sur [1,2], quelle moitié garder après le premier test ?",
@@ -153,8 +201,12 @@
         "[1,1.5]"
       ],
       "answer": 2,
-      "why": "En 1.5 la valeur est positive, en 1 elle est négative.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "La fonction vaut 0,25 en 1,5 et 2 en 2. Elle reste positive dans cette moitié.",
+        "Les signes en 1 et en 1,5 sont opposés. Une moitié contient donc encore une racine.",
+        "En 1.5 la valeur est positive, en 1 elle est négative."
+      ]
     },
     {
       "prompt": "Pourquoi éviter g = m si g et d sont consécutifs ?",
@@ -164,8 +216,12 @@
         "Une addition déborde toujours"
       ],
       "answer": 0,
-      "why": "La zone ne rétrécit plus.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "La zone ne rétrécit plus.",
+        "Modifier g ne touche pas aux éléments de la liste. Le risque porte sur la progression des indices.",
+        "Les entiers Python peuvent grandir. Ici, c’est la division entière qui peut redonner la borne gauche."
+      ]
     },
     {
       "prompt": "Quel algorithme passe sur une liste non triée sans préparation ?",
@@ -175,8 +231,12 @@
         "Dichotomie classique"
       ],
       "answer": 1,
-      "why": "Le balayage n’utilise aucun ordre.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "On peut toujours comparer les valeurs à la cible une par une.",
+        "Le balayage n’utilise aucun ordre.",
+        "Sans ordre, une comparaison au milieu ne permet pas de choisir la moitié à éliminer."
+      ]
     }
   ],
   "exercises": [

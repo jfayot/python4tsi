@@ -21,8 +21,12 @@
         "16"
       ],
       "answer": 2,
-      "why": "2⁴ vaut 16.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "15 est la plus grande valeur non signée. Le code de zéro compte aussi.",
+        "8 configurations suffisent pour trois bits. Le quatrième double ce nombre.",
+        "2⁴ vaut 16."
+      ]
     },
     {
       "prompt": "Maximum signé sur 8 bits ?",
@@ -32,8 +36,12 @@
         "255"
       ],
       "answer": 0,
-      "why": "2⁷−1 vaut 127.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "2⁷−1 vaut 127.",
+        "128 est la première configuration de la moitié négative. Elle représente −128.",
+        "255 est le maximum non signé. En complément à deux, ce code représente −1."
+      ]
     },
     {
       "prompt": "Que vaut 255+1 en Python ?",
@@ -43,8 +51,12 @@
         "0"
       ],
       "answer": 1,
-      "why": "Les entiers peuvent grandir.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "−128 est la borne basse du format signé sur huit bits. Les entiers Python ne sont pas bornés à ce format.",
+        "Les entiers peuvent grandir.",
+        "Le retour à zéro supposerait un calcul modulo 256 imposé sur huit bits."
+      ]
     },
     {
       "prompt": "Maximum non signé sur n bits ?",
@@ -54,8 +66,12 @@
         "n²"
       ],
       "answer": 0,
-      "why": "Le premier code représente zéro.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Le premier code représente zéro.",
+        "2ⁿ est le nombre de codes disponibles. L’un d’eux est réservé à zéro.",
+        "Chaque bit supplémentaire double le nombre de codes. Une loi quadratique ne décrit pas ce doublement."
+      ]
     },
     {
       "prompt": "Interprétation signée de 255 sur 8 bits ?",
@@ -65,8 +81,12 @@
         "255"
       ],
       "answer": 1,
-      "why": "255−256 vaut −1.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "−127 a pour code 129 sur huit bits. Le code 255 se situe juste avant le retour à zéro.",
+        "255−256 vaut −1.",
+        "255 est la lecture non signée du mot. Son bit de tête actif impose de retirer 256."
+      ]
     },
     {
       "prompt": "Maximum non signé sur 8 bits ?",
@@ -76,8 +96,12 @@
         "255"
       ],
       "answer": 2,
-      "why": "256 codes commencent à zéro.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "127 est le maximum en format signé. En non signé, le bit de tête apporte encore 128.",
+        "256 compte les codes en incluant zéro. Représenter la valeur 256 demanderait un neuvième bit.",
+        "256 codes commencent à zéro."
+      ]
     },
     {
       "prompt": "Minimum signé sur 4 bits ?",
@@ -87,8 +111,12 @@
         "−7"
       ],
       "answer": 1,
-      "why": "Le bit de tête pèse −8.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Zéro est le minimum non signé. Le complément à deux représente aussi des négatifs.",
+        "Le bit de tête pèse −8.",
+        "Le domaine signé n’est pas symétrique. Sur quatre bits, le code 1000 représente encore une valeur sous −7."
+      ]
     },
     {
       "prompt": "La taille d’un int Python est-elle limitée à 32 bits ?",
@@ -98,8 +126,12 @@
         "Non"
       ],
       "answer": 2,
-      "why": "Python utilise la multiprécision.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Python peut calculer 2**40 sous forme entière, ce qui dépasse déjà 32 bits.",
+        "Les entiers positifs bénéficient eux aussi de la multiprécision. Leur taille augmente selon les besoins.",
+        "Python utilise la multiprécision."
+      ]
     },
     {
       "prompt": "Combien de codes avec 1 bit ?",
@@ -109,8 +141,12 @@
         "0"
       ],
       "answer": 0,
-      "why": "Il y a zéro et un.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Il y a zéro et un.",
+        "Un seul bit désigne une position, mais cette position possède deux états possibles.",
+        "Zéro est l’une des configurations possibles. Il existe aussi la configuration 1."
+      ]
     },
     {
       "prompt": "Code de −2 sur 4 bits, lu non signé ?",
@@ -120,8 +156,12 @@
         "14"
       ],
       "answer": 2,
-      "why": "16−2 vaut 14.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Le code 2 représente le positif +2. Pour coder une valeur négative, ajoutez 16 à cette valeur.",
+        "15 est le code de −1. Pour −2, descendez encore d’une unité.",
+        "16−2 vaut 14."
+      ]
     },
     {
       "prompt": "Valeur de 16 modulo 16 ?",
@@ -131,8 +171,12 @@
         "1"
       ],
       "answer": 0,
-      "why": "16 est un multiple de 16.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "16 est un multiple de 16.",
+        "Le reste doit être strictement inférieur à 16. Un groupe complet ne laisse aucune unité.",
+        "1 est le quotient de 16 par 16. Le modulo demande le reste."
+      ]
     },
     {
       "prompt": "Quelle plage signée sur 3 bits ?",
@@ -142,8 +186,12 @@
         "−3 à 4"
       ],
       "answer": 1,
-      "why": "Le domaine est asymétrique.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Cette plage utilise les huit codes comme des nombres non signés. En signé, la moitié haute devient négative.",
+        "Le domaine est asymétrique.",
+        "Le code nul occupe une place parmi les valeurs non négatives. La borne positive est donc inférieure d’une unité."
+      ]
     },
     {
       "prompt": "Pourquoi nuancer le coût constant des opérations sur int ?",
@@ -153,8 +201,12 @@
         "Chaque int est flottant"
       ],
       "answer": 0,
-      "why": "Davantage de chiffres peuvent être parcourus.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Davantage de chiffres peuvent être parcourus.",
+        "Les bits d’un entier ont chacun un poids précis. Les trier changerait sa valeur.",
+        "Les int restent des entiers exacts et peuvent occuper plusieurs mots en mémoire."
+      ]
     },
     {
       "prompt": "Combien de configurations sur 10 bits ?",
@@ -164,8 +216,12 @@
         "1000"
       ],
       "answer": 1,
-      "why": "2¹⁰ vaut 1024.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "512 correspond à neuf bits. Le dixième double le nombre de combinaisons.",
+        "2¹⁰ vaut 1024.",
+        "1000 vaut 10³. Dix bits offrent dix choix binaires indépendants, soit 2¹⁰ possibilités."
+      ]
     },
     {
       "prompt": "Quel code signé sur 8 bits représente zéro ?",
@@ -175,8 +231,12 @@
         "0"
       ],
       "answer": 2,
-      "why": "Le complément à deux a un zéro unique.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Le code 128 a seulement le bit de tête actif. Son poids signé est −128.",
+        "Tous les bits à 1 codent −1 en complément à deux.",
+        "Le complément à deux a un zéro unique."
+      ]
     }
   ],
   "exercises": [

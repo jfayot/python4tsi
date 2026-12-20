@@ -21,8 +21,12 @@
         "4"
       ],
       "answer": 1,
-      "why": "Le membre droit utilise l’ancienne valeur 4.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "3 est la quantité ajoutée à x, qui valait déjà 4.",
+        "Le membre droit utilise l’ancienne valeur 4.",
+        "4 est la valeur initiale. La seconde affectation la remplace par 4 + 3."
+      ]
     },
     {
       "prompt": "Quel est le type de 3.0 ?",
@@ -32,8 +36,12 @@
         "float"
       ],
       "answer": 2,
-      "why": "Le point décimal signale un flottant.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Même si sa valeur est entière, le littéral 3.0 contient un point décimal.",
+        "Pour obtenir du texte, il faudrait écrire \"3.0\" entre guillemets.",
+        "Le point décimal signale un flottant."
+      ]
     },
     {
       "prompt": "Que vaut 2 + 3 * 4 ?",
@@ -43,8 +51,12 @@
         "24"
       ],
       "answer": 0,
-      "why": "Le produit 3 × 4 est calculé en premier.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Le produit 3 × 4 est calculé en premier.",
+        "20 correspond à (2 + 3) * 4. Sans parenthèses, la multiplication est prioritaire.",
+        "24 correspond à 2 * 3 * 4. Le premier opérateur est une addition."
+      ]
     },
     {
       "prompt": "Comment associer 8 au nom n ?",
@@ -54,8 +66,12 @@
         "n = 8"
       ],
       "answer": 2,
-      "why": "La cible de l’affectation se place à gauche.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "8 est une valeur fixe. Seul un nom comme n peut recevoir cette valeur ici.",
+        "Le double signe égal compare n à 8 sans modifier n.",
+        "La cible de l’affectation se place à gauche."
+      ]
     },
     {
       "prompt": "Que donne \"4\" + \"2\" ?",
@@ -65,8 +81,12 @@
         "8"
       ],
       "answer": 0,
-      "why": "Les deux chaînes sont concaténées.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Les deux chaînes sont concaténées.",
+        "6 serait la somme des entiers 4 et 2. Les guillemets en font du texte.",
+        "8 serait le produit numérique 4 × 2. Ici, + assemble deux textes."
+      ]
     },
     {
       "prompt": "Après a = 2, b = a puis a = 9, que vaut b ?",
@@ -76,8 +96,12 @@
         "9"
       ],
       "answer": 1,
-      "why": "b conserve l’entier qui lui a été affecté.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Aucune addition n’est demandée. b garde la valeur lue avant la réaffectation de a.",
+        "b conserve l’entier qui lui a été affecté.",
+        "b reçoit la valeur de a au moment de l’affectation. Changer a ensuite ne modifie pas b."
+      ]
     },
     {
       "prompt": "Quel est le type de 6 / 2 ?",
@@ -87,8 +111,12 @@
         "bool"
       ],
       "answer": 0,
-      "why": "La division / produit ici 3.0.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "La division / produit ici 3.0.",
+        "Même quand le quotient est entier, / renvoie un flottant. Ici, 6 // 2 donnerait l’entier 3.",
+        "Une division calcule un nombre. Une comparaison comme 6 > 2 produirait un booléen."
+      ]
     },
     {
       "prompt": "Que vaut 19 % 6 ?",
@@ -98,8 +126,12 @@
         "3"
       ],
       "answer": 1,
-      "why": "19 = 3 × 6 + 1.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "6 est le diviseur. Le reste doit être strictement inférieur à 6.",
+        "19 = 3 × 6 + 1.",
+        "3 est le quotient entier 19 // 6. Le symbole % demande ce qui reste après trois groupes de six."
+      ]
     },
     {
       "prompt": "Quelle ligne affiche la valeur de v ?",
@@ -109,8 +141,12 @@
         "print(v)"
       ],
       "answer": 2,
-      "why": "Sans guillemets, v désigne la valeur du nom.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Les guillemets demandent d’afficher la lettre v, quelle que soit la valeur de la variable.",
+        "Cette instruction remplace la valeur de v par zéro sans l’afficher.",
+        "Sans guillemets, v désigne la valeur du nom."
+      ]
     },
     {
       "prompt": "Quel littéral est une chaîne ?",
@@ -120,8 +156,12 @@
         "True"
       ],
       "answer": 1,
-      "why": "Les guillemets délimitent du texte.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "1 est un entier. Pour désigner le caractère 1, écrivez \"1\".",
+        "Les guillemets délimitent du texte.",
+        "Sans guillemets, True est un booléen Python."
+      ]
     },
     {
       "prompt": "Après n = 5 puis n = 2 * n, que vaut n ?",
@@ -131,8 +171,12 @@
         "10"
       ],
       "answer": 2,
-      "why": "On double la valeur précédente.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "5 est la valeur de départ. Le résultat de la multiplication est réaffecté à n.",
+        "25 serait le carré de 5. Ici, on multiplie 5 par 2.",
+        "On double la valeur précédente."
+      ]
     },
     {
       "prompt": "Quel type produit 3 < 7 ?",
@@ -142,8 +186,12 @@
         "int"
       ],
       "answer": 0,
-      "why": "Une comparaison produit ici True.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Une comparaison produit ici True.",
+        "La comparaison renvoie True sans guillemets. \"True\" serait une chaîne.",
+        "Le résultat peut être converti en 1, mais son type est bool."
+      ]
     },
     {
       "prompt": "Que vaut 2 ** 3 + 1 ?",
@@ -153,8 +201,12 @@
         "9"
       ],
       "answer": 2,
-      "why": "2 puissance 3 vaut 8.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "7 correspond à 2 * 3 + 1. Deux étoiles indiquent une puissance.",
+        "16 correspond à 2 ** (3 + 1). Sans parenthèses, le 1 s’ajoute après la puissance.",
+        "2 puissance 3 vaut 8."
+      ]
     },
     {
       "prompt": "Quel nom de variable est valide ?",
@@ -164,8 +216,12 @@
         "ma vitesse"
       ],
       "answer": 0,
-      "why": "Un nom peut contenir un chiffre après le premier caractère.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Un nom peut contenir un chiffre après le premier caractère.",
+        "Un identifiant ne peut pas commencer par un chiffre. Déplacez le 2 à la fin.",
+        "Un espace sépare les mots. Utilisez un tiret bas comme dans ma_vitesse."
+      ]
     },
     {
       "prompt": "Quelle valeur est un entier ?",
@@ -175,8 +231,12 @@
         "12.0"
       ],
       "answer": 1,
-      "why": "Sans guillemets ni point, ce littéral désigne un entier.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Les guillemets font de \"12\" une chaîne de deux caractères.",
+        "Sans guillemets ni point, ce littéral désigne un entier.",
+        "Le point de 12.0 indique un flottant, même si sa partie décimale vaut zéro."
+      ]
     }
   ],
   "exercises": [

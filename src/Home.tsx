@@ -30,6 +30,7 @@ import {
   ChartNoAxesColumn,
   Clock3,
 } from "lucide-react";
+import AnswerReview from "./AnswerReview";
 import Report from "./Report";
 import { useStore } from "./state";
 import {
@@ -335,16 +336,12 @@ export function Stats() {
                   <details>
                     <summary>Détail de cette tentative</summary>
                     {c.questions.slice(offset, offset + 5).map((q, k) => (
-                      <p key={k}>
-                        <strong>
-                          {k + 1}. {q.prompt}
-                        </strong>
-                        <br />
-                        Votre réponse ·{" "}
-                        {q.options[a.answers[k]] ?? "Sans réponse"}
-                        <br />
-                        Réponse attendue · {q.options[q.answer]}. {q.why}
-                      </p>
+                      <AnswerReview
+                        key={k}
+                        question={q}
+                        choice={a.answers[k]}
+                        number={k + 1}
+                      />
                     ))}
                     <p>
                       <strong>{ex.title}</strong> · {ex.task}

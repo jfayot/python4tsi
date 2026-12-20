@@ -21,8 +21,12 @@
         "!="
       ],
       "answer": 2,
-      "why": "!= compare deux valeurs.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "== teste l’égalité. Pour obtenir son contraire, remplacez le premier signe égal par !.",
+        "Un seul signe égal affecte une valeur à une variable sans comparer les deux côtés.",
+        "!= compare deux valeurs."
+      ]
     },
     {
       "prompt": "Combien de tours pour range(2, 6) ?",
@@ -32,8 +36,12 @@
         "6"
       ],
       "answer": 0,
-      "why": "On visite 2, 3, 4 et 5.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "On visite 2, 3, 4 et 5.",
+        "Cinq tours incluraient 6. La dernière valeur parcourue est 5.",
+        "6 est la borne exclue. Le parcours commence à 2 et saute donc 0 et 1."
+      ]
     },
     {
       "prompt": "Quand while vérifie-t-il sa condition ?",
@@ -43,8 +51,12 @@
         "Après le premier tour"
       ],
       "answer": 1,
-      "why": "Le corps peut ne jamais être exécuté.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Le test est refait après chaque tour pour décider si le suivant doit commencer.",
+        "Le corps peut ne jamais être exécuté.",
+        "Si la condition est fausse au départ, le corps ne s’exécute jamais."
+      ]
     },
     {
       "prompt": "Que vaut not False ?",
@@ -54,8 +66,12 @@
         "0"
       ],
       "answer": 0,
-      "why": "La négation inverse le booléen.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "La négation inverse le booléen.",
+        "False est la valeur de départ. not la renverse.",
+        "Zéro est considéré comme faux dans une condition. La négation de False donne le booléen vrai."
+      ]
     },
     {
       "prompt": "Deux boucles imbriquées de 2 et 5 tours font combien de passages internes ?",
@@ -65,8 +81,12 @@
         "7"
       ],
       "answer": 1,
-      "why": "Pour chacun des deux tours on en effectue cinq.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Cinq passages correspondent à un seul tour externe. Le second tour répète les cinq passages.",
+        "Pour chacun des deux tours on en effectue cinq.",
+        "Additionner les tours conviendrait à deux boucles successives. Ici, la seconde est répétée dans la première."
+      ]
     },
     {
       "prompt": "Quel test inclut les deux bornes de [1, 5] ?",
@@ -76,8 +96,12 @@
         "1 <= x <= 5"
       ],
       "answer": 2,
-      "why": "Les deux égalités sont autorisées.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Les inégalités strictes rejettent x = 1 et x = 5.",
+        "Ce test accepte les valeurs situées à l’extérieur de l’intervalle.",
+        "Les deux égalités sont autorisées."
+      ]
     },
     {
       "prompt": "Quelle dernière valeur pour range(3, 8) ?",
@@ -87,8 +111,12 @@
         "8"
       ],
       "answer": 1,
-      "why": "La borne haute est exclue.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "5 est le nombre de valeurs parcourues. La séquence commence à 3 et se termine à 7.",
+        "La borne haute est exclue.",
+        "8 est exclu de la plage de range."
+      ]
     },
     {
       "prompt": "x vaut 1 et double tant que x < 5. Valeur finale ?",
@@ -98,8 +126,12 @@
         "8"
       ],
       "answer": 2,
-      "why": "La suite est 1, 2, 4, 8.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "À 4, la condition 4 < 5 est encore vraie. Un dernier doublement a lieu.",
+        "5 est le seuil du test. La mise à jour double x et peut franchir ce seuil sans l’atteindre.",
+        "La suite est 1, 2, 4, 8."
+      ]
     },
     {
       "prompt": "Que vaut False and 1/0 ?",
@@ -109,8 +141,12 @@
         "True"
       ],
       "answer": 0,
-      "why": "Le second opérande est ignoré.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Le second opérande est ignoré.",
+        "La division par zéro lèverait une erreur si elle était évaluée. Le premier False suffit pour arrêter and.",
+        "Une conjonction ne peut pas être vraie si son premier opérande est faux."
+      ]
     },
     {
       "prompt": "Somme des valeurs de range(4) ?",
@@ -120,8 +156,12 @@
         "6"
       ],
       "answer": 2,
-      "why": "0 + 1 + 2 + 3 vaut 6.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "10 inclurait le terme 4, qui est la borne exclue.",
+        "4 est le nombre de termes. Il faut additionner leurs valeurs de 0 à 3.",
+        "0 + 1 + 2 + 3 vaut 6."
+      ]
     },
     {
       "prompt": "Quel opérateur exprime une alternative inclusive ?",
@@ -131,8 +171,12 @@
         "not"
       ],
       "answer": 0,
-      "why": "Un seul vrai suffit, les deux sont permis.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Un seul vrai suffit, les deux sont permis.",
+        "and exige que les deux conditions soient vraies. Ici, une seule peut suffire.",
+        "not inverse une seule condition et ne combine pas deux alternatives."
+      ]
     },
     {
       "prompt": "Combien de valeurs dans range(5, 5) ?",
@@ -142,8 +186,12 @@
         "1"
       ],
       "answer": 1,
-      "why": "Les bornes égales donnent une plage vide.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Cinq valeurs seraient produites par range(5), qui commence à 0.",
+        "Les bornes égales donnent une plage vide.",
+        "La valeur de départ 5 est aussi la borne exclue. Elle ne sera jamais produite."
+      ]
     },
     {
       "prompt": "Que fait break ?",
@@ -153,8 +201,12 @@
         "Quitte toujours la fonction"
       ],
       "answer": 0,
-      "why": "Le code reprend après cette boucle.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Le code reprend après cette boucle.",
+        "Pour passer au tour suivant, on utiliserait continue. break arrête les répétitions.",
+        "return termine une fonction. Après break, les instructions situées après la boucle restent exécutables."
+      ]
     },
     {
       "prompt": "Si if et elif ont tous deux un test vrai, que se passe-t-il ?",
@@ -164,8 +216,12 @@
         "Les deux blocs passent"
       ],
       "answer": 1,
-      "why": "La première branche vraie est retenue.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Quand le premier test réussit, Python saute les branches elif restantes.",
+        "La première branche vraie est retenue.",
+        "Les deux tests seraient indépendants avec deux if. Un elif dépend de l’échec du if précédent."
+      ]
     },
     {
       "prompt": "Combien de tours pour for c in \"TSI\" ?",
@@ -175,8 +231,12 @@
         "3"
       ],
       "answer": 2,
-      "why": "Un tour par caractère.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "2 est le dernier indice, car le premier indice est 0.",
+        "La boucle parcourt la chaîne caractère par caractère, et \"TSI\" contient trois lettres.",
+        "Un tour par caractère."
+      ]
     }
   ],
   "exercises": [

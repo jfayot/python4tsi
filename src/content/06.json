@@ -21,8 +21,12 @@
         "x"
       ],
       "answer": 0,
-      "why": "r correspond à la lecture.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "r correspond à la lecture.",
+        "Le mode w ouvre en écriture et efface le contenu existant.",
+        "Le mode x crée un fichier et échoue si celui-ci existe déjà."
+      ]
     },
     {
       "prompt": "Après import math as m, quelle racine utiliser ?",
@@ -32,8 +36,12 @@
         "math.sqrt(4)"
       ],
       "answer": 1,
-      "why": "Le nom local du module est m.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Le nom du module vient avant le point et la fonction vient après.",
+        "Le nom local du module est m.",
+        "Cet import a donné au module le nom m. Le nom math seul n’a pas été défini."
+      ]
     },
     {
       "prompt": "Moyenne de 2, 4 et 9 ?",
@@ -43,8 +51,12 @@
         "5"
       ],
       "answer": 2,
-      "why": "15 divisé par 3 vaut 5.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "4 est la médiane de cette série ordonnée. La moyenne utilise toutes les valeurs.",
+        "15 est la somme. Il reste à la diviser par le nombre de mesures.",
+        "15 divisé par 3 vaut 5."
+      ]
     },
     {
       "prompt": "Que renvoie readlines() ?",
@@ -54,8 +66,12 @@
         "Un nombre"
       ],
       "answer": 1,
-      "why": "Chaque ligne devient un élément.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Lire les lignes ne les représente pas visuellement. Le tracé demande une étape supplémentaire.",
+        "Chaque ligne devient un élément.",
+        "Pour compter les lignes, appliquez len à la liste obtenue."
+      ]
     },
     {
       "prompt": "Quel mot introduit un alias ?",
@@ -65,8 +81,12 @@
         "as"
       ],
       "answer": 2,
-      "why": "as choisit le nom local.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "def introduit une définition de fonction.",
+        "is sert à tester si deux noms désignent le même objet.",
+        "as choisit le nom local."
+      ]
     },
     {
       "prompt": "Quelle méthode ferme un fichier ?",
@@ -76,8 +96,12 @@
         "end()"
       ],
       "answer": 0,
-      "why": "close libère la ressource.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "close libère la ressource.",
+        "Un fichier Python standard ne possède pas de méthode stop.",
+        "La fin des données ne ferme pas le fichier. La méthode end n’existe pas ici."
+      ]
     },
     {
       "prompt": "Comment importer seulement mean ?",
@@ -87,8 +111,12 @@
         "from statistics import mean"
       ],
       "answer": 2,
-      "why": "Le module suit from.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Dans un import sélectif, la partie from suivie du module doit venir en premier.",
+        "Les rôles sont inversés. statistics est le module et mean la fonction.",
+        "Le module suit from."
+      ]
     },
     {
       "prompt": "Médiane de 9, 1, 3 ?",
@@ -98,8 +126,12 @@
         "1"
       ],
       "answer": 0,
-      "why": "L’ordre croissant donne 1, 3, 9.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "L’ordre croissant donne 1, 3, 9.",
+        "9 est le maximum de la série triée. La médiane se trouve au milieu.",
+        "1 est le minimum une fois les mesures triées."
+      ]
     },
     {
       "prompt": "Que produit \"2 4\".split() ?",
@@ -109,8 +141,12 @@
         "[2,4]"
       ],
       "answer": 1,
-      "why": "Le découpage conserve du texte.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "split produit plusieurs éléments distincts, sans les recoller.",
+        "Le découpage conserve du texte.",
+        "split sépare des chaînes. Pour obtenir des entiers, appliquez int à chaque fragment."
+      ]
     },
     {
       "prompt": "Après import math, quel appel est valide ?",
@@ -120,8 +156,12 @@
         "math(9)"
       ],
       "answer": 0,
-      "why": "La fonction appartient au module.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "La fonction appartient au module.",
+        "L’import du module seul ne crée pas de nom local sqrt.",
+        "math est le module. Il faut préciser la fonction de ce module à appeler."
+      ]
     },
     {
       "prompt": "Quel mode écrase le contenu précédent à l’ouverture ?",
@@ -131,8 +171,12 @@
         "r"
       ],
       "answer": 1,
-      "why": "w initialise un fichier vide.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Le mode a ajoute les nouvelles données à la suite des anciennes.",
+        "w initialise un fichier vide.",
+        "Le mode r lit le fichier sans effacer son contenu."
+      ]
     },
     {
       "prompt": "Après from math import sqrt, comment calculer la racine de 16 ?",
@@ -142,8 +186,12 @@
         "sqrt(16)"
       ],
       "answer": 2,
-      "why": "Le nom sqrt est importé directement.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Cet import définit directement sqrt sans définir le nom math.",
+        "sqrt est déjà la fonction. Il n’y a pas de sous-fonction math à appeler.",
+        "Le nom sqrt est importé directement."
+      ]
     },
     {
       "prompt": "Quelle somme des effectifs pour 8 mesures classées une fois ?",
@@ -153,8 +201,12 @@
         "1"
       ],
       "answer": 1,
-      "why": "Chaque observation contribue une fois.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "16 compterait chaque mesure deux fois.",
+        "Chaque observation contribue une fois.",
+        "1 serait la somme des fréquences relatives. Les effectifs comptent les mesures elles-mêmes."
+      ]
     },
     {
       "prompt": "Quel appel lit une ligne ?",
@@ -164,8 +216,12 @@
         "f.readline()"
       ],
       "answer": 2,
-      "why": "readline avance jusqu’à la fin de ligne.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "write sert à écrire du texte et attend un argument.",
+        "close ferme le fichier et empêche les lectures suivantes.",
+        "readline avance jusqu’à la fin de ligne."
+      ]
     },
     {
       "prompt": "Quel module fournit mean ?",
@@ -175,8 +231,12 @@
         "collections"
       ],
       "answer": 0,
-      "why": "statistics rassemble des outils statistiques.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "statistics rassemble des outils statistiques.",
+        "math fournit des fonctions mathématiques comme sqrt. La moyenne mean relève des statistiques.",
+        "collections fournit des structures de données comme deque, sans fonction mean."
+      ]
     }
   ],
   "exercises": [

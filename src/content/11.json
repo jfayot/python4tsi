@@ -21,8 +21,12 @@
         "À l’entrée"
       ],
       "answer": 2,
-      "why": "Elle délimite les appels admis.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Une garantie de sortie est une postcondition. La fonction utilise la précondition dès son entrée.",
+        "Sans la précondition, la fonction peut recevoir une valeur pour laquelle son résultat n’est pas garanti.",
+        "Elle délimite les appels admis."
+      ]
     },
     {
       "prompt": "Quel appel modifie t ?",
@@ -32,8 +36,12 @@
         "t[:]"
       ],
       "answer": 0,
-      "why": "append ajoute à la liste existante.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "append ajoute à la liste existante.",
+        "len consulte la longueur sans toucher aux cases.",
+        "La tranche crée une nouvelle liste et laisse la structure de t intacte."
+      ]
     },
     {
       "prompt": "Que consigner avec les entrées d’un test ?",
@@ -43,8 +51,12 @@
         "Couleur du texte"
       ],
       "answer": 1,
-      "why": "La comparaison exige une référence.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Le nom de la machine ne fournit aucune valeur de référence pour comparer le résultat.",
+        "La comparaison exige une référence.",
+        "L’apparence du texte ne permet pas de décider si le calcul donne la bonne valeur."
+      ]
     },
     {
       "prompt": "Quel élément décrit le résultat garanti ?",
@@ -54,8 +66,12 @@
         "Import"
       ],
       "answer": 0,
-      "why": "Elle décrit la sortie pour une entrée valide.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Elle décrit la sortie pour une entrée valide.",
+        "Un indice repère une position. Il ne décrit pas la relation entre les entrées et la sortie.",
+        "Un import donne accès à du code externe. Il ne précise aucune garantie de résultat."
+      ]
     },
     {
       "prompt": "Quel exemple est une expression ?",
@@ -65,8 +81,12 @@
         "x = 1"
       ],
       "answer": 1,
-      "why": "La somme possède une valeur.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "x est bien une expression. L’ensemble return x est une instruction de retour.",
+        "La somme possède une valeur.",
+        "L’affectation utilise l’expression 1 mais la ligne entière est une instruction."
+      ]
     },
     {
       "prompt": "Précondition de t[0] pour une liste ?",
@@ -76,8 +96,12 @@
         "len(t) > 0"
       ],
       "answer": 2,
-      "why": "Le premier élément doit exister.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Une liste de longueur zéro ne possède aucune case à lire.",
+        "Même triée, une liste peut être vide. L’ordre ne garantit pas la présence d’un premier élément.",
+        "Le premier élément doit exister."
+      ]
     },
     {
       "prompt": "Quel effet a print ?",
@@ -87,8 +111,12 @@
         "Tri de liste"
       ],
       "answer": 1,
-      "why": "L’affichage est observable hors de la fonction.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Afficher un objet ne crée pas une copie indépendante de ses éléments imbriqués.",
+        "L’affichage est observable hors de la fonction.",
+        "Afficher une liste conserve l’ordre et le contenu de ses éléments."
+      ]
     },
     {
       "prompt": "Pour x >= 10 sur les entiers, quel trio cible la frontière ?",
@@ -98,8 +126,12 @@
         "9,10,11"
       ],
       "answer": 2,
-      "why": "Il couvre avant, sur et après le seuil.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Ces trois valeurs sont toutes inférieures au seuil. Elles ne distinguent pas > de >=.",
+        "Toutes ces valeurs dépassent 10. Un oubli de l’égalité passerait inaperçu.",
+        "Il couvre avant, sur et après le seuil."
+      ]
     },
     {
       "prompt": "Quel commentaire est le plus utile ?",
@@ -109,8 +141,12 @@
         "Ceci est du code"
       ],
       "answer": 0,
-      "why": "La justification précise une décision.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "La justification précise une décision.",
+        "Ce commentaire répète l’opération sans préciser le rôle du compteur.",
+        "Le lecteur sait déjà qu’il lit du code. Il lui manque la raison du choix effectué."
+      ]
     },
     {
       "prompt": "Comment préserver une liste plate d’entiers avant modification ?",
@@ -120,8 +156,12 @@
         "Travailler sur t[:]"
       ],
       "answer": 2,
-      "why": "La copie a ses propres cases.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Les deux noms pointent alors sur la même liste. Modifier u modifierait aussi t.",
+        "pop retire directement la dernière valeur de la liste à préserver.",
+        "La copie a ses propres cases."
+      ]
     },
     {
       "prompt": "Quelle entrée exclure pour une moyenne ordinaire ?",
@@ -131,8 +171,12 @@
         "Liste singleton"
       ],
       "answer": 0,
-      "why": "L’effectif au dénominateur doit être non nul.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "L’effectif au dénominateur doit être non nul.",
+        "Les nombres négatifs se moyennent aussi. Seul l’effectif doit être non nul.",
+        "Avec une mesure, on divise par 1 et la moyenne vaut cette mesure."
+      ]
     },
     {
       "prompt": "Quel appel modifie la longueur d’une liste non vide ?",
@@ -142,8 +186,12 @@
         "t[0]"
       ],
       "answer": 1,
-      "why": "Le dernier élément est retiré.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "len mesure le nombre de cases sans en retirer.",
+        "Le dernier élément est retiré.",
+        "Lire la première case ne la retire pas de la liste."
+      ]
     },
     {
       "prompt": "Des tests réussis prouvent-ils toujours la correction ?",
@@ -153,8 +201,12 @@
         "Avec trois tests"
       ],
       "answer": 0,
-      "why": "Des cas non testés peuvent échouer.",
-      "skill": 2
+      "skill": 2,
+      "explanations": [
+        "Des cas non testés peuvent échouer.",
+        "Des entrées non testées peuvent révéler un défaut même après de nombreux succès.",
+        "Trois exemples ne couvrent pas nécessairement les valeurs limites ni toutes les branches."
+      ]
     },
     {
       "prompt": "Quel contrat convient à une distance physique ?",
@@ -164,8 +216,12 @@
         "Résultat négatif strict"
       ],
       "answer": 1,
-      "why": "La distance peut être nulle.",
-      "skill": 0
+      "skill": 0,
+      "explanations": [
+        "Une chaîne peut afficher une mesure, mais elle ne garantit aucune propriété numérique de la distance.",
+        "La distance peut être nulle.",
+        "Une distance est une grandeur non négative. Un déplacement orienté pourrait, lui, être négatif."
+      ]
     },
     {
       "prompt": "Quel objet peut être modifié en place ?",
@@ -175,8 +231,12 @@
         "Dictionnaire"
       ],
       "answer": 2,
-      "why": "On peut ajouter une clé au dictionnaire.",
-      "skill": 1
+      "skill": 1,
+      "explanations": [
+        "Une opération sur un entier produit une valeur sans modifier l’objet entier initial.",
+        "Les caractères ne peuvent pas être remplacés en place. Il faut construire une autre chaîne.",
+        "On peut ajouter une clé au dictionnaire."
+      ]
     }
   ],
   "exercises": [
