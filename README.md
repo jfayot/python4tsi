@@ -13,6 +13,12 @@ pnpm dev
 
 Ouvrir l’adresse locale indiquée par Vite. Le site conserve les données dans IndexedDB sur cette origine. Un changement de port, de navigateur ou d’appareil donne accès à un autre espace de stockage. Utiliser **Paramètres** pour exporter puis importer un fichier JSON. L’import remplace la progression et les brouillons après confirmation. L’export contient également le code des tentatives.
 
+## Lire une fiche
+
+Les 18 chapitres s’ouvrent sur **Cours détaillé**. Les 125 sections couvrent les notions du programme, des cas limites et des applications qui vont au-delà des exercices. Le **Sommaire** permet de rejoindre une notion, la synthèse ou l’éditeur Python. **En bref** donne accès à la fiche courte.
+
+Les 80 extraits du cours ont chacun un bouton **Tester cet exemple**. Modifiez le code, exécutez-le et observez le résultat dans la console. **Réinitialiser** restaure uniquement l’exemple ouvert. Son brouillon est enregistré séparément de celui de l’éditeur principal du chapitre et inclus dans les exports.
+
 ## Parcours et barème
 
 La fiche précède un QCM, deux exercices et un bilan indépendant. La correction est accessible même en cas d’échec. La validation demande au moins quatre bonnes réponses sur cinq **et** tous les tests Python réussis lors d’une même tentative. Ouvrir la solution avant la soumission termine la tentative sans la valider. Même avec un chapitre validé à 4/5, le bilan explique le choix incorrect et la réponse attendue. Le détail reste consultable dans **Mes acquis**. Les séries A et B alternent, les chapitres restent accessibles et les réussites antérieures sont conservées.
@@ -50,7 +56,11 @@ Références : [arrêté du 9 juillet 2021](https://www.education.gouv.fr/bo/21/
 
 ## Modifier le contenu
 
-Les fichiers numérotés de `src/content` associent chacun une fiche Markdown, des objectifs, des compétences, un exemple et les activités. Les questions 1 à 5 forment le QCM, 6 à 10 la série A et 11 à 15 la série B. Les indices `answer` et `skill` commencent à 0. Le tableau `explanations` contient une justification par choix, dans le même ordre que `options`. Les deux premiers exercices servent à l’entraînement, les deux derniers à l’évaluation.
+Pour chaque chapitre, deux fichiers portent le même numéro dans `src/content`. Par exemple, `01.md` contient le cours détaillé et `01.json` regroupe le résumé dans `lesson`, les objectifs, les compétences, l’exemple principal et les activités.
+
+Dans le Markdown, commencer la fiche par un titre de niveau 2 (`##`). Chaque titre de ce niveau crée une entrée du sommaire. Les tableaux utilisent la syntaxe GitHub Flavored Markdown. Les blocs de code balisés avec `python` s’ouvrent dans un éditeur interactif. Chaque bloc doit pouvoir s’exécuter seul, avec les fichiers virtuels fournis, et afficher son résultat. Les brouillons sont repérés par numéro de chapitre et ordre d’apparition des exemples. Préférer un ajout en fin de fiche pour conserver la correspondance avec les brouillons existants.
+
+Dans le JSON, les questions 1 à 5 forment le QCM, les questions 6 à 10 la série A et les questions 11 à 15 la série B. Les indices `answer` et `skill` commencent à 0. Le tableau `explanations` contient une justification par choix, dans le même ordre que `options`. Les deux premiers exercices servent à l’entraînement, les deux derniers à l’évaluation.
 
 Pour remplacer un exercice, fournir une signature sans `def`, une consigne, un indice, une explication, la solution Python et des cas `call` / `expected`. Ces deux derniers champs sont des expressions Python de confiance, définies dans le dépôt. Utiliser `AssertionError` pour une entrée volontairement invalide. Conserver les identifiants et l’ordre des activités pour que les sauvegardes demeurent interprétables. Une réorganisation nécessite une migration du format versionné dans `src/model.ts`.
 
@@ -64,6 +74,6 @@ pnpm e2e
 pnpm preview
 ```
 
-Vitest contrôle le contenu, le barème et la sauvegarde. Python exécute les 18 exemples et les 231 cas de référence. Playwright utilise Chrome sur macOS s’il est installé, sinon Chromium. Il teste la navigation, la persistance, les corrections, les erreurs, le délai d’arrêt et les tracés aux formats ordinateur et mobile. Il vérifie également chaque solution avec Pyodide. Relancer la construction avant les tests navigateur.
+Vitest contrôle le contenu, le barème et la sauvegarde. Python exécute les 18 exemples principaux, les 80 extraits de cours et les 231 cas de référence. Playwright utilise Chrome sur macOS s’il est installé, sinon Chromium. Il teste la navigation, la persistance, les corrections, les erreurs, le délai d’arrêt et les tracés aux formats ordinateur et mobile. Il vérifie également les extraits affichés et chaque solution avec Pyodide. Relancer la construction avant les tests navigateur.
 
 Pour publier, servir le contenu intégral de `dist/` par HTTP(S), à la racine ou dans un sous-répertoire. Conserver les fichiers `runner.js`, `check.py` et le dossier `python/`. Servir les modules JavaScript sous un type JavaScript et les fichiers WASM sous `application/wasm`. Une ouverture directe par `file://` ne permet pas de lancer le worker.

@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import Markdown from "react-markdown";
+import Revision from "./Revision";
 import {
   ArrowLeft,
   ArrowRight,
   Lightbulb,
   Check,
   RotateCcw,
-  BookOpen,
 } from "lucide-react";
 import { useStore } from "./state";
 import {
@@ -25,7 +24,6 @@ import {
   type Verdict,
 } from "./model";
 import Lab from "./Lab";
-import Demo from "./Demo";
 import AnswerReview from "./AnswerReview";
 import Report from "./Report";
 
@@ -270,37 +268,7 @@ function Lesson({ id, step }: { id: number; step: number }) {
       </div>
       {step === 0 && (
         <>
-          <div className="study">
-            <article className="card pad prose">
-              <span className="eyebrow">
-                <BookOpen size={16} />
-                Fiche de révision
-              </span>
-              <p className="objective">{c.objective}</p>
-              <p className="needs">Prérequis · {c.prereq}</p>
-              <div className="chips">
-                {c.skills.map((s) => (
-                  <span key={s}>{s}</span>
-                ))}
-              </div>
-              <Markdown>{c.lesson}</Markdown>
-              <p className="pitfall">
-                <b>Piège fréquent</b>
-                <br />
-                {c.pitfall}
-              </p>
-              <div className="tip">
-                <h3>
-                  <Lightbulb />À retenir
-                </h3>
-                <p>{c.remember}</p>
-              </div>
-            </article>
-            <div className="stack">
-              <Demo id={id} />
-              <Lab id={draft} initial={c.example} />
-            </div>
-          </div>
+          <Revision id={id} />
           <div className="end">{next}</div>
         </>
       )}

@@ -113,7 +113,8 @@ export function parseData(raw: string): Data {
     !record(d.drafts) ||
     !Object.entries(d.drafts).every(
       ([k, s]) =>
-        /^(free|([1-9]|1[0-8])-(0|2|3|4))$/.test(k) && typeof s === "string",
+        /^(free|([1-9]|1[0-8])-(0(-ex[1-9]\d*)?|2|3|4))$/.test(k) &&
+        typeof s === "string",
     ) ||
     (d.last && !d.chapters[d.last])
   )

@@ -142,10 +142,33 @@ test("erreurs, arrêt, fichiers et tracés", async ({ page }, info) => {
   await expect(output.locator("rect")).toHaveCount(2);
   await expect(output.locator(".bars div")).toHaveCount(3);
 });
+async function executePython(
+  page: Page,
+  code: string,
+  tests: (typeof first.exercises)[number]["tests"] = [],
+) {
+  return page.evaluate(
+    (payload) =>
+      new Promise<{ results: { ok: boolean }[]; text: string }>(
+        (resolve, reject) => {
+          const worker = new Worker("./runner.js", { type: "module" });
+          worker.onmessage = ({ data }) => {
+            if (data.ready) return;
+            worker.terminate();
+            if (data.error) reject(new Error(data.error));
+            else resolve(data);
+          };
+          worker.onerror = () => reject(new Error("Worker"));
+          worker.postMessage(payload);
+        },
+      ),
+    { code, tests },
+  );
+}
 test.describe("Corpus", () => {
   test("les 72 corrections fonctionnent dans le moteur WebAssembly livré", async ({
     page,
-  }, info) => {
+  }) => {
     test.setTimeout(180000);
     await page.goto("/");
     const { readFileSync } = await import("node:fs");
@@ -157,27 +180,86 @@ test.describe("Corpus", () => {
         ),
       );
       for (const ex of c.exercises) {
-        const output = await page.evaluate(
-          (ex) =>
-            new Promise<{ ok: boolean }[]>((resolve, reject) => {
-              const w = new Worker("./runner.js", { type: "module" });
-              w.onmessage = ({ data }) => {
-                if (data.ready) return;
-                w.terminate();
-                if (data.error) reject(new Error(data.error));
-                else resolve(data.results);
-              };
-              w.onerror = () => reject(new Error("Worker"));
-              w.postMessage({ code: ex.solution, tests: ex.tests });
-            }),
-          ex,
-        );
-        expect(output, ex.title).toHaveLength(ex.tests.length);
+        const { results } = await executePython(page, ex.solution, ex.tests);
+        expect(results, ex.title).toHaveLength(ex.tests.length);
         expect(
-          output.filter((v) => !v.ok),
+          results.filter((v) => !v.ok),
           ex.title,
         ).toEqual([]);
       }
     }
   });
+  test("les exemples affichés dans les fiches s’exécutent sous Pyodide", async ({
+    page,
+  }) => {
+    test.setTimeout(180000);
+    for (let n = 1; n <= 18; n++) {
+      await page.goto("/#/chapitre/" + n + "/0");
+      await expect(page.locator("h1")).toContainText(
+        String(n).padStart(2, "0") + ".",
+      );
+      const codes = await page
+        .locator("article .snippet > pre code")
+        .allTextContents();
+      expect(codes.length).toBeGreaterThanOrEqual(3);
+      for (const code of codes) {
+        const { text } = await executePython(page, code);
+        expect(text, code).not.toEqual("");
+      }
+    }
+  });
+});
+test("fiches détaillées, sommaire, résumés et exemples interactifs", async ({
+  page,
+}, info) => {
+  await page.goto("/#/chapitre/1/0");
+  await expect(
+    page
+      .getByText("De la grandeur physique à la variable", { exact: false })
+      .last(),
+  ).toBeVisible();
+  const main = page.locator("#workbench .cm-content");
+  const original = await main.innerText();
+  const toc = page.getByLabel("Sommaire");
+  await toc.selectOption("part-3");
+  await expect(page.locator("#part-3")).toBeInViewport();
+  await page.screenshot({ path: info.outputPath("table.png") });
+  await page.getByRole("button", { name: "En bref" }).click();
+  await expect(page.locator(".sheet .snippet")).toHaveCount(0);
+  await expect(page.locator("article")).toContainText(
+    "Un programme, ligne par ligne",
+  );
+  await page.getByRole("button", { name: "Cours détaillé" }).click();
+  const tryCode = page.getByText("Tester cet exemple", { exact: true }).first();
+  await tryCode.click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByText("Exécuter", { exact: true }).click();
+  await expect(dialog.locator(".console")).toContainText("144.0 Hz", {
+    timeout: 15000,
+  });
+  await page.screenshot({ path: info.outputPath("example.png") });
+  await dialog.locator(".cm-content").click();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.insertText("print(123)");
+  await dialog.getByRole("button", { name: "Fermer l’exemple" }).click();
+  await expect(main).toHaveText(original, { useInnerText: true });
+  await page.reload();
+  await tryCode.click();
+  await expect(dialog.locator(".cm-content")).toContainText("print(123)");
+  await page.keyboard.press("Escape");
+  for (let n = 1; n <= 18; n++) {
+    await page.goto("/#/chapitre/" + n + "/0");
+    await expect(page.locator("h1")).toContainText(
+      String(n).padStart(2, "0") + ".",
+    );
+    await expect(page.locator("article section")).not.toHaveCount(0);
+    expect(
+      await page.locator("article .snippet").count(),
+    ).toBeGreaterThanOrEqual(3);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(info.project.use.viewport!.width);
+    await toc.selectOption("essential");
+    await expect(page.locator("#essential")).toBeInViewport();
+  }
 });

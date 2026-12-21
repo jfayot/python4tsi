@@ -60,6 +60,14 @@ test("seuils, séries alternées et conservation de la réussite", () => {
   expect(summary(d).percent).toBe(6);
   expect(parseData(JSON.stringify(d))).toEqual(d);
 });
+test("les exemples ont des brouillons indépendants et les anciennes sauvegardes restent valides", () => {
+  const d = empty();
+  d.drafts["1-0"] = "print(1)";
+  expect(parseData(JSON.stringify(d))).toEqual(d);
+  d.drafts["1-0-ex1"] = "print(2)";
+  d.drafts["18-0-ex6"] = "print(3)";
+  expect(parseData(JSON.stringify(d))).toEqual(d);
+});
 test("refus des sauvegardes incompatibles", () => {
   for (const data of [
     {},
